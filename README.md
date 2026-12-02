@@ -16,7 +16,6 @@ pnpm build
 - `src/ui/<slug>.ts`: the components. This is the product.
 - `src/showcase/<slug>/`: each component's page and examples.
 - `src/styles/`: theme tokens (16 themes, light and dark) and the Tailwind mapping.
-- `infra/`: deployment to Railway with a Domeneshop domain. See `infra/README.md`.
 - `AGENTS.md`: how to add a component.
 
 ## Search engines and language models
