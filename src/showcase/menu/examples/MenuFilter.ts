@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuCheckboxItem, MenuChevron, MenuEmpty, MenuInput, MenuList, MenuPopup, MenuPositioner, MenuTrigger } from "#ui/menu"
+import { Menu } from "#ui/menu"
 
 const MenuFilterMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: {},
@@ -48,16 +47,16 @@ export const MenuFilter = Html.component({
         },
         view: (menu) =>
           h.div.children(
-            MenuTrigger(h, menu).children("Labels", MenuChevron(h)),
-            MenuPositioner(h, menu).children(
-              MenuPopup(h, menu).children(
-                MenuInput(h, menu, { placeholder: "Filter labels…" }),
-                MenuList(h, menu).children(
+            menu.trigger({ element: h.button }).children("Labels", menu.chevron(h.span)),
+            menu.positioner(h.div).children(
+              menu.popup(h.div).children(
+                menu.input(h.input.attrs({ placeholder: "Filter labels…", "aria-label": "Filter labels…" })),
+                menu.list(h.div).children(
                   labels.map(({ label, value }) =>
-                    MenuCheckboxItem(h, menu, { value }).children(label)
+                    menu.checkboxItem({ element: h.div, value }).children(label)
                   )
                 ),
-                MenuEmpty(h, menu)?.children("No label found")
+                menu.empty(h.div)?.children("No label found")
               )
             )
           )

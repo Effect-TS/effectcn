@@ -44,14 +44,14 @@ export const showcase: Showcase = {
     {
       id: "sizes",
       title: "Sizes",
-      description: "Three track heights from the size option of the root.",
+      description: "Three track heights from the size prop.",
       code: progressSizesCode,
       render: (h) => ProgressSizes(h, {})
     },
     {
       id: "states",
       title: "Colours by state",
-      description: "The variant option of the root picks the fill: brand, success or destructive.",
+      description: "The variant prop picks the fill: brand, success or destructive.",
       code: progressStatesCode,
       render: (h) => ProgressStates(h, {})
     },
@@ -72,6 +72,8 @@ export const showcase: Showcase = {
     { name: "status, percentage, valueText", description: "Plain values for markup that depends on them." }
   ],
   props: [
+    { name: "size", type: "\"sm\" | \"md\" | \"lg\"", description: "The track's height. \"md\" by default." },
+    { name: "variant", type: "\"default\" | \"success\" | \"destructive\"", description: "The fill's colour: brand, success or destructive." },
     { name: "value", type: "number | null", description: "How far the task has got. Required. null means unknown (indeterminate)." },
     { name: "min", type: "number", description: "The start of the range. 0 by default." },
     { name: "max", type: "number", description: "The end of the range. 100 by default." },
@@ -80,6 +82,7 @@ export const showcase: Showcase = {
   dataAttributes: [
     { name: "data-progressing", description: "On every part while the value is below max." },
     { name: "data-complete", description: "On every part once the value is max." },
-    { name: "data-indeterminate", description: "On every part while the value is null." }
+    { name: "data-indeterminate", description: "On every part while the value is null." },
+    { name: "data-size / data-variant", description: "On root, from the size and variant props." }
   ]
 }

@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FieldDescription, FieldLabel, FieldRoot } from "#ui/field"
+import { Field } from "#ui/field"
 import { Input } from "#ui/input"
 
 const FieldBasicMessage = UiSchema.TaggedEnum({ UpdatedName: { value: Schema.String } })
@@ -21,14 +20,14 @@ export const FieldBasic = Html.component({
       Field(h, {
         props: { described: true, filled: model.name !== "" },
         view: (field) =>
-          FieldRoot(h, field).children(
-            FieldLabel(h, field).children("Display name"),
+          field.root(h.div).children(
+            field.label(h.label).children("Display name"),
             Input(h, {
               element: field.control(h.input),
               props: { value: model.name },
               onUpdate: ({ value }) => FieldBasicMessage.UpdatedName({ value })
             }).attrs({ name: "name", placeholder: "Ada Lovelace" }),
-            FieldDescription(h, field).children(
+            field.description(h.p).children(
               "Shown next to your comments and commits."
             )
           )

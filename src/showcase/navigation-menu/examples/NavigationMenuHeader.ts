@@ -1,20 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { NavigationMenu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  NavigationMenuChevron,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuPanelLink,
-  NavigationMenuPopup,
-  NavigationMenuPortal,
-  NavigationMenuPositioner,
-  NavigationMenuRoot,
-  NavigationMenuTrigger,
-  NavigationMenuViewport
-} from "#ui/navigation-menu"
+import { NavigationMenu } from "#ui/navigation-menu"
 
 const NavigationMenuHeaderMessage = UiSchema.TaggedEnum({
   RequestedOpenNavigationMenu: { value: Schema.String },
@@ -67,30 +54,30 @@ export const NavigationMenuHeader = Html.component({
         const panel = (name: PanelName) =>
           h.div.class(panels[name].class).children(
             panels[name].links.map((link) =>
-              NavigationMenuPanelLink(h, navigationMenu, { href: link.href }).key(link.href).children(
+              navigationMenu.panelLink({ element: h.a.attr("href", link.href), closeOnClick: true }).key(link.href).children(
                 h.span.children(link.title),
                 h.p.children(link.text)
               )
             )
           )
-        return NavigationMenuRoot(h, navigationMenu, { label: "Main" }).children(
-          NavigationMenuList(h, navigationMenu).children(
+        return navigationMenu.root(h.nav.attr("aria-label", "Main")).children(
+          navigationMenu.list(h.ul).children(
             (Object.keys(panels) as Array<PanelName>).map((name) =>
-              NavigationMenuItem(h, navigationMenu, { key: name }).children(
-                NavigationMenuTrigger(h, navigationMenu, { value: name }).children(
+              navigationMenu.item(h.li.key(name)).children(
+                navigationMenu.trigger({ element: h.button, value: name }).children(
                   panels[name].label,
-                  NavigationMenuChevron(h)
+                  navigationMenu.chevron(h.span)
                 )
               )
             ),
-            NavigationMenuItem(h, navigationMenu, { key: "pricing" }).children(
-              NavigationMenuLink(h, navigationMenu, { href: "#pricing" }).children("Pricing")
+            navigationMenu.item(h.li.key("pricing")).children(
+              navigationMenu.link({ element: h.a.attr("href", "#pricing"), closeOnClick: true }).children("Pricing")
             )
           ),
-          NavigationMenuPortal(h, navigationMenu)?.children(
-            NavigationMenuPositioner(h, navigationMenu).children(
-              NavigationMenuPopup(h, navigationMenu).children(
-                NavigationMenuViewport(h, navigationMenu).children(
+          navigationMenu.portal(h.div)?.children(
+            navigationMenu.positioner(h.div).children(
+              navigationMenu.popup(h.div).children(
+                navigationMenu.viewport(h.div).children(
                   navigationMenu.value === "products" || navigationMenu.value === "resources"
                     ? panel(navigationMenu.value)
                     : undefined

@@ -1,26 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Fieldset, NumberField, Slider } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FieldsetLegend, FieldsetRoot } from "#ui/fieldset"
-import {
-  NumberFieldDecrement,
-  NumberFieldGroup,
-  NumberFieldIncrement,
-  NumberFieldInput,
-  NumberFieldLabel,
-  NumberFieldRoot
-} from "#ui/number-field"
-import {
-  SliderControl,
-  SliderHeader,
-  SliderIndicator,
-  SliderLabel,
-  SliderRoot,
-  SliderThumb,
-  SliderTrack,
-  SliderValue
-} from "#ui/slider"
+import { Fieldset } from "#ui/fieldset"
+import { NumberField } from "#ui/number-field"
+import { Slider } from "#ui/slider"
 
 const FieldsetControlsMessage = UiSchema.TaggedEnum({
   ToggledOverride: { checked: Schema.Boolean },
@@ -51,10 +34,10 @@ export const FieldsetControls = Html.component({
         "Override the workspace defaults"
       ),
       Fieldset(h, {
-        props: { disabled: !model.override },
+        props: { disabled: !model.override, variant: "card" },
         view: (fieldset) =>
-          FieldsetRoot(h, fieldset, { variant: "card" }).children(
-            FieldsetLegend(h, fieldset).children("Playback"),
+          fieldset.root(h.fieldset).children(
+            fieldset.legend(h.div).children("Playback"),
             // A control with no Field around it is disabled by the browser alone,
             // so its own parts take `disabled: fieldset.disabled`.
             Slider(h, {
@@ -65,16 +48,17 @@ export const FieldsetControls = Html.component({
                 Committed: () => undefined
               },
               view: (slider) =>
-                SliderRoot(h, slider).children(
-                  SliderHeader(h, slider)
+                slider.root(h.div).children(
+                  slider.header(h.div)
                     .children(
-                      SliderLabel(h).attr("for", "fieldset-volume").children("Volume"),
-                      SliderValue(h, slider).children(`${model.volume}%`)
+                      slider.label(h.label).attr("for", "fieldset-volume").children("Volume"),
+                      slider.value(h.output).children(`${model.volume}%`)
                     ),
-                  SliderControl(h, slider).children(
-                    SliderTrack(h, slider).children(
-                      SliderIndicator(h, slider),
-                      SliderThumb(h, slider, {
+                  slider.control(h.div).children(
+                    slider.track(h.div).children(
+                      slider.indicator(h.div),
+                      slider.thumb({
+                        element: h.div,
                         input: h.input.attrs({ id: "fieldset-volume", name: "volume" })
                       })
                     )
@@ -96,12 +80,12 @@ export const FieldsetControls = Html.component({
                 Committed: () => undefined
               },
               view: (numberField) =>
-                NumberFieldRoot(h, numberField).children(
-                  NumberFieldLabel(h, numberField).attr("for", "fieldset-speed").children("Speed"),
-                  NumberFieldGroup(h, numberField).children(
-                    NumberFieldDecrement(h, numberField),
-                    NumberFieldInput(h, numberField, { element: h.input.attr("id", "fieldset-speed") }),
-                    NumberFieldIncrement(h, numberField)
+                numberField.root(h.div).children(
+                  numberField.label(h.label).attr("for", "fieldset-speed").children("Speed"),
+                  numberField.group(h.div).children(
+                    numberField.decrement({ element: h.button }),
+                    numberField.input(h.input.attr("id", "fieldset-speed")),
+                    numberField.increment({ element: h.button })
                   )
                 )
             })

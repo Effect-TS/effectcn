@@ -1,15 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Accordion, AccordionItem } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  AccordionContent,
-  AccordionHeader,
-  AccordionItemRoot,
-  AccordionPanel,
-  AccordionRoot,
-  AccordionTrigger
-} from "#ui/accordion"
+import { Accordion, AccordionItem } from "#ui/accordion"
 import { Button } from "#ui/button"
 
 const AccordionControlledMessage = UiSchema.TaggedEnum({
@@ -47,18 +39,18 @@ export const AccordionControlled = Html.component({
         props: { value: model.open, multiple: true },
         onEmit: { Toggled: ({ value }) => AccordionControlledMessage.ToggledAccordion({ value }) },
         view: (accordion) =>
-          AccordionRoot(h, accordion, { class: "max-w-md" }).children(
+          accordion.root(h.div.class("max-w-md")).children(
             releases.map((release) =>
               AccordionItem(h, {
                 key: release.id,
                 props: { value: release.id },
                 view: (item) =>
-                  AccordionItemRoot(h, item).children(
-                    AccordionHeader(h, item).children(
-                      AccordionTrigger(h, item).children(release.title)
+                  item.root(h.div).children(
+                    item.header(h.h3).children(
+                      item.trigger(h.button).children(release.title)
                     ),
-                    AccordionPanel(h, item)?.children(
-                      AccordionContent(h).children(release.body)
+                    item.panel(h.div)?.children(
+                      item.content(h.div).children(release.body)
                     )
                   )
               })

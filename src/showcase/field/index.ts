@@ -75,6 +75,7 @@ export const showcase: Showcase = {
   ],
   parts: [
     { name: "root", description: "Any element around the field, usually a <div>." },
+    { name: "content", description: "Any element, the column of label and description on the left of a horizontal field." },
     { name: "label", description: "A <label>, pointed at the control's id." },
     { name: "control", description: "An <input>, <textarea>, <select> or <button>. Its result is another kit call's element." },
     { name: "description", description: "Any element. Needs the described prop, so the control points at it." },
@@ -83,6 +84,7 @@ export const showcase: Showcase = {
     { name: "focusWithin", description: "Around a trigger and its popup, for a select or a combobox." }
   ],
   props: [
+    { name: "orientation", type: "\"vertical\" | \"horizontal\"", description: "Stacks the label, control and text, or puts a content column beside a small control. \"vertical\" by default." },
     { name: "invalid", type: "boolean", description: "true marks the field invalid and shows the error, false marks it valid, left out it is neither." },
     { name: "disabled", type: "boolean", description: "Disables the control, sets data-disabled on every part and hides the error." },
     { name: "described", type: "boolean", description: "The field draws a description, so the control gets aria-describedby." },

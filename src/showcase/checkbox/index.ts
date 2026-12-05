@@ -66,12 +66,14 @@ export const showcase: Showcase = {
   parts: [
     { name: "root", description: "The <button role=\"checkbox\">. It appends the hidden input when there is a value to submit." },
     { name: "indicator", description: "A <span> inside the root for the tick. It stays in the DOM, so hide it with [data-unchecked]." },
+    { name: "label", description: "Any element, usually a <label> around the root or beside it with for. It dims with a disabled checkbox inside it." },
     {
       name: "checked, indeterminate, disabled, readOnly, required",
       description: "The state resolved to booleans, for markup that depends on it."
     }
   ],
   props: [
+    { name: "variant", type: "\"default\" | \"chip\"", description: "\"chip\" draws the root as a pill with its text inside, and no indicator." },
     { name: "checked", type: "boolean", description: "Whether the checkbox is ticked. Unticked when left out." },
     {
       name: "indeterminate",

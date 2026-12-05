@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Popover } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { PopoverDescription, PopoverFooter, PopoverPopup, PopoverPositioner, PopoverTitle } from "#ui/popover"
+import { Popover } from "#ui/popover"
 
 const PopoverHoverMessage = UiSchema.TaggedEnum({
   RequestedOpenPopover: {},
@@ -38,15 +37,15 @@ export const PopoverHover = Html.component({
             closeDelay: 200
           }).children("Build #2841"),
           popover.portal(h.div)?.children(
-            PopoverPositioner(h, popover).children(
-              PopoverPopup(h, popover).children(
-                PopoverTitle(h, popover).children("Build #2841 passed"),
-                PopoverDescription(h, popover).children(
+            popover.positioner(h.div).children(
+              popover.popup(h.div).children(
+                popover.title(h.h2).children("Build #2841 passed"),
+                popover.description(h.p).children(
                   "main · 3 min 12 s · 418 tests. Opened by ",
                   h.strong(popover.openReason === "trigger-hover" ? "hover" : "a press"),
                   "."
                 ),
-                PopoverFooter(h).children(
+                popover.footer(h.div).children(
                   h.a.class(buttonVariants({ variant: "outline", size: "sm" })).attrs({ href: "#hover" })
                     .children("View logs")
                 )

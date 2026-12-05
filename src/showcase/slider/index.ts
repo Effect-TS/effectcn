@@ -65,6 +65,8 @@ export const showcase: Showcase = {
   ],
   parts: [
     { name: "root", description: "Any element, role=\"group\"." },
+    { name: "header", description: "Any element, a row above the control for the label and the value. It dims while the slider is disabled." },
+    { name: "label", description: "A <label>. Point its for at the id of the thumb's input." },
     { name: "value", description: "An <output> for the current value." },
     { name: "control", description: "A <div>, the area that takes pointer presses." },
     { name: "track", description: "Any element inside the control." },

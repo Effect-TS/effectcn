@@ -1,11 +1,19 @@
 import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { RangeCalendar } from "@effect/ui-kit"
-import type { DateTime } from "effect"
-import { CalendarGrid, CalendarHeader, CalendarRoot } from "#ui/calendar"
+import { Html } from "@effect/ui/html"
+import {
+  RangeCalendar as KitRangeCalendar,
+  RangeCalendarEvents,
+  RangeCalendarProps as KitRangeCalendarProps
+} from "@effect/ui-kit"
+import { Schema } from "effect"
+import { styleCalendarParts } from "#ui/calendar"
 
-/** What the kit's `RangeCalendar` passes to its `view` closure. */
-export type RangeCalendarParts = Component.Headless.Parts<typeof RangeCalendar>
+/** The kit's RangeCalendar props, and the root's `variant`. */
+const RangeCalendarProps = Schema.Struct({
+  ...KitRangeCalendarProps.fields,
+  variant: Schema.optional(Schema.Literals(["card", "ghost"]))
+})
+export type RangeCalendarProps = typeof RangeCalendarProps.Type
 
 // The cell paints the band of the range, so it has no gaps between days and
 // rounds off at each end of a week. The day keeps its own corners.
@@ -23,29 +31,30 @@ const dayClass = "inline-grid size-8 place-items-center rounded-sm p-0 text-[13p
   "data-[disabled]:cursor-not-allowed data-[disabled]:text-muted-foreground data-[disabled]:opacity-35! " +
   "data-[disabled]:hover:bg-transparent"
 
-/** The element around the header and the grid. `variant: "ghost"` drops the card. */
-export const RangeCalendarRoot = <Msg>(
-  h: Html.H<Msg>,
-  rangeCalendar: RangeCalendarParts,
-  options: { readonly variant?: "card" | "ghost" | undefined; readonly class?: string | undefined } = {}
-) => CalendarRoot(h, rangeCalendar, options)
-
-/** Previous, the month and year, next. */
-export const RangeCalendarHeader = <Msg>(
-  h: Html.H<Msg>,
-  rangeCalendar: RangeCalendarParts,
-  options: { readonly class?: string | undefined } = {}
-) => CalendarHeader(h, rangeCalendar, options)
-
 /**
- * The whole table. The ends of the range are filled with the brand colour and
- * the days between them washed, for the preview as for the committed range.
+ * The kit's RangeCalendar with every part styled as `Calendar`'s, except the
+ * days: the ends of the range are filled with the brand colour and the days
+ * between them washed, for the preview as for the committed range. Draw it
+ * with `CalendarHeader` and `CalendarGrid` from `#ui/calendar`.
  */
-export const RangeCalendarGrid = <Msg>(
-  h: Html.H<Msg>,
-  rangeCalendar: RangeCalendarParts,
-  options: {
-    readonly unavailable?: ((date: DateTime.Utc) => boolean) | undefined
-    readonly class?: string | undefined
-  } = {}
-) => CalendarGrid(h, rangeCalendar, { ...options, cellClass, dayClass })
+export const RangeCalendar = Html.component({
+  name: "RangeCalendar",
+  props: RangeCalendarProps,
+  model: Schema.Struct({}),
+  message: RangeCalendarEvents,
+  events: RangeCalendarEvents
+}).make({
+  init: () => ({}),
+  update: ($, event) => $.emit(event),
+  parts: (p) => {
+    const { variant = "card", ...props } = p.props
+    return p.child(KitRangeCalendar, {
+      props,
+      onEmit: (event) => event,
+      parts: (rangeCalendar) => styleCalendarParts(rangeCalendar, { variant, cell: cellClass, day: dayClass })
+    })
+  }
+})
+
+/** What a `RangeCalendar`'s `view` closure receives. */
+export type RangeCalendarParts = Component.Headless.Parts<typeof RangeCalendar>

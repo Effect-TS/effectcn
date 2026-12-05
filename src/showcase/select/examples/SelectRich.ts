@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Select } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectPopup, SelectPositioner, SelectTrigger, SelectValue } from "#ui/select"
+import { Select } from "#ui/select"
 
 const roles = [
   {
@@ -80,20 +79,20 @@ export const SelectRich = Html.component({
       },
       view: (select) =>
         h.div.children(
-          SelectTrigger(h, select).attr("aria-label", "Role").children(
-            SelectValue(h, select),
-            SelectIcon(h, select)
+          select.trigger(h.button).attr("aria-label", "Role").children(
+            select.value(h.span),
+            select.icon(h.span)
           ),
-          SelectPositioner(h, select).children(
-            SelectPopup(h, select, { class: "w-75" }).children(
+          select.positioner(h.div).children(
+            select.popup(h.div.class("w-75")).children(
               roles.map(({ description, icon: path, label, value }) =>
-                SelectItem(h, select, { value, class: "items-start gap-2.5 p-2 [&_svg]:mt-0.5" }).children(
+                select.item({ element: h.div.class("items-start gap-2.5 p-2 [&_svg]:mt-0.5"), value }).children(
                   icon(h, path),
-                  SelectItemText(h, select).children(
+                  select.itemText(h.div).children(
                     label,
                     h.span.class("block text-xs font-normal whitespace-normal text-muted-foreground").children(description)
                   ),
-                  SelectItemIndicator(h, select, { value, class: "mt-[3px]" })
+                  select.itemIndicator({ element: h.span.class("mt-[3px]"), value })
                 )
               )
             )

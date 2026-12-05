@@ -1,9 +1,9 @@
 import { Subscription, UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { VirtualList, VirtualListScrollTarget } from "@effect/ui-kit"
+import { VirtualListScrollTarget } from "@effect/ui-kit"
 import { Schema, Stream } from "effect"
 import { Button } from "#ui/button"
-import { VirtualListItem, VirtualListItems, VirtualListViewport } from "#ui/virtual-list"
+import { VirtualList } from "#ui/virtual-list"
 
 const ChatMessage = Schema.Struct({ id: Schema.String, mine: Schema.Boolean, text: Schema.String })
 
@@ -87,17 +87,16 @@ export const VirtualListChat = Html.component({
         },
         view: (virtualList) =>
           h.div.class("relative").children(
-            VirtualListViewport(h, virtualList, { class: "h-72 rounded-none border-0 bg-transparent px-3" }).children(
+            virtualList.viewport(h.div.class("h-72 rounded-none border-0 bg-transparent px-3")).children(
               // The list keeps a role that is already set, so this one is a log.
-              VirtualListItems(h, virtualList, { class: "my-3 gap-1.5" })
+              virtualList.list(h.div.class("my-3 gap-1.5"))
                 .attrs({ role: "log", "aria-label": "Chat" })
                 .children(
                   virtualList.items.map((index) => {
                     const message = model.messages[index]!
-                    return VirtualListItem(h, virtualList, {
-                      index,
-                      key: message.id,
-                      class: message.mine ? "min-h-0 justify-end border-0 px-0" : "min-h-0 border-0 px-0"
+                    return virtualList.item({
+                      element: h.div.key(message.id).class(message.mine ? "min-h-0 justify-end border-0 px-0" : "min-h-0 border-0 px-0"),
+                      index
                     }).children(
                       h.span
                         .class(

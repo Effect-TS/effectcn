@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DateField } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import { DateFieldInput } from "#ui/date-field"
+import { DateField } from "#ui/date-field"
 
 const DateFieldIsoMessage = UiSchema.TaggedEnum({
   CommittedDateField: { date: Schema.NullOr(Schema.DateTimeUtc) }
@@ -26,7 +25,7 @@ export const DateFieldIso = Html.component({
       },
       view: (dateField) =>
         h.div.class("flex flex-col items-center gap-3").children(
-          DateFieldInput(h, dateField, { class: "font-mono" }).attr("aria-label", "Published"),
+          dateField.input(h.input.class("font-mono")).attr("aria-label", "Published"),
           h.p.class("m-0 font-mono text-xs text-muted-foreground tabular-nums").children(
             `published=${model.date === null ? "" : DateTime.formatIsoDateUtc(model.date)}`
           )

@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Meter } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MeterIndicator, MeterLabel, MeterRoot, MeterTrack, MeterValue } from "#ui/meter"
+import { Meter } from "#ui/meter"
 
 const MeterPasswordMessage = UiSchema.TaggedEnum({ UpdatedPassword: { value: Schema.String } })
 
@@ -30,16 +29,19 @@ export const MeterPassword = Html.component({
         .value(model.password)
         .on("input", ({ value }) => MeterPasswordMessage.UpdatedPassword({ value })),
       Meter(h, {
-        props: { value: score, max: checks.length, valueText: names[score]! },
+        props: {
+          value: score,
+          max: checks.length,
+          valueText: names[score]!,
+          size: "sm",
+          level: score <= 2 ? "high" : score <= 3 ? "medium" : "low"
+        },
         view: (meter) =>
-          MeterRoot(h, meter, {
-            size: "sm",
-            level: score <= 2 ? "high" : score <= 3 ? "medium" : "low"
-          }).children(
-            MeterLabel(h, meter).children("Strength"),
-            MeterValue(h, meter),
-            MeterTrack(h, meter).children(
-              MeterIndicator(h, meter)
+          meter.root(h.div).children(
+            meter.label(h.span).children("Strength"),
+            meter.value(h.span),
+            meter.track(h.div).children(
+              meter.indicator(h.div)
             )
           )
       })

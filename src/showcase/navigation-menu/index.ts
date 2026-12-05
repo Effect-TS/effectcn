@@ -55,11 +55,13 @@ export const showcase: Showcase = {
     }
   ],
   parts: [
-    { name: "root", description: "The <nav> landmark. Give it an aria-label when the page has more than one." },
+    { name: "root", description: "The <nav> landmark. Give it an aria-label when the page has more than one. It lays out by the orientation prop." },
     { name: "list", description: "The <ul> inside the root. It carries the arrow keys." },
     { name: "item", description: "An <li> inside the list, around one trigger or link." },
     { name: "trigger", description: "A <button>, { element, value, disabled }, that opens the panel of the item with value." },
+    { name: "chevron", description: "A <span> after a trigger's label, drawn as a chevron that turns while its panel is open." },
     { name: "link", description: "An <a> in the list or a panel, { element, active, closeOnClick }. The href is the consumer's." },
+    { name: "panelLink", description: "A link part for a panel, with a title and a <p> under it. The same options as link." },
     { name: "portal", description: "The top-layer <div> around the popup. It returns undefined while no panel shows." },
     { name: "positioner", description: "The <div> placed next to the open trigger." },
     { name: "popup", description: "The panel's card, sized to the open panel with --popup-width and --popup-height." },

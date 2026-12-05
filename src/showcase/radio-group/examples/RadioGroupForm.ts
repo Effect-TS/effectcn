@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { RadioGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { RadioGroupIndicator, RadioGroupLabel, RadioGroupLegend, RadioGroupRadio, RadioGroupRoot } from "#ui/radio-group"
 import { Button } from "#ui/button"
+import { RadioGroup } from "#ui/radio-group"
 
 const RadioGroupFormMessage = UiSchema.TaggedEnum({
   PickedContact: { value: Schema.String },
@@ -48,18 +47,18 @@ export const RadioGroupForm = Html.component({
           },
           onEmit: { Picked: ({ value }) => RadioGroupFormMessage.PickedContact({ value }) },
           view: (radioGroup) =>
-            RadioGroupRoot(h, radioGroup)
+            radioGroup.root(h.div)
               .attrs({
                 "aria-labelledby": "radio-group-contact",
                 "aria-describedby": invalid ? "radio-group-contact-error" : undefined
               })
               .children(
-                RadioGroupLegend(h).attr("id", "radio-group-contact").children(
+                radioGroup.legend(h.div).attr("id", "radio-group-contact").children(
                   "How should we reach you?"
                 ),
                 contacts.map(({ label, value }) =>
-                  RadioGroupLabel(h).children(
-                    RadioGroupRadio(h, radioGroup, { value }).children(RadioGroupIndicator(h, radioGroup, { value })),
+                  radioGroup.label(h.label).children(
+                    radioGroup.radio({ element: h.button, value }).children(radioGroup.indicator({ element: h.span, value })),
                     label
                   )
                 ),

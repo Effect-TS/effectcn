@@ -1,16 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Slider } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  SliderControl,
-  SliderHeader,
-  SliderIndicator,
-  SliderRoot,
-  SliderThumb,
-  SliderTrack,
-  SliderValue
-} from "#ui/slider"
+import { Slider } from "#ui/slider"
 
 const SliderRangeMessage = UiSchema.TaggedEnum({
   MovedSlider: { values: Schema.Array(Schema.Number) }
@@ -37,22 +28,24 @@ export const SliderRange = Html.component({
           Committed: () => undefined
         },
         view: (slider) =>
-          SliderRoot(h, slider).attr("aria-label", "Price range").children(
-            SliderHeader(h, slider).children(
+          slider.root(h.div).attr("aria-label", "Price range").children(
+            slider.header(h.div).children(
               h.span.class("text-[13px] font-medium").children("Price"),
-              SliderValue(h, slider).children(
+              slider.value(h.output).children(
                 `${price(slider.values[0])} – ${price(slider.values[1])}`
               )
             ),
-            SliderControl(h, slider).children(
-              SliderTrack(h, slider).children(
-                SliderIndicator(h, slider),
+            slider.control(h.div).children(
+              slider.track(h.div).children(
+                slider.indicator(h.div),
                 // A thumb of a slider whose value is an array needs its index.
-                SliderThumb(h, slider, {
+                slider.thumb({
+                  element: h.div,
                   input: h.input.attrs({ name: "min", "aria-label": "Minimum price" }),
                   index: 0
                 }),
-                SliderThumb(h, slider, {
+                slider.thumb({
+                  element: h.div,
                   input: h.input.attrs({ name: "max", "aria-label": "Maximum price" }),
                   index: 1
                 })

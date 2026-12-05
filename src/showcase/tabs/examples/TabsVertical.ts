@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Tabs } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { TabsIndicator, TabsList, TabsPanel, TabsRoot, TabsTab } from "#ui/tabs"
+import { Tabs } from "#ui/tabs"
 
 const settings = [
   { value: "general", label: "General", text: "The workspace name, its URL and its default language." },
@@ -34,15 +33,15 @@ export const TabsVertical = Html.component({
       },
       onEmit: { Selected: ({ value }) => TabsVerticalMessage.SelectedSetting({ value }) },
       view: (tabs) =>
-        TabsRoot(h, tabs, { class: "max-w-lg" }).children(
-          TabsList(h, tabs).children(
+        tabs.root(h.div.class("max-w-lg")).children(
+          tabs.list(h.div).children(
             settings.map(({ label, value }) =>
-              TabsTab(h, tabs, { value }).children(label)
+              tabs.tab({ element: h.button, value }).children(label)
             ),
-            TabsIndicator(h, tabs)
+            tabs.indicator(h.span)
           ),
           settings.map(({ label, text, value }) =>
-            TabsPanel(h, tabs, { value })?.children(
+            tabs.panel({ element: h.div, value })?.children(
               h.h4.class("m-0 text-sm font-semibold").children(label),
               h.p.class("m-0 text-[13px] text-muted-foreground").children(text)
             )

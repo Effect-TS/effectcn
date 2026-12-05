@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Checkbox } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CheckboxIndicator, CheckboxRoot } from "#ui/checkbox"
+import { Checkbox } from "#ui/checkbox"
 
 const CheckboxCardMessage = UiSchema.TaggedEnum({
   ToggledAddOn: { addOn: Schema.String, checked: Schema.Boolean }
@@ -41,7 +40,7 @@ export const CheckboxCard = Html.component({
               .class(
                 "flex cursor-pointer items-start gap-2.5 rounded-md border bg-card px-3.5 py-3 transition-colors duration-150 select-none hover:bg-accent has-[[data-checked]]:border-brand has-[[data-checked]]:bg-brand-wash"
               ).children(
-              CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox)),
+              checkbox.root(h.button).children(checkbox.indicator(h.span)),
               h.span.class("grid gap-1").children(
                 h.span.class("text-[13px] leading-4 font-medium").children(label),
                 h.span.class("text-[13px] text-muted-foreground").children(description)

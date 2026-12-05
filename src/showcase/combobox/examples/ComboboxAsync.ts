@@ -1,20 +1,7 @@
 import { Command, UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Combobox } from "@effect/ui-kit"
 import { Effect, Schema } from "effect"
-import {
-  ComboboxClear,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxPositioner,
-  ComboboxSpinner,
-  ComboboxStatus
-} from "#ui/combobox"
+import { Combobox } from "#ui/combobox"
 
 const cities = [
   "Amsterdam", "Athens", "Barcelona", "Berlin", "Bergen", "Brussels", "Budapest", "Copenhagen", "Dublin",
@@ -97,15 +84,15 @@ export const ComboboxAsync = Html.component({
       },
       view: (combobox) =>
         h.div.class("flex flex-col").children(
-          ComboboxLabel(h, combobox).children("Destination"),
-          ComboboxInputGroup(h, combobox).children(
-            ComboboxInput(h, combobox).attr("placeholder", "Type to search cities"),
-            model.searching && ComboboxSpinner(h),
-            ComboboxClear(h, combobox)
+          combobox.label(h.div).children("Destination"),
+          combobox.inputGroup(h.div).children(
+            combobox.input(h.input).attr("placeholder", "Type to search cities"),
+            model.searching && combobox.spinner(h.span),
+            combobox.clear({ element: h.button })
           ),
-          ComboboxPositioner(h, combobox).children(
-            ComboboxPopup(h, combobox).children(
-              ComboboxStatus(h, combobox).children(
+          combobox.positioner(h.div).children(
+            combobox.popup(h.div).children(
+              combobox.status(h.div).children(
                 model.searching
                   ? "Searching…"
                   : model.text.trim() === ""
@@ -114,11 +101,11 @@ export const ComboboxAsync = Html.component({
                   ? `No city matches “${model.text.trim()}”.`
                   : undefined
               ),
-              ComboboxList(h, combobox).children(
+              combobox.list(h.div).children(
                 combobox.items.map(({ label, value }) =>
-                  ComboboxItem(h, combobox, { value }).children(
+                  combobox.item({ element: h.div, value }).children(
                     label,
-                    ComboboxItemIndicator(h, combobox, { value })
+                    combobox.itemIndicator({ element: h.span, value })
                   )
                 )
               )

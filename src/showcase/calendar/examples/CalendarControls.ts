@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Calendar } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
 import { Button } from "#ui/button"
-import { CalendarGrid, CalendarHeading, CalendarNext, CalendarPrevious, CalendarRoot } from "#ui/calendar"
+import { Calendar, CalendarGrid } from "#ui/calendar"
 
 const CalendarControlsMessage = UiSchema.TaggedEnum({
   PickedCalendarDate: { date: Schema.DateTimeUtc },
@@ -65,11 +64,11 @@ export const CalendarControls = Html.component({
         RequestedMonth: ({ month }) => CalendarControlsMessage.RequestedCalendarMonth({ month })
       },
       view: (calendar) =>
-        CalendarRoot(h, calendar).children(
-          h.div.class("flex items-center gap-1").children(
-            CalendarPrevious(h, calendar),
+        calendar.root(h.div).children(
+          calendar.header(h.div).children(
+            calendar.previous(h.button),
             // The selects stand in for the title, which stays for screen readers.
-            CalendarHeading(h, calendar, { class: "sr-only" }),
+            calendar.months[0].heading(h.div.class("sr-only")).children(calendar.months[0].title),
             h.div.class("flex flex-1 justify-center gap-1").children(
               h.select.class(select).attr("aria-label", "Month")
                 .value(String(DateTime.getPartUtc(calendar.months[0].month, "month")))
@@ -84,7 +83,7 @@ export const CalendarControls = Html.component({
                   ...years.map((year) => h.option.attr("value", String(year)).children(String(year)))
                 )
             ),
-            CalendarNext(h, calendar)
+            calendar.next(h.button)
           ),
           CalendarGrid(h, calendar),
           h.div.class("flex items-center justify-between gap-2 border-t pt-2.5").children(

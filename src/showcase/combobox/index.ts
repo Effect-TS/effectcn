@@ -66,12 +66,12 @@ export const showcase: Showcase = {
   parts: [
     { name: "inputGroup", description: "A <div> around the input and its buttons. The popup is placed against it." },
     { name: "input", description: "The <input>, which is the combobox. Focus stays here while the list is used." },
-    { name: "trigger", description: "A <button> that toggles the popup. With inputInPopup it is the combobox." },
-    { name: "icon", description: "A <span> in the trigger." },
-    { name: "clear({ element })", description: "A <button> that clears the text and the value. undefined while there is nothing to clear." },
+    { name: "trigger", description: "A <button> that toggles the popup: a small chevron button, or with inputInPopup a select-like button that is the combobox." },
+    { name: "icon", description: "A <span> in the trigger: a chevron, or an up-and-down chevron with inputInPopup." },
+    { name: "clear({ element })", description: "A <button> that clears the text and the value. Drawn as a cross. undefined while there is nothing to clear." },
     { name: "chips", description: "A <div> around the chips and the input, with multiple." },
     { name: "chip({ element, value })", description: "A <div> per selected value. Draw combobox.selectedItems." },
-    { name: "chipRemove({ element, value })", description: "A <button> in a chip that removes its value." },
+    { name: "chipRemove({ element, value })", description: "A <button> in a chip that removes its value. Drawn as a cross: give it an aria-label." },
     { name: "label", description: "A <div> that names the input, the list and the popup." },
     { name: "value", description: "A <span> in the trigger with the selected label, with inputInPopup." },
     { name: "positioner", description: "A <div> the combobox places, a manual popover in the top layer." },
@@ -82,7 +82,9 @@ export const showcase: Showcase = {
     { name: "group / groupLabel({ element, group })", description: "A <div> around the items of one of combobox.groups, and its label." },
     { name: "separator", description: "A <div> between items." },
     { name: "empty", description: "A <div> whose children show only while no item matches." },
-    { name: "status", description: "A <div> live region, for a message such as a count or \"Searching\"." }
+    { name: "status", description: "A <div> live region, for a message such as a count or \"Searching\"." },
+    { name: "search", description: "Any element: with inputInPopup, the row at the top of the popup that holds ComboboxSearchIcon(h) and the input." },
+    { name: "spinner", description: "A <span>, hidden from screen readers, that spins while results load." }
   ],
   props: [
     { name: "open", type: "boolean", description: "Whether the popup shows. Required." },

@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Avatar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { AvatarFallback, AvatarImage, AvatarRoot, AvatarStatus } from "#ui/avatar"
+import { Avatar } from "#ui/avatar"
 
 const people = [
   { name: "Ada Moreau", initials: "AM", src: "/avatars/ada.svg", status: "online" },
@@ -21,12 +20,12 @@ export const AvatarPresence = Html.component({
       people.map((person) =>
         Avatar(h, {
           key: person.name,
-          props: { src: person.src },
+          props: { src: person.src, size: "lg" },
           view: (avatar) =>
-            AvatarRoot(h, avatar, { size: "lg" }).children(
-              AvatarImage(h, avatar, { alt: person.name }),
-              AvatarFallback(h, avatar)?.children(person.initials),
-              AvatarStatus(h, { status: person.status })
+            avatar.root(h.span).children(
+              avatar.image(h.img.attr("alt", person.name)),
+              avatar.fallback(h.span)?.children(person.initials),
+              avatar.status(h.span, person.status)
             )
         })
       )

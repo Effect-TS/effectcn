@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu, Menubar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuItem, MenuPopup, MenuPositioner } from "#ui/menu"
-import { MenubarRoot, MenubarTrigger } from "#ui/menubar"
+import { Menu } from "#ui/menu"
+import { Menubar } from "#ui/menubar"
 
 const MenubarDisabledMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: { menu: Schema.String },
@@ -53,11 +52,11 @@ export const MenubarDisabled = Html.component({
         // Not modal: the page still scrolls and takes presses while a menu is open.
         props: { modal: false, loopFocus: false },
         view: (menubar) =>
-          MenubarRoot(h, menubar, { label: "Document" }).children(
+          menubar.root(h.div.attr("aria-label", "Document")).children(
             menus.map(({ disabled, items, name }) =>
               Menu(h, {
                 key: name,
-                props: { open: model.open === name, items, disabled, sideOffset: 6 },
+                props: { variant: "menubar", open: model.open === name, items, disabled, sideOffset: 6 },
                 onEmit: {
                   RequestedOpen: () => MenubarDisabledMessage.RequestedOpenMenu({ menu: name }),
                   RequestedClose: () => MenubarDisabledMessage.RequestedCloseMenu({ menu: name }),
@@ -68,11 +67,11 @@ export const MenubarDisabled = Html.component({
                 },
                 view: (menu) =>
                   h.div.children(
-                    MenubarTrigger(h, menu).children(name),
-                    MenuPositioner(h, menu).children(
-                      MenuPopup(h, menu).children(
+                    menu.trigger({ element: h.button }).children(name),
+                    menu.positioner(h.div).children(
+                      menu.popup(h.div).children(
                         items.map(({ label, value }) =>
-                          MenuItem(h, menu, { value }).children(label)
+                          menu.item({ element: h.div, value }).children(label)
                         )
                       )
                     )

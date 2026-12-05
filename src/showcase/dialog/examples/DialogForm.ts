@@ -1,17 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Dialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DialogBackdrop,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogTitle,
-  DialogViewport
-} from "#ui/dialog"
+import { Dialog } from "#ui/dialog"
 
 const Profile = Schema.Struct({ name: Schema.String, username: Schema.String })
 
@@ -57,13 +48,13 @@ export const DialogForm = Html.component({
           dialog.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children("Edit profile"),
           h.p.class("m-0 text-xs text-muted-foreground tabular-nums").children(`${model.saved.name} · @${model.saved.username}`),
           dialog.portal(h.div)?.children(
-            DialogBackdrop(h, dialog),
-            DialogViewport(h, dialog).children(
-              DialogPopup(h, dialog).children(
+            dialog.backdrop(h.div),
+            dialog.viewport(h.div).children(
+              dialog.popup(h.div).children(
                 h.form.class("flex flex-col gap-4").on("submit", DialogFormMessage.SubmittedProfile()).children(
-                  DialogHeader(h).children(
-                    DialogTitle(h, dialog).children("Edit profile"),
-                    DialogDescription(h, dialog).children(
+                  dialog.header(h.div).children(
+                    dialog.title(h.h2).children("Edit profile"),
+                    dialog.description(h.p).children(
                       "Change how your name shows to the rest of the team."
                     )
                   ),
@@ -80,7 +71,7 @@ export const DialogForm = Html.component({
                       .value(model.draft.username)
                       .on("input", ({ value }) => DialogFormMessage.UpdatedUsername({ value }))
                   ),
-                  DialogFooter(h).children(
+                  dialog.footer(h.div).children(
                     dialog.close(h.button.class(buttonVariants({ variant: "outline" }))).children("Cancel"),
                     h.button.class(buttonVariants()).attr("type", "submit").children("Save changes")
                   )

@@ -1,8 +1,7 @@
 import { Command, UiSchema } from "@effect/ui"
 import { Html, HtmlFiles } from "@effect/ui/html"
-import { FileDrop } from "@effect/ui-kit"
 import { Array as Arr, Effect, Schema } from "effect"
-import { FileDropHint, FileDropIcon, FileDropTitle, FileDropTrigger, FileDropZone } from "#ui/file-drop"
+import { FileDrop } from "#ui/file-drop"
 
 const FileDropPreviewsMessage = UiSchema.TaggedEnum({
   PickedImages: { files: Schema.Array(Schema.instanceOf(File)) },
@@ -66,10 +65,10 @@ export const FileDropPreviews = Html.component({
       },
       view: (fileDrop) =>
         h.div.class("mx-auto flex w-full max-w-sm flex-col gap-3").children(
-          FileDropZone(h, fileDrop).children(
-            FileDropIcon(h).children(ImageIcon(h)),
-            FileDropTitle(h).children("Drop photos here, or ", FileDropTrigger(h, fileDrop).children("browse")),
-            FileDropHint(h).children("Images only")
+          fileDrop.root(h.div).children(
+            fileDrop.icon(h.span).children(ImageIcon(h)),
+            fileDrop.title(h.p).children("Drop photos here, or ", fileDrop.trigger(h.button).children("browse")),
+            fileDrop.hint(h.p).children("Images only")
           ),
           model.error !== null && h.p.class("m-0 text-xs text-destructive").attr("role", "alert").children(model.error),
           model.images.length > 0 &&

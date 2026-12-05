@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Select } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectPopup, SelectPositioner, SelectTrigger, SelectValue } from "#ui/select"
+import { Select } from "#ui/select"
 
 const sizes = [
   { size: "sm", name: "Small" },
@@ -43,7 +42,7 @@ export const SelectSizes = Html.component({
       sizes.map(({ name, size }) =>
         Select(h, {
           key: size,
-          props: { open: model.open === size, value: model.intervals[size] ?? null, items: intervals },
+          props: { open: model.open === size, value: model.intervals[size] ?? null, items: intervals, size },
           onEmit: {
             RequestedOpen: () => SelectSizesMessage.RequestedOpenInterval({ size }),
             RequestedClose: () => SelectSizesMessage.RequestedCloseInterval({ size }),
@@ -53,16 +52,16 @@ export const SelectSizes = Html.component({
           },
           view: (select) =>
             h.div.children(
-              SelectTrigger(h, select, { size }).attr("aria-label", `${name} interval`).children(
-                SelectValue(h, select),
-                SelectIcon(h, select)
+              select.trigger(h.button).attr("aria-label", `${name} interval`).children(
+                select.value(h.span),
+                select.icon(h.span)
               ),
-              SelectPositioner(h, select).children(
-                SelectPopup(h, select, { size }).children(
+              select.positioner(h.div).children(
+                select.popup(h.div).children(
                   intervals.map(({ label, value }) =>
-                    SelectItem(h, select, { value }).children(
-                      SelectItemText(h, select).children(label),
-                      SelectItemIndicator(h, select, { value })
+                    select.item({ element: h.div, value }).children(
+                      select.itemText(h.div).children(label),
+                      select.itemIndicator({ element: h.span, value })
                     )
                   )
                 )

@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Form } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { FormActions, FormRoot } from "#ui/form"
+import { Form } from "#ui/form"
 import { inputVariants } from "#ui/input"
 
 const Entries = Schema.Array(Schema.Tuple([Schema.String, Schema.String]))
@@ -27,7 +26,7 @@ export const FormSubmittedValues = Html.component({
     Form(h, {
       onEmit: { Submitted: ({ entries }) => FormSubmittedValuesMessage.SubmittedForm({ entries }) },
       view: (form) =>
-        FormRoot(h, form).children(
+        form.root(h.form).children(
           h.div.class("flex flex-col gap-1.5").children(
             h.label.class("text-[13px] font-medium").attr("for", "form-values-title").children("Title"),
             h.input.class(inputVariants()).attrs({ id: "form-values-title", name: "title", value: "Quarterly report" })
@@ -48,7 +47,7 @@ export const FormSubmittedValues = Html.component({
               )
             )
           ),
-          FormActions(h).children(
+          form.actions(h.div).children(
             h.button.class(buttonVariants()).attr("type", "submit").children("Save")
           ),
           model.entries === null ? null : h.dl.class(

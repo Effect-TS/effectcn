@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Slider } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { SliderControl, SliderIndicator, SliderRoot, SliderThumb, SliderTrack } from "#ui/slider"
+import { Slider } from "#ui/slider"
 
 const SliderBasicMessage = UiSchema.TaggedEnum({
   MovedSlider: { value: Schema.Number },
@@ -31,11 +30,11 @@ export const SliderBasic = Html.component({
             typeof value === "number" ? SliderBasicMessage.CommittedSlider({ value }) : undefined
         },
         view: (slider) =>
-          SliderRoot(h, slider).children(
-            SliderControl(h, slider).children(
-              SliderTrack(h, slider).children(
-                SliderIndicator(h, slider),
-                SliderThumb(h, slider, { input: h.input.attrs({ name: "volume", "aria-label": "Volume" }) })
+          slider.root(h.div).children(
+            slider.control(h.div).children(
+              slider.track(h.div).children(
+                slider.indicator(h.div),
+                slider.thumb({ element: h.div, input: h.input.attrs({ name: "volume", "aria-label": "Volume" }) })
               )
             )
           )

@@ -1,9 +1,8 @@
 import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { ScrollArea, ScrollAreaOrientation } from "@effect/ui-kit"
-import { cn } from "#lib/cn"
-
-type ScrollAreaParts = Component.Headless.Parts<typeof ScrollArea>
+import { Html } from "@effect/ui/html"
+import { ScrollArea as KitScrollArea, ScrollAreaProps as KitScrollAreaProps } from "@effect/ui-kit"
+import { Schema } from "effect"
+import { layout, styled } from "#lib/cn"
 
 // Each mask is one literal, so Tailwind's scanner sees the whole class.
 const fades = {
@@ -17,68 +16,73 @@ const visibilities = {
   always: "opacity-100"
 } as const
 
-export type ScrollAreaFade = keyof typeof fades
-export type ScrollAreaScrollbarVisibility = keyof typeof visibilities
+const ScrollAreaFade = Schema.Literals(["none", "x", "y"])
+export type ScrollAreaFade = typeof ScrollAreaFade.Type
 
-interface ClassOption {
-  readonly class?: string | undefined
-}
+const ScrollAreaScrollbars = Schema.Literals(["hover", "always"])
+export type ScrollAreaScrollbars = typeof ScrollAreaScrollbars.Type
 
-/** The frame. Give it a size with `class`: `ScrollAreaRoot(h, scrollArea, { class: "h-64 w-56" })`. */
-export const ScrollAreaRoot = <Msg>(h: Html.H<Msg>, scrollArea: ScrollAreaParts, options: ClassOption = {}) =>
-  scrollArea.root(h.div.class(cn("overflow-hidden rounded-md border bg-background", options.class)))
+/** The kit's ScrollArea props, the viewport's `fade`, and when the `scrollbars` show. */
+const ScrollAreaProps = Schema.Struct({
+  ...KitScrollAreaProps.fields,
+  fade: Schema.optional(ScrollAreaFade),
+  scrollbars: Schema.optional(ScrollAreaScrollbars)
+})
+export type ScrollAreaProps = typeof ScrollAreaProps.Type
 
-/**
- * The element that scrolls. `fade` masks the edges the content overflows,
- * from the kit's `--scroll-area-overflow-*` variables, so an edge with nothing
- * beyond it stays sharp.
- */
-export const ScrollAreaViewport = <Msg>(
-  h: Html.H<Msg>,
-  scrollArea: ScrollAreaParts,
-  options: ClassOption & { readonly fade?: ScrollAreaFade | undefined } = {}
-) =>
-  scrollArea.viewport(
-    h.div.class(cn(
-      "size-full overscroll-contain rounded-[inherit] -outline-offset-2 [&::-webkit-scrollbar]:hidden",
-      fades[options.fade ?? "none"],
-      options.class
-    ))
-  )
-
-/** The content. Padding goes here, not on the viewport. */
-export const ScrollAreaContent = <Msg>(h: Html.H<Msg>, scrollArea: ScrollAreaParts, options: ClassOption = {}) =>
-  scrollArea.content(h.div.class(cn(options.class)))
+const thumb = layout(
+  "flex-1 rounded-full bg-foreground/25 transition-colors duration-150 hover:bg-foreground/40 " +
+    "data-[scrolling]:bg-foreground/40"
+)
 
 /**
- * A scrollbar with its thumb. `undefined` while its axis doesn't overflow,
- * unless `keepMounted`. It shows on hover and while scrolling, or always.
+ * The kit's ScrollArea with every part styled. Give the root a size:
+ * `scrollArea.root(h.div.class("h-64 w-56"))`.
  */
-export const ScrollAreaScrollbar = <Msg>(
-  h: Html.H<Msg>,
-  scrollArea: ScrollAreaParts,
-  options: ClassOption & {
-    readonly orientation?: ScrollAreaOrientation | undefined
-    readonly keepMounted?: boolean | undefined
-    readonly visibility?: ScrollAreaScrollbarVisibility | undefined
-  } = {}
-) =>
-  scrollArea.scrollbar({
-    orientation: options.orientation,
-    keepMounted: options.keepMounted,
-    element: h.div.class(cn(
-      "z-10 flex touch-none p-0.5 transition-opacity duration-150 select-none " +
-        "data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col " +
-        "data-[orientation=vertical]:w-2.5",
-      visibilities[options.visibility ?? "hover"],
-      options.class
-    )),
-    thumb: h.div.class(
-      "flex-1 rounded-full bg-foreground/25 transition-colors duration-150 hover:bg-foreground/40 " +
-        "data-[scrolling]:bg-foreground/40"
-    )
-  })
+export const ScrollArea = Html.component({
+  name: "ScrollArea",
+  props: ScrollAreaProps,
+  model: Schema.Struct({}),
+  message: Schema.Never
+}).make({
+  init: () => ({}),
+  update: ($) => $.model,
+  parts: (p) => {
+    const { fade = "none", scrollbars = "hover", ...props } = p.props
+    return p.child(KitScrollArea, {
+      props,
+      parts: (scrollArea) => {
+        const scrollbar = styled(
+          scrollArea.scrollbar,
+          "z-10 flex touch-none p-0.5 transition-opacity duration-150 select-none " +
+            "data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col " +
+            "data-[orientation=vertical]:w-2.5",
+          visibilities[scrollbars]
+        )
+        return {
+          ...scrollArea,
+          fade,
+          scrollbars,
+          /** The frame. */
+          root: styled(scrollArea.root, "overflow-hidden rounded-md border bg-background"),
+          /**
+           * The element that scrolls. `fade` masks the edges the content overflows,
+           * so an edge with nothing beyond it stays sharp.
+           */
+          viewport: styled(
+            scrollArea.viewport,
+            "size-full overscroll-contain rounded-[inherit] -outline-offset-2 [&::-webkit-scrollbar]:hidden",
+            fades[fade]
+          ),
+          /** A scrollbar, `{ element, thumb, orientation?, keepMounted? }`, with both styled. */
+          scrollbar: ((options) =>
+            scrollbar({ ...options, thumb: thumb(options.thumb) as typeof options.thumb })) as typeof scrollbar,
+          corner: styled(scrollArea.corner, "bg-transparent")
+        }
+      }
+    })
+  }
+})
 
-/** The square where two scrollbars meet. `undefined` unless both axes overflow. */
-export const ScrollAreaCorner = <Msg>(h: Html.H<Msg>, scrollArea: ScrollAreaParts, options: ClassOption = {}) =>
-  scrollArea.corner(h.div.class(cn("bg-transparent", options.class)))
+/** What a `ScrollArea`'s `view` closure receives. */
+export type ScrollAreaParts = Component.Headless.Parts<typeof ScrollArea>

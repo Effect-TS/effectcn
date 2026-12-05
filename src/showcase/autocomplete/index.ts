@@ -58,8 +58,8 @@ export const showcase: Showcase = {
     { name: "inputGroup", description: "A <div> around the input and its buttons. The popup is placed against it." },
     { name: "input", description: "The <input>, which is the combobox and the form field." },
     { name: "trigger", description: "A <button> that toggles the popup." },
-    { name: "icon", description: "A <span> in the trigger." },
-    { name: "clear({ element })", description: "A <button> that clears the text. undefined while the text is empty." },
+    { name: "icon", description: "A <span> in the trigger, drawn as a chevron." },
+    { name: "clear({ element })", description: "A <button> that clears the text. Drawn as a cross. undefined while the text is empty." },
     { name: "label", description: "A <div> that names the input, the list and the popup." },
     { name: "positioner", description: "A <div> the autocomplete places, a manual popover in the top layer." },
     { name: "popup", description: "A <div> in the positioner: the box to style." },
@@ -68,9 +68,12 @@ export const showcase: Showcase = {
     { name: "group / groupLabel({ element, group })", description: "A <div> around the items of one of autocomplete.groups, and its label." },
     { name: "separator", description: "A <div> between items." },
     { name: "empty", description: "A <div> whose children show only while no item matches." },
-    { name: "status", description: "A <div> live region, for a message such as a count." }
+    { name: "status", description: "A <div> live region, for a message such as a count." },
+    { name: "panel", description: "Any element: the card of an inline autocomplete, with the input on top and the list below." },
+    { name: "shortcut", description: "A <kbd> at the end of an item, for a keyboard shortcut." }
   ],
   props: [
+    { name: "variant", type: "\"default\" | \"command\"", description: "The input group's look. \"command\" is the borderless row at the top of a panel." },
     { name: "open", type: "boolean", description: "Whether the popup shows. Required." },
     { name: "value", type: "string", description: "The input's text. Required." },
     { name: "items", type: "ReadonlyArray<{ value, label, disabled?, group? }>", description: "Every suggestion, in drawing order." },

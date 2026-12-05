@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { NavigationLinks } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { NavigationLinksBadge, NavigationLinksItem, NavigationLinksLink, NavigationLinksList, NavigationLinksRoot } from "#ui/navigation-links"
+import { NavigationLinks } from "#ui/navigation-links"
 
 const NavigationLinksIconsMessage = UiSchema.TaggedEnum({
   ClickedLink: { path: Schema.String }
@@ -28,11 +27,11 @@ export const NavigationLinksIcons = Html.component({
     NavigationLinks(h, {
       props: { orientation: "vertical" },
       view: (navigationLinks) =>
-        NavigationLinksRoot(h, navigationLinks, { label: "Mailboxes", orientation: "vertical", class: "w-56" }).children(
-          NavigationLinksList(h, navigationLinks).children(
+        navigationLinks.root(h.nav.class("w-56")).attr("aria-label", "Mailboxes").children(
+          navigationLinks.list(h.ul).children(
             pages.map((page) =>
-              NavigationLinksItem(h, navigationLinks, { key: page.path }).children(
-                NavigationLinksLink(h, navigationLinks, { href: page.path, active: page.path === model.path })
+              navigationLinks.item(h.li.key(page.path)).children(
+                navigationLinks.link({ element: h.a.attr("href", page.path), active: page.path === model.path })
                   .on("click", NavigationLinksIconsMessage.ClickedLink({ path: page.path }), { preventDefault: "always" })
                   .children(
                   h.el("svg")
@@ -47,7 +46,7 @@ export const NavigationLinksIcons = Html.component({
                     })
                     .children(h.el("path").attr("d", page.icon)),
                   page.label,
-                  page.count === 0 ? undefined : NavigationLinksBadge(h).children(String(page.count))
+                  page.count === 0 ? undefined : navigationLinks.badge(h.span).children(String(page.count))
                 )
               )
             )

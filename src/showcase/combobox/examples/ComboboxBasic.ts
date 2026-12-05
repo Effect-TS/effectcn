@@ -1,19 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Combobox } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  ComboboxClear,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxPositioner,
-  ComboboxTrigger
-} from "#ui/combobox"
+import { Combobox } from "#ui/combobox"
 
 const frameworks = [
   { value: "next", label: "Next.js" },
@@ -69,19 +57,19 @@ export const ComboboxBasic = Html.component({
       },
       view: (combobox) =>
         h.div.children(
-          ComboboxInputGroup(h, combobox).children(
-            ComboboxInput(h, combobox).attrs({ placeholder: "Select a framework", "aria-label": "Framework" }),
-            ComboboxClear(h, combobox),
-            ComboboxTrigger(h, combobox)
+          combobox.inputGroup(h.div).children(
+            combobox.input(h.input).attrs({ placeholder: "Select a framework", "aria-label": "Framework" }),
+            combobox.clear({ element: h.button }),
+            combobox.trigger(h.button).children(combobox.icon(h.span))
           ),
-          ComboboxPositioner(h, combobox).children(
-            ComboboxPopup(h, combobox).children(
-              ComboboxEmpty(h, combobox).children("No framework found."),
-              ComboboxList(h, combobox).children(
+          combobox.positioner(h.div).children(
+            combobox.popup(h.div).children(
+              combobox.empty(h.div).children("No framework found."),
+              combobox.list(h.div).children(
                 combobox.items.map(({ label, value }) =>
-                  ComboboxItem(h, combobox, { value }).children(
+                  combobox.item({ element: h.div, value }).children(
                     label,
-                    ComboboxItemIndicator(h, combobox, { value })
+                    combobox.itemIndicator({ element: h.span, value })
                   )
                 )
               )

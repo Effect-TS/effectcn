@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, Fieldset } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FieldLabel, FieldRoot } from "#ui/field"
-import { FieldsetLegend, FieldsetRoot } from "#ui/fieldset"
+import { Field } from "#ui/field"
+import { Fieldset } from "#ui/fieldset"
 import { Input } from "#ui/input"
 
 const FieldName = Schema.Literals(["street", "city", "contact", "phone"])
@@ -44,8 +43,8 @@ export const FieldsetNested = Html.component({
       Field(h, {
         key: name,
         view: (field) =>
-          FieldRoot(h, field).children(
-            FieldLabel(h, field).children(label),
+          field.root(h.div).children(
+            field.label(h.label).children(label),
             Input(h, {
               element: field.control(h.input),
               props: { value: model[name] },
@@ -61,10 +60,10 @@ export const FieldsetNested = Html.component({
       ),
       Fieldset(h, {
         key: "shipping",
-        props: { disabled: !model.shipping },
+        props: { disabled: !model.shipping, variant: "card" },
         view: (outerFieldset) =>
-          FieldsetRoot(h, outerFieldset, { variant: "card" }).children(
-            FieldsetLegend(h, outerFieldset).children("Shipping address"),
+          outerFieldset.root(h.fieldset).children(
+            outerFieldset.legend(h.div).children("Shipping address"),
             text("street", "Street"),
             text("city", "City"),
             h.label.class("flex items-center gap-2 text-[13px]").children(
@@ -77,8 +76,8 @@ export const FieldsetNested = Html.component({
               key: "contact",
               props: { disabled: !model.separateContact },
               view: (innerFieldset) =>
-                FieldsetRoot(h, innerFieldset).children(
-                  FieldsetLegend(h, innerFieldset).children("Delivery contact"),
+                innerFieldset.root(h.fieldset).children(
+                  innerFieldset.legend(h.div).children("Delivery contact"),
                   text("contact", "Name"),
                   text("phone", "Phone")
                 )

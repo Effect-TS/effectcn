@@ -1,17 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { AlertDialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  AlertDialogBackdrop,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogPopup,
-  AlertDialogTitle,
-  AlertDialogViewport
-} from "#ui/alert-dialog"
+import { AlertDialog } from "#ui/alert-dialog"
 
 const AlertDialogRowsMessage = UiSchema.TaggedEnum({
   RequestedOpenAlertDialog: { triggerId: Schema.NullOr(Schema.String) },
@@ -80,18 +71,18 @@ export const AlertDialogRows = Html.component({
               )
             ),
           alertDialog.portal(h.div)?.children(
-            AlertDialogBackdrop(h, alertDialog),
-            AlertDialogViewport(h, alertDialog).children(
-              AlertDialogPopup(h, alertDialog).children(
-                AlertDialogHeader(h).children(
-                  AlertDialogTitle(h, alertDialog).children(
+            alertDialog.backdrop(h.div),
+            alertDialog.viewport(h.div).children(
+              alertDialog.popup(h.div).children(
+                alertDialog.header(h.div).children(
+                  alertDialog.title(h.h2).children(
                     `Revoke “${current?.name ?? "this key"}”?`
                   ),
-                  AlertDialogDescription(h, alertDialog).children(
+                  alertDialog.description(h.p).children(
                     "Requests signed with this key start failing right away."
                   )
                 ),
-                AlertDialogFooter(h).children(
+                alertDialog.footer(h.div).children(
                   alertDialog.initialFocus(
                     alertDialog.close(h.button.class(buttonVariants({ variant: "outline" })))
                   ).children("Cancel"),

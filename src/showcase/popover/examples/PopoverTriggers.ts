@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Popover } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { PopoverDescription, PopoverPopup, PopoverPositioner, PopoverTitle, PopoverViewport } from "#ui/popover"
+import { Popover } from "#ui/popover"
 
 const PopoverTriggersMessage = UiSchema.TaggedEnum({
   RequestedOpenPopover: { triggerId: Schema.NullOr(Schema.String) },
@@ -50,12 +49,12 @@ export const PopoverTriggers = Html.component({
             }).children(initials)
           ),
           popover.portal(h.div)?.children(
-            PopoverPositioner(h, popover).children(
-              PopoverPopup(h, popover).children(
+            popover.positioner(h.div).children(
+              popover.popup(h.div).children(
                 // The viewport keeps the last trigger's content for a moment, so the two can cross-fade.
-                PopoverViewport(h, popover).children(
-                  PopoverTitle(h, popover).children(member.name),
-                  PopoverDescription(h, popover).children(member.role),
+                popover.viewport(h.div).children(
+                  popover.title(h.h2).children(member.name),
+                  popover.description(h.p).children(member.role),
                   h.p.class("m-0 border-t pt-2 text-[13px] leading-normal").children(member.note)
                 )
               )

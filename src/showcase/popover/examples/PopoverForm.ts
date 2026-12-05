@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Popover } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { PopoverDescription, PopoverPopup, PopoverPositioner, PopoverTitle } from "#ui/popover"
+import { Popover } from "#ui/popover"
 
 const Dimension = Schema.Literals(["width", "maxWidth", "height"])
 
@@ -55,10 +54,10 @@ export const PopoverForm = Html.component({
           ),
           h.p.class("m-0 text-xs text-muted-foreground tabular-nums").children(`${model.width} × ${model.height}, at most ${model.maxWidth}`),
           popover.portal(h.div)?.children(
-            PopoverPositioner(h, popover).children(
-              PopoverPopup(h, popover).children(
-                PopoverTitle(h, popover).children("Dimensions"),
-                PopoverDescription(h, popover).children("Set the size of the layer."),
+            popover.positioner(h.div).children(
+              popover.popup(h.div).children(
+                popover.title(h.h2).children("Dimensions"),
+                popover.description(h.p).children("Set the size of the layer."),
                 h.div.class("mt-1 flex flex-col gap-2").children(
                   ...fields.map(({ label, name }) =>
                     h.label.class(labelClass).children(

@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Meter } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MeterIndicator, MeterLabel, MeterRoot, MeterTrack, MeterValue } from "#ui/meter"
+import { Meter } from "#ui/meter"
 
 const sizes = [
   { size: "sm", value: 35 },
@@ -21,13 +20,13 @@ export const MeterSizes = Html.component({
       sizes.map(({ size, value }) =>
         Meter(h, {
           key: size,
-          props: { value },
+          props: { value, size },
           view: (meter) =>
-            MeterRoot(h, meter, { size }).children(
-              MeterLabel(h, meter).children(size),
-              MeterValue(h, meter),
-              MeterTrack(h, meter).children(
-                MeterIndicator(h, meter)
+            meter.root(h.div).children(
+              meter.label(h.span).children(size),
+              meter.value(h.span),
+              meter.track(h.div).children(
+                meter.indicator(h.div)
               )
             )
         })

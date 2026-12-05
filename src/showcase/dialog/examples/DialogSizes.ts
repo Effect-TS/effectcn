@@ -1,17 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Dialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DialogBackdrop,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogTitle,
-  DialogViewport
-} from "#ui/dialog"
+import { Dialog } from "#ui/dialog"
 
 const DialogSizesMessage = UiSchema.TaggedEnum({
   RequestedOpenDialog: { triggerId: Schema.NullOr(Schema.String) },
@@ -51,18 +42,18 @@ export const DialogSizes = Html.component({
             dialog.trigger(h.button.class(buttonVariants({ variant: "outline" })).attr("id", id)).children(label)
           ),
           dialog.portal(h.div)?.children(
-            DialogBackdrop(h, dialog),
-            DialogViewport(h, dialog, { size: current.size }).children(
-              DialogPopup(h, dialog, { size: current.size }).children(
-                DialogHeader(h).children(
-                  DialogTitle(h, dialog).children(`${current.label} dialog`),
-                  DialogDescription(h, dialog).children(
+            dialog.backdrop(h.div),
+            dialog.viewport(h.div).children(
+              dialog.popup(h.div).children(
+                dialog.header(h.div).children(
+                  dialog.title(h.h2).children(`${current.label} dialog`),
+                  dialog.description(h.p).children(
                     current.size === "full"
                       ? "The viewport drops its padding and the popup fills it."
                       : "The popup's width comes from the size option."
                   )
                 ),
-                DialogFooter(h).children(
+                dialog.footer(h.div).children(
                   dialog.close(h.button.class(buttonVariants())).children("Close")
                 )
               )

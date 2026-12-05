@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Checkbox, CheckboxGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CheckboxIndicator, CheckboxRoot } from "#ui/checkbox"
-import { CheckboxGroupItem, CheckboxGroupMembers, CheckboxGroupRoot } from "#ui/checkbox-group"
+import { Checkbox } from "#ui/checkbox"
+import { CheckboxGroup } from "#ui/checkbox-group"
 
 const CheckboxGroupParentMessage = UiSchema.TaggedEnum({
   UpdatedPermissions: { value: Schema.Array(Schema.String) }
@@ -31,25 +30,25 @@ export const CheckboxGroupParent = Html.component({
         props: { value: model.permissions, allValues: permissions.map(({ value }) => value) },
         onEmit: { Updated: ({ value }) => CheckboxGroupParentMessage.UpdatedPermissions({ value }) },
         view: (checkboxGroup) =>
-          CheckboxGroupRoot(h, checkboxGroup).attr("aria-label", "Permissions").children(
+          checkboxGroup.root(h.div).attr("aria-label", "Permissions").children(
             // The parent is mixed while some are ticked. A click ticks all, then none, then brings the mix back.
-            CheckboxGroupItem(h).children(
+            checkboxGroup.item(h.label).children(
               Checkbox(h, {
                 key: "all",
                 props: { parent: true },
                 view: (checkbox) =>
-                  CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox))
+                  checkbox.root(h.button).children(checkbox.indicator(h.span))
               }),
               "All permissions"
             ),
-            CheckboxGroupMembers(h).children(
+            checkboxGroup.members(h.div).children(
               permissions.map(({ label, value }) =>
-                CheckboxGroupItem(h).children(
+                checkboxGroup.item(h.label).children(
                   Checkbox(h, {
                     key: value,
                     props: { value },
                     view: (checkbox) =>
-                      CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox))
+                      checkbox.root(h.button).children(checkbox.indicator(h.span))
                   }),
                   label
                 )

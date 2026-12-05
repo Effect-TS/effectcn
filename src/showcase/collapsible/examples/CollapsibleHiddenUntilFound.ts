@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Collapsible, CollapsibleToggleReason } from "@effect/ui-kit"
+import { CollapsibleToggleReason } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CollapsiblePanel, CollapsibleRoot, CollapsibleTrigger } from "#ui/collapsible"
+import { Collapsible } from "#ui/collapsible"
 
 const CollapsibleHiddenUntilFoundMessage = UiSchema.TaggedEnum({
   ToggledCollapsible: { open: Schema.Boolean, reason: CollapsibleToggleReason }
@@ -27,9 +27,9 @@ export const CollapsibleHiddenUntilFound = Html.component({
           Settled: () => undefined
         },
         view: (collapsible) =>
-          CollapsibleRoot(h, collapsible).children(
-            CollapsibleTrigger(h, collapsible).children("Where is the lighthouse?"),
-            CollapsiblePanel(h, collapsible)?.children(
+          collapsible.root(h.div).children(
+            collapsible.trigger(h.button).children("Where is the lighthouse?"),
+            collapsible.panel(h.div)?.children(
               h.p.class("m-0 px-2.5 pt-1 pb-2.5 text-[13px] leading-relaxed text-muted-foreground").children(
                 "The lighthouse stands on Skerryvore, twelve miles off the coast of Tiree."
               )

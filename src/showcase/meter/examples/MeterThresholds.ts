@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Meter } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MeterIndicator, MeterLabel, MeterRoot, MeterTrack, MeterValue } from "#ui/meter"
+import { Meter } from "#ui/meter"
 
 const MeterThresholdsMessage = UiSchema.TaggedEnum({ UpdatedLoad: { value: Schema.String } })
 
@@ -21,13 +20,13 @@ export const MeterThresholds = Html.component({
     h.div.class("flex w-full max-w-sm flex-col gap-4").children(
       // The meter has no states of its own, so the level comes from the Model.
       Meter(h, {
-        props: { value: model.load },
+        props: { value: model.load, level: levelOf(model.load) },
         view: (meter) =>
-          MeterRoot(h, meter, { level: levelOf(model.load) }).children(
-            MeterLabel(h, meter).children("CPU load"),
-            MeterValue(h, meter),
-            MeterTrack(h, meter).children(
-              MeterIndicator(h, meter)
+          meter.root(h.div).children(
+            meter.label(h.span).children("CPU load"),
+            meter.value(h.span),
+            meter.track(h.div).children(
+              meter.indicator(h.div)
             )
           )
       }),

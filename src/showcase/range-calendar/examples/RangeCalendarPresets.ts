@@ -1,9 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { RangeCalendar } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
 import { Button } from "#ui/button"
-import { RangeCalendarGrid, RangeCalendarHeader, RangeCalendarRoot } from "#ui/range-calendar"
+import { CalendarGrid, CalendarHeader } from "#ui/calendar"
+import { RangeCalendar } from "#ui/range-calendar"
 
 const DateRange = Schema.Struct({ start: Schema.DateTimeUtc, end: Schema.DateTimeUtc })
 type DateRange = typeof DateRange.Type
@@ -71,15 +71,15 @@ export const RangeCalendarPresets = Html.component({
         )
       ),
       RangeCalendar(h, {
-        props: { value: model.range, month: model.month, today, max: today, locale: "en-US" },
+        props: { value: model.range, month: model.month, today, max: today, locale: "en-US", variant: "ghost" },
         onEmit: {
           Picked: ({ end, start }) => RangeCalendarPresetsMessage.PickedCalendarRange({ range: { start, end } }),
           RequestedMonth: ({ month }) => RangeCalendarPresetsMessage.RequestedCalendarMonth({ month })
         },
         view: (rangeCalendar) =>
-          RangeCalendarRoot(h, rangeCalendar, { variant: "ghost", class: "p-3" }).children(
-            RangeCalendarHeader(h, rangeCalendar),
-            RangeCalendarGrid(h, rangeCalendar)
+          rangeCalendar.root(h.div.class("p-3")).children(
+            CalendarHeader(h, rangeCalendar),
+            CalendarGrid(h, rangeCalendar)
           )
       })
     )

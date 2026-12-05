@@ -61,9 +61,11 @@ export const showcase: Showcase = {
     { name: "positioner", description: "A <div> placed next to the trigger. sideOffset is its padding." },
     { name: "popup", description: "A <div> with the card's content." },
     { name: "viewport", description: "A <div> around content that changes with the trigger. Optional." },
-    { name: "arrow", description: "A <div> that points at the trigger. Optional." }
+    { name: "arrow", description: "A <div> that points at the trigger. Optional." },
+    { name: "meta", description: "Any element, for small muted text in the card: a domain, a handle, a count." }
   ],
   props: [
+    { name: "size", type: "\"sm\" | \"default\"", description: "The popup's width." },
     { name: "open", type: "boolean", description: "Whether the card shows. Required: the consumer owns it." },
     { name: "triggerId", type: "string | null", description: "The id of the trigger the card is open for and placed against." },
     { name: "side", type: "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-start\" | \"inline-end\"", description: "The side of the trigger the popup shows on." },

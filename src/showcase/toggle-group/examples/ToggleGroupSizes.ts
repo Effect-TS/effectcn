@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToggleGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToggleGroupItem, ToggleGroupRoot } from "#ui/toggle-group"
+import { ToggleGroup } from "#ui/toggle-group"
 
 const ToggleGroupSizesMessage = UiSchema.TaggedEnum({
   ToggledRange: { size: Schema.String, value: Schema.Array(Schema.String) }
@@ -27,14 +26,14 @@ export const ToggleGroupSizes = Html.component({
       sizes.map((size) =>
         ToggleGroup(h, {
           key: size,
-          props: { value: model.ranges[size] ?? [], items: ranges.map((value) => ({ value })) },
+          props: { value: model.ranges[size] ?? [], items: ranges.map((value) => ({ value })), variant: "outline", size },
           onEmit: { Toggled: ({ value }) => ToggleGroupSizesMessage.ToggledRange({ size, value }) },
           view: (toggleGroup) =>
-            ToggleGroupRoot(h, toggleGroup, { variant: "outline", size })
+            toggleGroup.root(h.div)
               .attr("aria-label", `Range, ${size}`)
               .children(
                 ranges.map((value) =>
-                  ToggleGroupItem(h, toggleGroup, { value }).children(value)
+                  toggleGroup.item({ element: h.button, value }).children(value)
                 )
               )
         })

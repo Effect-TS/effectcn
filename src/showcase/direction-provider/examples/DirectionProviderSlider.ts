@@ -1,9 +1,10 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DirectionProvider, DirectionProviderDirection, Slider } from "@effect/ui-kit"
+import { DirectionProviderDirection } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { DirectionRegion } from "#ui/direction-provider"
+import { DirectionProvider } from "#ui/direction-provider"
+import { Slider } from "#ui/slider"
 
 const DirectionProviderSliderMessage = UiSchema.TaggedEnum({
   PressedSwitchDirection: {},
@@ -25,7 +26,7 @@ export const DirectionProviderSlider = Html.component({
       DirectionProvider(h, {
         props: { direction: model.direction },
         view: (directionProvider) =>
-          DirectionRegion(h, directionProvider, { class: "grid w-full gap-3" }).children(
+          directionProvider.region(h.div.class("grid w-full gap-3")).children(
             h.div.class("flex items-center justify-between").children(
               h.span.class("text-[13px] font-medium").children(directionProvider.direction === "rtl" ? "مستوى الصوت" : "Volume"),
               h.span.class("text-xs text-muted-foreground tabular-nums").children(String(model.volume))
@@ -40,18 +41,10 @@ export const DirectionProviderSlider = Html.component({
               },
               view: (slider) =>
                 slider.root(h.div).children(
-                  slider.control(h.div.class("flex h-5 touch-none items-center")).children(
-                    slider.track(h.div.class("relative h-1.5 w-full rounded-full bg-muted")).children(
-                      slider.indicator(h.div.class(
-                        "absolute inset-y-0 left-[var(--slider-indicator-start)] w-[var(--slider-indicator-size)] rounded-full bg-brand"
-                      )),
-                      slider.thumb({
-                        element: h.div.class(
-                          "absolute top-1/2 left-[var(--slider-thumb-position)] size-4 -translate-1/2 rounded-full border " +
-                            "border-brand bg-background shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-ring"
-                        ),
-                        input: h.input.attr("aria-label", "Volume")
-                      })
+                  slider.control(h.div).children(
+                    slider.track(h.div).children(
+                      slider.indicator(h.div),
+                      slider.thumb({ element: h.div, input: h.input.attr("aria-label", "Volume") })
                     )
                   )
                 )

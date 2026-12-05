@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { RadioGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { RadioGroupIndicator, RadioGroupLabel, RadioGroupRadio, RadioGroupRoot } from "#ui/radio-group"
+import { RadioGroup } from "#ui/radio-group"
 
 const RadioGroupBasicMessage = UiSchema.TaggedEnum({ PickedDensity: { value: Schema.String } })
 
@@ -26,10 +25,10 @@ export const RadioGroupBasic = Html.component({
       props: { value: model.density, items: densities.map(({ value }) => ({ value })) },
       onEmit: { Picked: ({ value }) => RadioGroupBasicMessage.PickedDensity({ value }) },
       view: (radioGroup) =>
-        RadioGroupRoot(h, radioGroup).attr("aria-label", "Density").children(
+        radioGroup.root(h.div).attr("aria-label", "Density").children(
           densities.map(({ label, value }) =>
-            RadioGroupLabel(h).children(
-              RadioGroupRadio(h, radioGroup, { value }).children(RadioGroupIndicator(h, radioGroup, { value })),
+            radioGroup.label(h.label).children(
+              radioGroup.radio({ element: h.button, value }).children(radioGroup.indicator({ element: h.span, value })),
               label
             )
           )

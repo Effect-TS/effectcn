@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Select } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectList, SelectPopup, SelectPositioner, SelectScrollDownArrow, SelectScrollUpArrow, SelectTrigger, SelectValue } from "#ui/select"
+import { Select } from "#ui/select"
 
 const countries = [
   "Argentina", "Australia", "Austria", "Belgium", "Brazil", "Canada", "Chile", "Colombia", "Czechia", "Denmark",
@@ -41,23 +40,23 @@ export const SelectScrollable = Html.component({
       },
       view: (select) =>
         h.div.children(
-          SelectTrigger(h, select).attr("aria-label", "Country").children(
-            SelectValue(h, select),
-            SelectIcon(h, select)
+          select.trigger(h.button).attr("aria-label", "Country").children(
+            select.value(h.span),
+            select.icon(h.span)
           ),
-          SelectPositioner(h, select).children(
-            SelectPopup(h, select).children(
+          select.positioner(h.div).children(
+            select.popup(h.div).children(
               // The arrows show while there is more to scroll, and scroll while the pointer is over them.
-              SelectScrollUpArrow(h, select),
-              SelectList(h, select).children(
+              select.scrollUpArrow({ element: h.div }),
+              select.list(h.div).children(
                 countries.map(({ label, value }) =>
-                  SelectItem(h, select, { value }).children(
-                    SelectItemText(h, select).children(label),
-                    SelectItemIndicator(h, select, { value })
+                  select.item({ element: h.div, value }).children(
+                    select.itemText(h.div).children(label),
+                    select.itemIndicator({ element: h.span, value })
                   )
                 )
               ),
-              SelectScrollDownArrow(h, select)
+              select.scrollDownArrow({ element: h.div })
             )
           )
         )

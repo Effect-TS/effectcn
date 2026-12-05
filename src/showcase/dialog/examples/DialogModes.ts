@@ -1,17 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Dialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DialogBackdrop,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogTitle,
-  DialogViewport
-} from "#ui/dialog"
+import { Dialog } from "#ui/dialog"
 
 const Mode = Schema.Literals(["modal", "trap-focus", "non-modal"])
 
@@ -70,14 +61,14 @@ export const DialogModes = Html.component({
                 dialog.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children(label),
                 dialog.portal(h.div)?.children(
                   // Only the modal dims the page: the other two leave it in use.
-                  modal === true && DialogBackdrop(h, dialog),
-                  DialogViewport(h, dialog).children(
-                    DialogPopup(h, dialog, { size: "sm" }).children(
-                      DialogHeader(h).children(
-                        DialogTitle(h, dialog).children(label),
-                        DialogDescription(h, dialog).children(text)
+                  modal === true && dialog.backdrop(h.div),
+                  dialog.viewport(h.div).children(
+                    dialog.popup(h.div).children(
+                      dialog.header(h.div).children(
+                        dialog.title(h.h2).children(label),
+                        dialog.description(h.p).children(text)
                       ),
-                      DialogFooter(h).children(
+                      dialog.footer(h.div).children(
                         dialog.close(h.button.class(buttonVariants())).children("Close")
                       )
                     )

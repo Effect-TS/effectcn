@@ -1,9 +1,8 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { Avatar } from "@effect/ui-kit"
-import { cn } from "#lib/cn"
-
-type AvatarParts = Component.Headless.Parts<typeof Avatar>
+import { type Component, View } from "@effect/ui"
+import { Html } from "@effect/ui/html"
+import { Avatar as KitAvatar, AvatarProps as KitAvatarProps } from "@effect/ui-kit"
+import { Schema } from "effect"
+import { cn, layout, styled } from "#lib/cn"
 
 const sizes = {
   xs: "size-6 text-[10px]",
@@ -30,77 +29,88 @@ const statuses = {
   offline: "bg-muted-foreground"
 } as const
 
-export type AvatarSize = keyof typeof sizes
-export type AvatarShape = keyof typeof shapes
-export type AvatarVariant = keyof typeof variants
+const AvatarSize = Schema.Literals(["xs", "sm", "md", "lg", "xl"])
+const AvatarShape = Schema.Literals(["circle", "rounded", "square"])
+const AvatarVariant = Schema.Literals(["default", "brand"])
+
+export type AvatarSize = typeof AvatarSize.Type
+export type AvatarShape = typeof AvatarShape.Type
+export type AvatarVariant = typeof AvatarVariant.Type
 export type AvatarStatusValue = keyof typeof statuses
 
-interface ClassOption {
-  readonly class?: string | undefined
+/** The kit's Avatar props, and the root's `size`, `shape` and `variant`. */
+const AvatarProps = Schema.Struct({
+  ...KitAvatarProps.fields,
+  size: Schema.optional(AvatarSize),
+  shape: Schema.optional(AvatarShape),
+  variant: Schema.optional(AvatarVariant)
+})
+export type AvatarProps = typeof AvatarProps.Type
+
+interface Look {
+  readonly size?: AvatarSize | undefined
+  readonly shape?: AvatarShape | undefined
+  readonly variant?: AvatarVariant | undefined
 }
 
-/** The classes of the avatar's root, for an element that should look like one, such as a "+3" counter. */
-export const avatarVariants = (
-  options: ClassOption & {
-    readonly size?: AvatarSize | undefined
-    readonly shape?: AvatarShape | undefined
-    readonly variant?: AvatarVariant | undefined
-  } = {}
-): string =>
+const rootClass = (look: Look) =>
   cn(
     "relative inline-flex shrink-0 align-middle leading-none font-medium select-none",
-    sizes[options.size ?? "md"],
-    shapes[options.shape ?? "circle"],
-    variants[options.variant ?? "default"],
-    options.class
+    sizes[look.size ?? "md"],
+    shapes[look.shape ?? "circle"],
+    variants[look.variant ?? "default"]
   )
 
 const fallbackClass = "flex size-full items-center justify-center rounded-[inherit] border [&_svg]:size-[55%]"
 
-/** The `<span>` that holds the image and the fallback. It doesn't clip, so a status dot can overhang it. */
-export const AvatarRoot = <Msg>(
-  h: Html.H<Msg>,
-  avatar: AvatarParts,
-  options: Parameters<typeof avatarVariants>[0] = {}
-) => avatar.root(h.span.class(avatarVariants(options)))
+/**
+ * The kit's Avatar with every part styled. It takes the same props, so
+ * `avatar.root(h.span)` is the finished circle and a class on the element
+ * overrides the default one.
+ */
+export const Avatar = Html.component({
+  name: "Avatar",
+  props: AvatarProps,
+  model: Schema.Struct({}),
+  message: Schema.Never
+}).make({
+  init: () => ({}),
+  update: ($) => $.model,
+  parts: (p) => {
+    const { shape, size, variant, ...props } = p.props
+    return p.child(KitAvatar, {
+      props,
+      parts: (avatar) => ({
+        ...avatar,
+        /** The `<span>` that holds the image and the fallback. It doesn't clip, so a status dot can overhang it. */
+        root: styled(avatar.root, rootClass({ size, shape, variant })),
+        /** The picture. `undefined` until it has loaded. Chain `.attr("alt", ...)`. */
+        image: styled(avatar.image, "block size-full rounded-[inherit] object-cover"),
+        /** The initials or icon shown while the picture isn't loaded. `undefined` otherwise, so chain with `?.children(...)`. */
+        fallback: styled(avatar.fallback, fallbackClass, variant === "brand" && "border-transparent"),
+        /** A dot on the avatar's corner, after the image and the fallback: `avatar.status(h.span, "online")`. */
+        // Not `layout`: the status is the part's second argument, so the colour and label vary per call.
+        status: <B extends View.PartTarget<"span">>(element: B, status: AvatarStatusValue): ReturnType<B["attr"]> =>
+          layout(
+            "absolute right-0 bottom-0 size-[28%] min-h-2 min-w-2 rounded-full ring-2 ring-background",
+            statuses[status],
+            { role: "img", "aria-label": status }
+          )(element)
+      })
+    })
+  }
+})
 
-/** The picture. `undefined` until it has loaded. */
-export const AvatarImage = <Msg>(
-  h: Html.H<Msg>,
-  avatar: AvatarParts,
-  options: ClassOption & { readonly alt: string }
-) =>
-  avatar.image(
-    h.img.class(cn("block size-full rounded-[inherit] object-cover", options.class)).attr("alt", options.alt)
-  )
-
-/** The initials or icon shown while the picture isn't loaded. `undefined` otherwise, so chain with `?.children(...)`. */
-export const AvatarFallback = <Msg>(h: Html.H<Msg>, avatar: AvatarParts, options: ClassOption = {}) =>
-  avatar.fallback(h.span.class(cn(fallbackClass, options.class)).attr("data-slot", "fallback"))
+/** What an `Avatar`'s `view` closure receives. */
+export type AvatarParts = Component.Headless.Parts<typeof Avatar>
 
 /** A counter that sits in a group as one more avatar: `AvatarCount(h, { count: 3 })` draws "+3". */
-export const AvatarCount = <Msg>(
-  h: Html.H<Msg>,
-  options: Parameters<typeof avatarVariants>[0] & { readonly count: number }
-) =>
-  h.span.class(avatarVariants(options)).children(
+export const AvatarCount = <Msg>(h: Html.H<Msg>, options: Look & { readonly count: number }) =>
+  h.span.class(rootClass(options)).children(
     h.span.class(fallbackClass).attrs({ "data-slot": "fallback", "aria-label": `${options.count} more` })
       .children(`+${options.count}`)
   )
 
-/** A dot on the avatar's corner. Place it inside the root, after the image and the fallback. */
-export const AvatarStatus = <Msg>(
-  h: Html.H<Msg>,
-  options: ClassOption & { readonly status: AvatarStatusValue }
-) =>
-  h.span
-    .class(cn(
-      "absolute right-0 bottom-0 size-[28%] min-h-2 min-w-2 rounded-full ring-2 ring-background",
-      statuses[options.status],
-      options.class
-    ))
-    .attrs({ role: "img", "aria-label": options.status })
-
 /** A stack in which each avatar overlaps the one before it. */
-export const AvatarGroup = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
+export const AvatarGroup = <Msg>(h: Html.H<Msg>, options: { readonly class?: string | undefined } = {}) =>
   h.div.class(cn("flex items-center *:ring-2 *:ring-background [&>*+*]:-ml-2.5", options.class))

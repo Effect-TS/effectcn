@@ -44,7 +44,7 @@ export const showcase: Showcase = {
     {
       id: "sizes",
       title: "Sizes",
-      description: "Small, default and large, set with data-size on the root.",
+      description: "Small, default and large, set once with the size prop and followed by every item.",
       code: toggleGroupSizesCode,
       render: (h) => ToggleGroupSizes(h, {})
     },
@@ -69,9 +69,11 @@ export const showcase: Showcase = {
       name: "item",
       description: "item({ element: h.button, value }): one <button> per entry in items. It writes the same attributes as Toggle."
     },
-    { name: "value, disabled, multiple, orientation", description: "The group's state, for markup that depends on it." }
+    { name: "value, disabled, multiple, orientation, variant, size", description: "The group's state, for markup that depends on it." }
   ],
   props: [
+    { name: "variant", type: "\"default\" | \"outline\"", description: "\"outline\" joins the items into one bordered control." },
+    { name: "size", type: "\"default\" | \"sm\" | \"lg\"", description: "The height and padding of every item." },
     { name: "value", type: "ReadonlyArray<string>", description: "The values of the pressed items. Required." },
     {
       name: "items",

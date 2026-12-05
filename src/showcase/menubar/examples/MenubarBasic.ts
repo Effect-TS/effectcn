@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu, Menubar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuItem, MenuPopup, MenuPositioner, MenuSeparator, MenuShortcut } from "#ui/menu"
-import { MenubarRoot, MenubarTrigger } from "#ui/menubar"
+import { Menu } from "#ui/menu"
+import { Menubar } from "#ui/menubar"
 
 const MenubarBasicMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: { menu: Schema.String },
@@ -67,11 +66,11 @@ export const MenubarBasic = Html.component({
       Menubar(h, {
         props: {},
         view: (menubar) =>
-          MenubarRoot(h, menubar, { label: "Application" }).children(
+          menubar.root(h.div.attr("aria-label", "Application")).children(
             menus.map(({ name, sections }) =>
               Menu(h, {
                 key: name,
-                props: { open: model.open === name, items: sections.flat(), sideOffset: 6 },
+                props: { variant: "menubar", open: model.open === name, items: sections.flat(), sideOffset: 6 },
                 onEmit: {
                   RequestedOpen: () => MenubarBasicMessage.RequestedOpenMenu({ menu: name }),
                   RequestedClose: () => MenubarBasicMessage.RequestedCloseMenu({ menu: name }),
@@ -82,13 +81,13 @@ export const MenubarBasic = Html.component({
                 },
                 view: (menu) =>
                   h.div.children(
-                    MenubarTrigger(h, menu).children(name),
-                    MenuPositioner(h, menu).children(
-                      MenuPopup(h, menu).children(
+                    menu.trigger({ element: h.button }).children(name),
+                    menu.positioner(h.div).children(
+                      menu.popup(h.div).children(
                         sections.flatMap((section, index) => [
-                          index === 0 ? undefined : MenuSeparator(h, menu),
+                          index === 0 ? undefined : menu.separator(h.div),
                           ...section.map(({ label, shortcut, value }) =>
-                            MenuItem(h, menu, { value }).children(label, shortcut === undefined ? undefined : MenuShortcut(h).children(shortcut))
+                            menu.item({ element: h.div, value }).children(label, shortcut === undefined ? undefined : menu.shortcut(h.span).children(shortcut))
                           )
                         ])
                       )

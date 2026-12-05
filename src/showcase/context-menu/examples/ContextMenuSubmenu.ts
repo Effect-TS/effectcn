@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ContextMenu, Menu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ContextMenuItem, ContextMenuPopup, ContextMenuPositioner, ContextMenuSeparator, ContextMenuSubTrigger, ContextMenuTrigger } from "#ui/context-menu"
+import { ContextMenu } from "#ui/context-menu"
+import { Menu } from "#ui/menu"
 
 const ContextMenuSubmenuMessage = UiSchema.TaggedEnum({
   RequestedOpenContextMenu: {},
@@ -75,12 +75,12 @@ export const ContextMenuSubmenu = Html.component({
       },
       view: (contextMenu) =>
         h.div.class("flex flex-col items-center gap-4").children(
-          ContextMenuTrigger(h, contextMenu, { class: area }).children(
+          contextMenu.trigger(h.div.class(area)).children(
             model.picked === null ? "Right click report.pdf" : `Picked ${model.picked}`
           ),
-          ContextMenuPositioner(h, contextMenu).children(
-            ContextMenuPopup(h, contextMenu).children(
-              ContextMenuItem(h, contextMenu, { value: "open" }).children("Open"),
+          contextMenu.positioner(h.div).children(
+            contextMenu.popup(h.div).children(
+              contextMenu.item({ element: h.div, value: "open" }).children("Open"),
               // A submenu is a Menu with `parentItem`, drawn inside the popup.
               submenus.map(({ items, label, parentItem }) =>
                 Menu(h, {
@@ -96,11 +96,11 @@ export const ContextMenuSubmenu = Html.component({
                   },
                   view: (submenu) =>
                     h.div.children(
-                      ContextMenuSubTrigger(h, contextMenu, submenu, { value: parentItem }).children(label),
-                      ContextMenuPositioner(h, submenu).children(
-                        ContextMenuPopup(h, submenu).children(
+                      contextMenu.item({ element: submenu.submenuTrigger(h.div), value: parentItem }).children(label),
+                      submenu.positioner(h.div).children(
+                        submenu.popup(h.div).children(
                           items.map((item) =>
-                            ContextMenuItem(h, submenu, { value: item.value })
+                            submenu.item({ element: h.div, value: item.value })
                               .children(item.label)
                           )
                         )
@@ -108,8 +108,8 @@ export const ContextMenuSubmenu = Html.component({
                     )
                 })
               ),
-              ContextMenuSeparator(h, contextMenu),
-              ContextMenuItem(h, contextMenu, { value: "delete", variant: "destructive" }).children("Move to trash")
+              contextMenu.separator(h.div),
+              contextMenu.item({ element: h.div.attr("data-variant", "destructive"), value: "delete" }).children("Move to trash")
             )
           )
         )

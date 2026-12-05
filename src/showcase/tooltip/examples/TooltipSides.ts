@@ -1,9 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Tooltip, TooltipSide } from "@effect/ui-kit"
+import { TooltipSide } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { TooltipArrow, TooltipPopup, TooltipPositioner } from "#ui/tooltip"
+import { Tooltip } from "#ui/tooltip"
 
 const TooltipSidesMessage = UiSchema.TaggedEnum({
   RequestedOpenTooltip: { side: TooltipSide },
@@ -36,9 +36,9 @@ export const TooltipSides = Html.component({
           view: (tooltip) =>
             h.div(
               tooltip.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children(side),
-              TooltipPositioner(h, tooltip).children(
-                TooltipPopup(h, tooltip).children(
-                  TooltipArrow(h, tooltip),
+              tooltip.positioner(h.div).children(
+                tooltip.popup(h.div).children(
+                  tooltip.arrow(h.div),
                   `On the ${tooltip.side}`
                 )
               )

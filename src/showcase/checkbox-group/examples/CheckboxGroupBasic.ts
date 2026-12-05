@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Checkbox, CheckboxGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CheckboxIndicator, CheckboxRoot } from "#ui/checkbox"
-import { CheckboxGroupItem, CheckboxGroupLegend, CheckboxGroupRoot } from "#ui/checkbox-group"
+import { Checkbox } from "#ui/checkbox"
+import { CheckboxGroup } from "#ui/checkbox-group"
 
 const CheckboxGroupBasicMessage = UiSchema.TaggedEnum({
   UpdatedChannels: { value: Schema.Array(Schema.String) }
@@ -30,19 +29,19 @@ export const CheckboxGroupBasic = Html.component({
         props: { value: model.channels },
         onEmit: { Updated: ({ value }) => CheckboxGroupBasicMessage.UpdatedChannels({ value }) },
         view: (checkboxGroup) =>
-          CheckboxGroupRoot(h, checkboxGroup).attr("aria-labelledby", "checkbox-group-channels")
+          checkboxGroup.root(h.div).attr("aria-labelledby", "checkbox-group-channels")
             .children(
-              CheckboxGroupLegend(h).attr("id", "checkbox-group-channels").children(
+              checkboxGroup.legend(h.div).attr("id", "checkbox-group-channels").children(
                 "Notify me by"
               ),
               // A checkbox with a `value` is a member: the group ticks it, so it takes no `checked`.
               channels.map(({ label, value }) =>
-                CheckboxGroupItem(h).children(
+                checkboxGroup.item(h.label).children(
                   Checkbox(h, {
                     key: value,
                     props: { value },
                     view: (checkbox) =>
-                      CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox))
+                      checkbox.root(h.button).children(checkbox.indicator(h.span))
                   }),
                   label
                 )

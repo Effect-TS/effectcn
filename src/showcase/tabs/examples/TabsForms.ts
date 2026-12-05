@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Tabs } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { TabsIndicator, TabsList, TabsPanel, TabsRoot, TabsTab } from "#ui/tabs"
+import { Tabs } from "#ui/tabs"
 
 const input =
   "h-8.5 rounded-md border border-input bg-background px-3 text-[13px] font-normal shadow-sm outline-none " +
@@ -38,16 +37,22 @@ export const TabsForms = Html.component({
   view: (h, model) =>
     // `keepMounted` keeps the hidden panel in the page, so what's typed in the password form survives a switch.
     Tabs(h, {
-      props: { value: model.tab, tabs: [{ value: "account" }, { value: "password" }], keepMounted: true },
+      props: {
+        value: model.tab,
+        tabs: [{ value: "account" }, { value: "password" }],
+        keepMounted: true,
+        variant: "segmented",
+        fill: true
+      },
       onEmit: { Selected: ({ value }) => TabsFormsMessage.SelectedTab({ value }) },
       view: (tabs) =>
-        TabsRoot(h, tabs, { class: "max-w-96" }).children(
-          TabsList(h, tabs, { variant: "segmented", fill: true }).children(
-            TabsIndicator(h, tabs),
-            TabsTab(h, tabs, { value: "account" }).children("Account"),
-            TabsTab(h, tabs, { value: "password" }).children("Password")
+        tabs.root(h.div.class("max-w-96")).children(
+          tabs.list(h.div).children(
+            tabs.indicator(h.span),
+            tabs.tab({ element: h.button, value: "account" }).children("Account"),
+            tabs.tab({ element: h.button, value: "password" }).children("Password")
           ),
-          TabsPanel(h, tabs, { value: "account" })?.children(
+          tabs.panel({ element: h.div, value: "account" })?.children(
             h.form.class("flex flex-col gap-3.5 rounded-lg border bg-card p-5 shadow-sm").on("submit", TabsFormsMessage.SubmittedAccount()).children(
               h.h4.class("m-0 text-sm font-semibold").children("Account"),
               h.p.class("m-0 text-[13px] text-muted-foreground").children("Change how you appear to your team."),
@@ -67,7 +72,7 @@ export const TabsForms = Html.component({
               )
             )
           ),
-          TabsPanel(h, tabs, { value: "password" })?.children(
+          tabs.panel({ element: h.div, value: "password" })?.children(
             h.form.class("flex flex-col gap-3.5 rounded-lg border bg-card p-5 shadow-sm").on("submit", TabsFormsMessage.SubmittedPassword()).children(
               h.h4.class("m-0 text-sm font-semibold").children("Password"),
               h.p.class("m-0 text-[13px] text-muted-foreground").children("You'll be signed out everywhere else."),

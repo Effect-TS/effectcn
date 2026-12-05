@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuCheckboxItem, MenuChevron, MenuGroup, MenuLabel, MenuPopup, MenuPositioner, MenuTrigger } from "#ui/menu"
+import { Menu } from "#ui/menu"
 
 const MenuCheckboxItemsMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: {},
@@ -43,13 +42,13 @@ export const MenuCheckboxItems = Html.component({
         },
         view: (menu) =>
           h.div.children(
-            MenuTrigger(h, menu).children("View", MenuChevron(h)),
-            MenuPositioner(h, menu).children(
-              MenuPopup(h, menu).children(
-                MenuGroup(h, menu, { group: "appearance" }).children(
-                  MenuLabel(h, menu, { group: "appearance" }).children("Appearance"),
+            menu.trigger({ element: h.button }).children("View", menu.chevron(h.span)),
+            menu.positioner(h.div).children(
+              menu.popup(h.div).children(
+                menu.group({ element: h.div, group: "appearance" }).children(
+                  menu.groupLabel({ element: h.div, group: "appearance" }).children("Appearance"),
                   panels.map(({ label, value }) =>
-                    MenuCheckboxItem(h, menu, { value }).children(label)
+                    menu.checkboxItem({ element: h.div, value }).children(label)
                   )
                 )
               )

@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { PreviewCard } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { PreviewCardLink, PreviewCardMeta, PreviewCardPopup, PreviewCardPositioner } from "#ui/preview-card"
+import { PreviewCard } from "#ui/preview-card"
 
 const PreviewCardBasicMessage = UiSchema.TaggedEnum({
   RequestedOpenPreviewCard: {},
@@ -31,13 +30,13 @@ export const PreviewCardBasic = Html.component({
         h.div(
           h.p.class("m-0 max-w-sm text-sm leading-relaxed text-muted-foreground").children(
             "The principles of good ",
-            PreviewCardLink(h, previewCard, { href: "https://en.wikipedia.org/wiki/Typography" }).children("typography"),
+            previewCard.trigger({ element: h.a.attr("href", "https://en.wikipedia.org/wiki/Typography") }).children("typography"),
             " remain the same in a digital interface."
           ),
           // Drawn right after the link's paragraph, so the card's own links follow it in the tab order.
           previewCard.portal(h.div)?.children(
-            PreviewCardPositioner(h, previewCard).children(
-              PreviewCardPopup(h, previewCard).children(
+            previewCard.positioner(h.div).children(
+              previewCard.popup(h.div).children(
                 h.div
                   .class(
                     "mb-1.5 grid h-28 place-items-center rounded-md bg-brand-wash font-serif text-5xl text-brand select-none"
@@ -46,7 +45,7 @@ export const PreviewCardBasic = Html.component({
                   .children("Aa"),
                 h.strong.class("text-sm").children("Typography"),
                 h.p("The art and technique of arranging type to make written language legible and appealing."),
-                PreviewCardMeta(h).children("en.wikipedia.org")
+                previewCard.meta(h.span).children("en.wikipedia.org")
               )
             )
           )

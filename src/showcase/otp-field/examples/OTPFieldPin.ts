@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { OTPField } from "@effect/ui-kit"
 import { Redacted, Schema } from "effect"
 import { Button } from "#ui/button"
-import { OTPFieldInput, OTPFieldRoot } from "#ui/otp-field"
+import { OTPField } from "#ui/otp-field"
 
 const OTPFieldPinMessage = UiSchema.TaggedEnum({
   UpdatedOTPField: { value: Schema.Redacted(Schema.String) },
@@ -24,16 +23,16 @@ export const OTPFieldPin = Html.component({
     h.div.class("flex flex-col items-center gap-3.5").children(
       OTPField(h, {
         // `mask` draws each slot as a password input.
-        props: { value: model.pin, length: 4, mask: model.masked, autoComplete: "off", name: "pin" },
+        props: { value: model.pin, length: 4, mask: model.masked, autoComplete: "off", name: "pin", size: "lg" },
         onEmit: {
           Updated: ({ value }) => OTPFieldPinMessage.UpdatedOTPField({ value }),
           Completed: () => undefined,
           Rejected: () => undefined
         },
         view: (otpField) =>
-          OTPFieldRoot(h, otpField).attr("aria-label", "Card PIN").children(
+          otpField.root(h.div).attr("aria-label", "Card PIN").children(
             Array.from({ length: otpField.length }, (_, index) =>
-              OTPFieldInput(h, otpField, { index, size: "lg" }))
+              otpField.input({ element: h.input, index }))
           )
       }),
       Button(h, { variant: "ghost", size: "sm", onPress: OTPFieldPinMessage.PressedReveal() })

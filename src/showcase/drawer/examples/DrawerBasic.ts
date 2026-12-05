@@ -1,19 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Drawer } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DrawerBackdrop,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHandle,
-  DrawerHeader,
-  DrawerPopup,
-  DrawerTitle,
-  DrawerViewport
-} from "#ui/drawer"
+import { Drawer } from "#ui/drawer"
 
 const DrawerBasicMessage = UiSchema.TaggedEnum({
   RequestedOpenDrawer: {},
@@ -48,14 +37,14 @@ export const DrawerBasic = Html.component({
           drawer.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children("Open drawer"),
           h.p.class("m-0 text-xs text-muted-foreground tabular-nums").children(`Goal: ${model.goal} kcal a day`),
           drawer.portal(h.div)?.children(
-            DrawerBackdrop(h, drawer),
-            DrawerViewport(h, drawer).children(
-              DrawerPopup(h, drawer).children(
-                DrawerHandle(h),
-                DrawerContent(h).children(
-                  DrawerHeader(h).children(
-                    DrawerTitle(h, drawer).children("Move goal"),
-                    DrawerDescription(h, drawer).children(
+            drawer.backdrop(h.div),
+            drawer.viewport(h.div).children(
+              drawer.popup(h.div).children(
+                drawer.handle(h.div),
+                drawer.column(h.div).children(
+                  drawer.header(h.div).children(
+                    drawer.title(h.h2).children("Move goal"),
+                    drawer.description(h.p).children(
                       "Set your daily activity goal. Swipe down to dismiss."
                     )
                   ),
@@ -75,7 +64,7 @@ export const DrawerBasic = Html.component({
                       .on("click", DrawerBasicMessage.ClickedIncrease())
                       .children("+")
                   ),
-                  DrawerFooter(h).children(
+                  drawer.footer(h.div).children(
                     drawer.close(h.button.class(buttonVariants())).children("Done")
                   )
                 )

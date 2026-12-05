@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToastProvider } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { Toaster } from "#ui/toast"
+import { Toaster, ToastProvider, Toasts } from "#ui/toast"
 
 const ToastTypesTriggersMessage = UiSchema.TaggedEnum({
   PressedType: { type: Schema.String }
@@ -26,7 +25,7 @@ const ToastTypesTriggers = Html.component({
     // `type` is any string, and shows as data-type on every part. An error is
     // worth interrupting for, so it is announced at once.
     PressedType: ($, { type }) =>
-      $.send(ToastProvider, {
+      $.send(Toasts, {
         _tag: "RequestedAdd",
         toast: { id: type, type, priority: type === "error" ? "high" : "low", ...toasts[type] }
       })

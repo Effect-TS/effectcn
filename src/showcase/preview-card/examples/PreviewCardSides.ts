@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { PreviewCard, PreviewCardSide } from "@effect/ui-kit"
+import { PreviewCardSide } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { PreviewCardArrow, PreviewCardLink, PreviewCardPopup, PreviewCardPositioner } from "#ui/preview-card"
+import { PreviewCard } from "#ui/preview-card"
 
 const PreviewCardSidesMessage = UiSchema.TaggedEnum({
   RequestedOpenPreviewCard: { side: PreviewCardSide },
@@ -26,7 +26,7 @@ export const PreviewCardSides = Html.component({
       ...sides.map((side) =>
         PreviewCard(h, {
           key: side,
-          props: { open: model.open === side, side, sideOffset: 10 },
+          props: { open: model.open === side, side, sideOffset: 10, size: "sm" },
           onEmit: {
             RequestedOpen: () => PreviewCardSidesMessage.RequestedOpenPreviewCard({ side }),
             RequestedClose: () => PreviewCardSidesMessage.RequestedClosePreviewCard({ side }),
@@ -34,11 +34,11 @@ export const PreviewCardSides = Html.component({
           },
           view: (previewCard) =>
             h.span(
-              PreviewCardLink(h, previewCard, { href: `#${side}`, delay: 200, closeDelay: 100 }).children(side),
+              previewCard.trigger({ element: h.a.attr("href", `#${side}`), delay: 200, closeDelay: 100 }).children(side),
               previewCard.portal(h.div)?.children(
-                PreviewCardPositioner(h, previewCard).children(
-                  PreviewCardPopup(h, previewCard, { size: "sm" }).children(
-                    PreviewCardArrow(h, previewCard),
+                previewCard.positioner(h.div).children(
+                  previewCard.popup(h.div).children(
+                    previewCard.arrow(h.div),
                     h.strong(`side: "${side}"`),
                     // previewCard.side is where the card ended up, after it flipped to fit.
                     h.p(previewCard.side === side ? "Placed where it was asked to be." : `Flipped to the ${previewCard.side} to fit.`)

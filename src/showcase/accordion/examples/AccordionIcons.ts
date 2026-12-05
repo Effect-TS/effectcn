@@ -1,15 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Accordion, AccordionItem } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  AccordionContent,
-  AccordionHeader,
-  AccordionItemRoot,
-  AccordionPanel,
-  AccordionRoot,
-  AccordionTrigger
-} from "#ui/accordion"
+import { Accordion, AccordionItem } from "#ui/accordion"
 
 const AccordionIconsMessage = UiSchema.TaggedEnum({
   ToggledAccordion: { value: Schema.Array(Schema.String) }
@@ -47,18 +39,18 @@ export const AccordionIcons = Html.component({
   },
   view: (h, model) =>
     Accordion(h, {
-      props: { value: model.open },
+      props: { value: model.open, variant: "separated" },
       onEmit: { Toggled: ({ value }) => AccordionIconsMessage.ToggledAccordion({ value }) },
       view: (accordion) =>
-        AccordionRoot(h, accordion, { variant: "separated", class: "max-w-md" }).children(
+        accordion.root(h.div.class("max-w-md")).children(
           steps.map((step) =>
             AccordionItem(h, {
               key: step.id,
               props: { value: step.id },
               view: (item) =>
-                AccordionItemRoot(h, item).children(
-                  AccordionHeader(h, item).children(
-                    AccordionTrigger(h, item).children(
+                item.root(h.div).children(
+                  item.header(h.h3).children(
+                    item.trigger(h.button).children(
                       h.el("svg").attrs({
                         viewBox: "0 0 24 24",
                         fill: "none",
@@ -71,8 +63,8 @@ export const AccordionIcons = Html.component({
                       step.title
                     )
                   ),
-                  AccordionPanel(h, item)?.children(
-                    AccordionContent(h).children(step.body)
+                  item.panel(h.div)?.children(
+                    item.content(h.div).children(step.body)
                   )
                 )
             })

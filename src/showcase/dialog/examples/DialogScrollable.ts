@@ -1,18 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Dialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DialogBackdrop,
-  DialogBody,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogTitle,
-  DialogViewport
-} from "#ui/dialog"
+import { Dialog } from "#ui/dialog"
 
 const DialogScrollableMessage = UiSchema.TaggedEnum({
   RequestedOpenDialog: {},
@@ -54,17 +44,17 @@ export const DialogScrollable = Html.component({
           dialog.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children("Read the terms"),
           h.p.class("m-0 text-xs text-muted-foreground tabular-nums").children(model.accepted ? "Terms accepted" : "Terms not accepted yet"),
           dialog.portal(h.div)?.children(
-            DialogBackdrop(h, dialog),
-            DialogViewport(h, dialog).children(
-              DialogPopup(h, dialog).children(
-                DialogHeader(h).children(
-                  DialogTitle(h, dialog).children("Terms of service"),
-                  DialogDescription(h, dialog).children("Last updated 1 March 2026.")
+            dialog.backdrop(h.div),
+            dialog.viewport(h.div).children(
+              dialog.popup(h.div).children(
+                dialog.header(h.div).children(
+                  dialog.title(h.h2).children("Terms of service"),
+                  dialog.description(h.p).children("Last updated 1 March 2026.")
                 ),
-                DialogBody(h, { scrollable: true }).attr("tabindex", "0").children(
+                dialog.scrollBody(h.div).attr("tabindex", "0").children(
                   ...sections.map(([heading, text]) => h.p.class("m-0 leading-relaxed").children(h.strong.class("text-foreground").children(heading), h.br, text))
                 ),
-                DialogFooter(h).children(
+                dialog.footer(h.div).children(
                   dialog.close(h.button.class(buttonVariants({ variant: "outline" }))).children("Decline"),
                   h.button.class(buttonVariants()).on("click", DialogScrollableMessage.ClickedAccept()).children("Accept")
                 )

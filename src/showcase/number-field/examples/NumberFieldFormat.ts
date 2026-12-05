@@ -1,15 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { NumberField } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  NumberFieldDecrement,
-  NumberFieldGroup,
-  NumberFieldIncrement,
-  NumberFieldInput,
-  NumberFieldLabel,
-  NumberFieldRoot
-} from "#ui/number-field"
+import { NumberField } from "#ui/number-field"
 
 const names = ["price", "discount", "weight"] as const
 
@@ -57,14 +49,14 @@ export const NumberFieldFormat = Html.component({
             Committed: () => undefined
           },
           view: (numberField) =>
-            NumberFieldRoot(h, numberField).children(
-              NumberFieldLabel(h, numberField).attr("for", `number-field-${name}`).children(
+            numberField.root(h.div).children(
+              numberField.label(h.label).attr("for", `number-field-${name}`).children(
                 fields[name].label
               ),
-              NumberFieldGroup(h, numberField).children(
-                NumberFieldDecrement(h, numberField),
-                NumberFieldInput(h, numberField, { element: h.input.attr("id", `number-field-${name}`) }),
-                NumberFieldIncrement(h, numberField)
+              numberField.group(h.div).children(
+                numberField.decrement({ element: h.button }),
+                numberField.input(h.input.attr("id", `number-field-${name}`)),
+                numberField.increment({ element: h.button })
               ),
               h.span.class("text-xs text-muted-foreground tabular-nums").children(`value: ${model[name] ?? "null"}`)
             )

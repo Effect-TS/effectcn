@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Calendar } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
 import { Button } from "#ui/button"
-import { CalendarGrid, CalendarHeader, CalendarRoot } from "#ui/calendar"
+import { Calendar, CalendarGrid, CalendarHeader } from "#ui/calendar"
 
 const CalendarCardMessage = UiSchema.TaggedEnum({
   PickedCalendarDate: { date: Schema.DateTimeUtc },
@@ -39,13 +38,13 @@ export const CalendarCard = Html.component({
         )
       ),
       Calendar(h, {
-        props: { value: model.date, month: model.month, today, min: today, locale: "en-US" },
+        props: { value: model.date, month: model.month, today, min: today, locale: "en-US", variant: "ghost" },
         onEmit: {
           Picked: ({ date }) => CalendarCardMessage.PickedCalendarDate({ date }),
           RequestedMonth: ({ month }) => CalendarCardMessage.RequestedCalendarMonth({ month })
         },
         view: (calendar) =>
-          CalendarRoot(h, calendar, { variant: "ghost" }).children(
+          calendar.root(h.div).children(
             CalendarHeader(h, calendar),
             CalendarGrid(h, calendar)
           )

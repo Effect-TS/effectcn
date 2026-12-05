@@ -1,9 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Popover, PopoverAlign, PopoverSide } from "@effect/ui-kit"
+import { PopoverAlign, PopoverSide } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { PopoverDescription, PopoverPopup, PopoverPositioner, PopoverTitle } from "#ui/popover"
+import { Popover } from "#ui/popover"
 
 const PopoverPlacementMessage = UiSchema.TaggedEnum({
   RequestedOpenPopover: { side: PopoverSide },
@@ -42,7 +42,7 @@ export const PopoverPlacement = Html.component({
         ...sides.map((side) =>
           Popover(h, {
             key: side,
-            props: { open: model.open === side, side, align: model.align, sideOffset: 8 },
+            props: { open: model.open === side, side, align: model.align, sideOffset: 8, size: "sm" },
             onEmit: {
               RequestedOpen: () => PopoverPlacementMessage.RequestedOpenPopover({ side }),
               RequestedClose: () => PopoverPlacementMessage.RequestedClosePopover(),
@@ -52,11 +52,11 @@ export const PopoverPlacement = Html.component({
               h.div(
                 popover.trigger({ element: h.button.class(buttonVariants({ variant: "outline" })) }).children(side),
                 popover.portal(h.div)?.children(
-                  PopoverPositioner(h, popover).children(
-                    PopoverPopup(h, popover, { size: "sm" }).children(
-                      PopoverTitle(h, popover).children(`${popover.side}, ${popover.align}`),
+                  popover.positioner(h.div).children(
+                    popover.popup(h.div).children(
+                      popover.title(h.h2).children(`${popover.side}, ${popover.align}`),
                       // popover.side is where the popup ended up, after it flipped to fit.
-                      PopoverDescription(h, popover).children(
+                      popover.description(h.p).children(
                         popover.side === side ? "Placed where it was asked to be." : `Flipped from ${side} to fit.`
                       )
                     )

@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToastProvider } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { Toaster } from "#ui/toast"
+import { Toaster, ToastProvider, Toasts } from "#ui/toast"
 
 const ToastInPlaceTriggerMessage = UiSchema.TaggedEnum({ PressedInvite: {} })
 
@@ -17,7 +16,7 @@ const ToastInPlaceTrigger = Html.component({
   init: () => ({ invited: 0 }),
   update: {
     PressedInvite: ($) =>
-      $.evolve({ invited: (invited) => invited + 1 }).send(ToastProvider, {
+      $.evolve({ invited: (invited) => invited + 1 }).send(Toasts, {
         _tag: "RequestedAdd",
         toast: {
           id: `invite-${$.model.invited}`,

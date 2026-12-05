@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu, Menubar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuCheckboxItem, MenuPopup, MenuPositioner, MenuRadioGroup, MenuRadioItem, MenuShortcut } from "#ui/menu"
-import { MenubarRoot, MenubarTrigger } from "#ui/menubar"
+import { Menu } from "#ui/menu"
+import { Menubar } from "#ui/menubar"
 
 const MenubarCheckableMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: { menu: Schema.String },
@@ -46,10 +45,10 @@ export const MenubarCheckable = Html.component({
       Menubar(h, {
         props: {},
         view: (menubar) =>
-          MenubarRoot(h, menubar, { label: "Appearance" }).children(
+          menubar.root(h.div.attr("aria-label", "Appearance")).children(
             Menu(h, {
               key: "view",
-              props: { open: model.open === "view", items: panels.map((panel) => ({ ...panel, checked: model.panels.includes(panel.value) })), sideOffset: 6 },
+              props: { variant: "menubar", open: model.open === "view", items: panels.map((panel) => ({ ...panel, checked: model.panels.includes(panel.value) })), sideOffset: 6 },
               onEmit: {
                 RequestedOpen: () => MenubarCheckableMessage.RequestedOpenMenu({ menu: "view" }),
                 RequestedClose: () => MenubarCheckableMessage.RequestedCloseMenu({ menu: "view" }),
@@ -60,11 +59,11 @@ export const MenubarCheckable = Html.component({
               },
               view: (menu) =>
                 h.div.children(
-                  MenubarTrigger(h, menu).children("View"),
-                  MenuPositioner(h, menu).children(
-                    MenuPopup(h, menu).children(
+                  menu.trigger({ element: h.button }).children("View"),
+                  menu.positioner(h.div).children(
+                    menu.popup(h.div).children(
                       panels.map(({ label, shortcut, value }) =>
-                        MenuCheckboxItem(h, menu, { value }).children(label, shortcut === undefined ? undefined : MenuShortcut(h).children(shortcut))
+                        menu.checkboxItem({ element: h.div, value }).children(label, shortcut === undefined ? undefined : menu.shortcut(h.span).children(shortcut))
                       )
                     )
                   )
@@ -72,7 +71,7 @@ export const MenubarCheckable = Html.component({
             }),
             Menu(h, {
               key: "theme",
-              props: { open: model.open === "theme", items: themes.map((theme) => ({ ...theme, checked: theme.value === model.theme })), sideOffset: 6 },
+              props: { variant: "menubar", open: model.open === "theme", items: themes.map((theme) => ({ ...theme, checked: theme.value === model.theme })), sideOffset: 6 },
               onEmit: {
                 RequestedOpen: () => MenubarCheckableMessage.RequestedOpenMenu({ menu: "theme" }),
                 RequestedClose: () => MenubarCheckableMessage.RequestedCloseMenu({ menu: "theme" }),
@@ -83,12 +82,12 @@ export const MenubarCheckable = Html.component({
               },
               view: (menu) =>
                 h.div.children(
-                  MenubarTrigger(h, menu).children("Theme"),
-                  MenuPositioner(h, menu).children(
-                    MenuPopup(h, menu).children(
-                      MenuRadioGroup(h, menu, { label: "Theme" }).children(
+                  menu.trigger({ element: h.button }).children("Theme"),
+                  menu.positioner(h.div).children(
+                    menu.popup(h.div).children(
+                      menu.radioGroup(h.div.attr("aria-label", "Theme")).children(
                         themes.map(({ label, value }) =>
-                          MenuRadioItem(h, menu, { value }).children(label)
+                          menu.radioItem({ element: h.div, value }).children(label)
                         )
                       )
                     )

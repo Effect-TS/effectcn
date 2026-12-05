@@ -57,9 +57,11 @@ export const showcase: Showcase = {
   parts: [
     { name: "root", description: "The <fieldset>. Its aria-labelledby points at the legend." },
     { name: "legend", description: "Any element, usually a <div>. Always draw it." },
+    { name: "description", description: "Any element, usually a <p>, for a sentence under the legend. Point the root's aria-describedby at its id." },
     { name: "disabled", description: "A boolean, for a control inside that is drawn without a Field." }
   ],
   props: [
+    { name: "variant", type: "\"default\" | \"card\"", description: "\"card\" draws a border and a card background around the fields." },
     { name: "disabled", type: "boolean", description: "Sets the native disabled on the <fieldset>, which disables every control inside, and disables each Field inside." }
   ],
   dataAttributes: [

@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { PreviewCard } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { PreviewCardLink, PreviewCardPopup, PreviewCardPositioner, PreviewCardViewport } from "#ui/preview-card"
+import { PreviewCard } from "#ui/preview-card"
 
 const PreviewCardTriggersMessage = UiSchema.TaggedEnum({
   RequestedOpenPreviewCard: { triggerId: Schema.NullOr(Schema.String) },
@@ -47,14 +46,14 @@ export const PreviewCardTriggers = Html.component({
             "This release fixes ",
             ...issues.flatMap(({ id, number }, index) => [
               index === 0 ? "" : index === issues.length - 1 ? " and " : ", ",
-              PreviewCardLink(h, previewCard, { id, href: `#${number}`, delay: 250 }).children(`#${number}`)
+              previewCard.trigger({ element: h.a.attrs({ id, href: `#${number}` }), delay: 250 }).children(`#${number}`)
             ]),
             "."
           ),
           previewCard.portal(h.div)?.children(
-            PreviewCardPositioner(h, previewCard).children(
-              PreviewCardPopup(h, previewCard).children(
-                PreviewCardViewport(h, previewCard).children(
+            previewCard.positioner(h.div).children(
+              previewCard.popup(h.div).children(
+                previewCard.viewport(h.div).children(
                   h.span.class(badgeClasses[issue.state]).children(issue.state),
                   h.strong(issue.title),
                   h.p(issue.text)

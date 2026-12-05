@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Progress } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ProgressIndicator, ProgressLabel, ProgressRoot, ProgressTrack, ProgressValue } from "#ui/progress"
+import { Progress } from "#ui/progress"
 
 const jobs = [
   { id: "build", label: "Building", value: 64, variant: "default" },
@@ -22,13 +21,13 @@ export const ProgressStates = Html.component({
       jobs.map((job) =>
         Progress(h, {
           key: job.id,
-          props: { value: job.value },
+          props: { value: job.value, variant: job.variant },
           view: (progress) =>
-            ProgressRoot(h, progress, { variant: job.variant }).children(
-              ProgressLabel(h, progress).children(job.label),
-              ProgressValue(h, progress),
-              ProgressTrack(h, progress).children(
-                ProgressIndicator(h, progress)
+            progress.root(h.div).children(
+              progress.label(h.span).children(job.label),
+              progress.value(h.span),
+              progress.track(h.div).children(
+                progress.indicator(h.div)
               )
             )
         })

@@ -1,20 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Autocomplete } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  AutocompleteEmpty,
-  AutocompleteGroup,
-  AutocompleteGroupLabel,
-  AutocompleteInput,
-  AutocompleteInputGroup,
-  AutocompleteItem,
-  AutocompleteList,
-  AutocompletePanel,
-  AutocompleteSearchIcon,
-  AutocompleteSeparator,
-  AutocompleteShortcut
-} from "#ui/autocomplete"
+import { Autocomplete, AutocompleteSearchIcon } from "#ui/autocomplete"
 
 const groupNames: Record<string, string> = {
   suggestions: "Suggestions",
@@ -61,7 +48,8 @@ export const AutocompleteCommand = Html.component({
           items: commands.map(({ group, label, value }) => ({ value, label, group })),
           inline: true,
           autoHighlight: true,
-          keepHighlight: true
+          keepHighlight: true,
+          variant: "command"
         },
         onEmit: {
           RequestedOpen: () => AutocompleteCommandMessage.RequestedOpenCommands(),
@@ -75,27 +63,24 @@ export const AutocompleteCommand = Html.component({
           Settled: () => undefined
         },
         view: (autocomplete) =>
-          AutocompletePanel(h).children(
-            AutocompleteInputGroup(h, autocomplete, { variant: "command" }).children(
+          autocomplete.panel(h.div).children(
+            autocomplete.inputGroup(h.div).children(
               AutocompleteSearchIcon(h),
-              AutocompleteInput(h, autocomplete).attrs({
-                  placeholder: "Type a command or search…",
-                  "aria-label": "Command"
-                })
+              autocomplete.input(h.input).attrs({ placeholder: "Type a command or search…", "aria-label": "Command" })
             ),
-            AutocompleteEmpty(h, autocomplete).children("No commands found."),
-            AutocompleteList(h, autocomplete).children(
+            autocomplete.empty(h.div).children("No commands found."),
+            autocomplete.list(h.div).children(
               autocomplete.groups.flatMap(({ items, key = "" }, index) => [
-                index > 0 && AutocompleteSeparator(h, autocomplete, { key: `separator-${key}` }),
-                AutocompleteGroup(h, autocomplete, { group: key }).children(
-                    AutocompleteGroupLabel(h, autocomplete, { group: key }).children(groupNames[key] ?? key),
-                    items.map(({ label, value }) =>
-                      AutocompleteItem(h, autocomplete, { value }).children(
-                        label,
-                        AutocompleteShortcut(h).children(shortcuts.get(value))
-                      )
+                index > 0 && autocomplete.separator(h.div.key(`separator-${key}`)),
+                autocomplete.group({ element: h.div.key(key), group: key }).children(
+                  autocomplete.groupLabel({ element: h.div, group: key }).children(groupNames[key] ?? key),
+                  items.map(({ label, value }) =>
+                    autocomplete.item({ element: h.div, value }).children(
+                      label,
+                      autocomplete.shortcut(h.kbd).children(shortcuts.get(value))
                     )
                   )
+                )
               ])
             )
           )

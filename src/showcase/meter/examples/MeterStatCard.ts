@@ -1,13 +1,15 @@
 import { Html } from "@effect/ui/html"
-import { Meter } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MeterIndicator, MeterLabel, MeterRoot, MeterTrack, MeterValue } from "#ui/meter"
+import { Meter } from "#ui/meter"
 
 const stats = [
   { id: "requests", label: "Requests", used: 8200, quota: 10000, unit: "" },
   { id: "bandwidth", label: "Bandwidth", used: 38, quota: 100, unit: " GB" },
   { id: "seats", label: "Seats", used: 9, quota: 10, unit: "" }
 ]
+
+// The level is a prop, so it comes from the share of the quota used.
+const levelOf = (share: number) => share >= 0.9 ? "high" as const : share >= 0.75 ? "medium" as const : undefined
 
 export const MeterStatCard = Html.component({
   name: "MeterStatCard",
@@ -28,17 +30,16 @@ export const MeterStatCard = Html.component({
           props: {
             value: stat.used,
             max: stat.quota,
-            valueText: `${stat.used.toLocaleString("en")} / ${stat.quota.toLocaleString("en")}${stat.unit}`
+            valueText: `${stat.used.toLocaleString("en")} / ${stat.quota.toLocaleString("en")}${stat.unit}`,
+            size: "sm",
+            level: levelOf(stat.used / stat.quota)
           },
           view: (meter) =>
-            MeterRoot(h, meter, {
-              size: "sm",
-              level: meter.percentage >= 90 ? "high" : meter.percentage >= 75 ? "medium" : undefined
-            }).children(
-              MeterLabel(h, meter).children(stat.label),
-              MeterValue(h, meter),
-              MeterTrack(h, meter).children(
-                MeterIndicator(h, meter)
+            meter.root(h.div).children(
+              meter.label(h.span).children(stat.label),
+              meter.value(h.span),
+              meter.track(h.div).children(
+                meter.indicator(h.div)
               )
             )
         })

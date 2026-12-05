@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToastProvider } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { Toaster } from "#ui/toast"
+import { Toaster, ToastProvider, Toasts } from "#ui/toast"
 
 const Position = Schema.Literals([
   "top-left",
@@ -25,7 +24,7 @@ const ToastPositionsTrigger = Html.component({
   init: () => ({ shown: 0 }),
   update: {
     PressedShow: ($) =>
-      $.evolve({ shown: (shown) => shown + 1 }).send(ToastProvider, {
+      $.evolve({ shown: (shown) => shown + 1 }).send(Toasts, {
         _tag: "RequestedAdd",
         toast: {
           id: `copied-${$.model.shown}`,
@@ -50,6 +49,7 @@ export const ToastPositions = Html.component({
   },
   view: (h, model) =>
     ToastProvider(h, {
+      props: { position: model.position },
       view: (toastProvider) =>
         h.div.class("flex flex-col items-center gap-4").children(
           h.div.class("grid grid-cols-3 gap-1").attrs({ role: "group", "aria-label": "Position" }).children(
@@ -64,7 +64,7 @@ export const ToastPositions = Html.component({
             )
           ),
           ToastPositionsTrigger(h, { props: { position: model.position } }),
-          Toaster(h, toastProvider, { position: model.position })
+          Toaster(h, toastProvider)
         )
     })
 })

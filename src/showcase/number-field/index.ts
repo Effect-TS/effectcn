@@ -65,13 +65,16 @@ export const showcase: Showcase = {
   ],
   parts: [
     { name: "root", description: "Any element around every other part. Adds the hidden input that holds the form value." },
+    { name: "label", description: "A <label>, dimmed while disabled. Point its for at the input's id." },
     { name: "group", description: "Any element, role=\"group\", around the input and the buttons." },
     { name: "input", description: "The <input> that shows the formatted text." },
-    { name: "decrement / increment", description: "decrement({ element, disabled }): a <button> that steps once, and repeats while held." },
-    { name: "scrubArea", description: "scrubArea({ element, direction, pixelSensitivity }): any element, dragged across to change the value." },
-    { name: "scrubAreaCursor", description: "Any element inside the scrub area. Returns undefined unless a drag holds the pointer lock." }
+    { name: "decrement / increment", description: "decrement({ element, disabled }): a <button> that steps once, and repeats while held. Drawn as minus and plus, or chevrons when stacked." },
+    { name: "steppers", description: "Any element, the column for increment and decrement at the end of a stacked group." },
+    { name: "scrubArea", description: "scrubArea({ element, direction, pixelSensitivity }): any element, dragged across to change the value. Draws the two-headed arrow after its children." },
+    { name: "scrubAreaCursor", description: "Any element inside the scrub area. Returns undefined unless a drag holds the pointer lock. Draws the arrow itself." }
   ],
   props: [
+    { name: "variant", type: "\"default\" | \"stacked\"", description: "\"default\" puts a minus and a plus on each side of the input. \"stacked\" puts two chevrons in steppers after it." },
     { name: "value", type: "number | null", description: "The number, or null for an empty field." },
     { name: "min / max", type: "number", description: "The range. Typed values and steps are kept within it." },
     { name: "step", type: "number | \"any\"", description: "What an arrow key, a button, the wheel and a dragged pixel change the value by. 1 by default." },

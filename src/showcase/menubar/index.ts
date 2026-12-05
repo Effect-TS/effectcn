@@ -56,7 +56,7 @@ export const showcase: Showcase = {
   ],
   parts: [
     { name: "root", description: "The <div> around the menus, with role=\"menubar\". It adds no markup." },
-    { name: "Menu", description: "Each menu is an ordinary Menu call inside the root, with a key. Its trigger becomes a menuitem of the bar." }
+    { name: "Menu", description: "Each menu is an ordinary Menu call inside the root, with a key. Its trigger becomes a menuitem of the bar: pass variant: \"menubar\" for the bar's look." }
   ],
   props: [
     { name: "orientation", type: "\"horizontal\" | \"vertical\"", description: "Which arrow keys move between the triggers, and which side the popups open on." },

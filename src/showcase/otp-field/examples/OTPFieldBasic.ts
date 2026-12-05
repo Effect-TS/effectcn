@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { OTPField } from "@effect/ui-kit"
 import { Redacted, Schema } from "effect"
-import { OTPFieldInput, OTPFieldRoot } from "#ui/otp-field"
+import { OTPField } from "#ui/otp-field"
 
 const OTPFieldBasicMessage = UiSchema.TaggedEnum({
   UpdatedOTPField: { value: Schema.Redacted(Schema.String) },
@@ -30,9 +29,9 @@ export const OTPFieldBasic = Html.component({
           Rejected: () => undefined
         },
         view: (otpField) =>
-          OTPFieldRoot(h, otpField).attr("aria-label", "Verification code").children(
+          otpField.root(h.div).attr("aria-label", "Verification code").children(
             Array.from({ length: otpField.length }, (_, index) =>
-              OTPFieldInput(h, otpField, { index }))
+              otpField.input({ element: h.input, index }))
           )
       }),
       h.p.class("text-xs text-muted-foreground tabular-nums").children(

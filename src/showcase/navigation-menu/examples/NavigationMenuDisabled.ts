@@ -1,19 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { NavigationMenu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  NavigationMenuChevron,
-  NavigationMenuItem,
-  NavigationMenuList,
-  NavigationMenuPanelLink,
-  NavigationMenuPopup,
-  NavigationMenuPortal,
-  NavigationMenuPositioner,
-  NavigationMenuRoot,
-  NavigationMenuTrigger,
-  NavigationMenuViewport
-} from "#ui/navigation-menu"
+import { NavigationMenu } from "#ui/navigation-menu"
 
 const NavigationMenuDisabledMessage = UiSchema.TaggedEnum({
   RequestedOpenNavigationMenu: { value: Schema.String },
@@ -67,24 +55,24 @@ export const NavigationMenuDisabled = Html.component({
       },
       view: (navigationMenu) => {
         const open = menus.find((menu) => menu.value === navigationMenu.value)
-        return NavigationMenuRoot(h, navigationMenu, { label: "Account" }).children(
-          NavigationMenuList(h, navigationMenu).children(
+        return navigationMenu.root(h.nav.attr("aria-label", "Account")).children(
+          navigationMenu.list(h.ul).children(
             menus.map((menu) =>
-              NavigationMenuItem(h, navigationMenu, { key: menu.value }).children(
-                NavigationMenuTrigger(h, navigationMenu, { value: menu.value, disabled: menu.disabled }).children(
+              navigationMenu.item(h.li.key(menu.value)).children(
+                navigationMenu.trigger({ element: h.button, value: menu.value, disabled: menu.disabled }).children(
                   menu.label,
-                  NavigationMenuChevron(h)
+                  navigationMenu.chevron(h.span)
                 )
               )
             )
           ),
-          NavigationMenuPortal(h, navigationMenu)?.children(
-            NavigationMenuPositioner(h, navigationMenu).children(
-              NavigationMenuPopup(h, navigationMenu).children(
-                NavigationMenuViewport(h, navigationMenu).children(
+          navigationMenu.portal(h.div)?.children(
+            navigationMenu.positioner(h.div).children(
+              navigationMenu.popup(h.div).children(
+                navigationMenu.viewport(h.div).children(
                   open === undefined ? undefined : h.div.class("flex w-60 flex-col gap-1 p-2").children(
                     open.links.map((link) =>
-                      NavigationMenuPanelLink(h, navigationMenu, { href: link.href }).key(link.href).children(
+                      navigationMenu.panelLink({ element: h.a.attr("href", link.href), closeOnClick: true }).key(link.href).children(
                         h.span.children(link.title),
                         h.p.children(link.text)
                       )

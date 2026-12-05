@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Checkbox } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CheckboxIndicator, CheckboxLabel, CheckboxRoot } from "#ui/checkbox"
 import { Button } from "#ui/button"
+import { Checkbox } from "#ui/checkbox"
 
 const CheckboxFormMessage = UiSchema.TaggedEnum({
   ToggledTerms: { checked: Schema.Boolean },
@@ -36,8 +35,8 @@ export const CheckboxForm = Html.component({
           props: { checked: model.terms, name: "terms", required: true },
           onEmit: { Toggled: ({ checked }) => CheckboxFormMessage.ToggledTerms({ checked }) },
           view: (checkbox) =>
-            CheckboxLabel(h).children(
-              CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox)),
+            checkbox.label(h.label).children(
+              checkbox.root(h.button).children(checkbox.indicator(h.span)),
               "I accept the terms"
             )
         }),
@@ -47,8 +46,8 @@ export const CheckboxForm = Html.component({
           props: { checked: model.newsletter, name: "newsletter", value: "yes", uncheckedValue: "no" },
           onEmit: { Toggled: ({ checked }) => CheckboxFormMessage.ToggledNewsletter({ checked }) },
           view: (checkbox) =>
-            CheckboxLabel(h).children(
-              CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox)),
+            checkbox.label(h.label).children(
+              checkbox.root(h.button).children(checkbox.indicator(h.span)),
               "Send me the newsletter"
             )
         }),

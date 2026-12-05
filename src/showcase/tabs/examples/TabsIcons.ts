@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Tabs } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { TabsIndicator, TabsList, TabsPanel, TabsRoot, TabsTab } from "#ui/tabs"
+import { Tabs } from "#ui/tabs"
 
 const views = [
   {
@@ -62,18 +61,22 @@ export const TabsIcons = Html.component({
   view: (h, model) =>
     // A disabled tab keeps its place in the arrow keys' order, so a screen reader finds it, and never activates.
     Tabs(h, {
-      props: { value: model.view, tabs: views.map(({ disabled, value }) => ({ value, disabled })) },
+      props: {
+        value: model.view,
+        tabs: views.map(({ disabled, value }) => ({ value, disabled })),
+        variant: "segmented"
+      },
       onEmit: { Selected: ({ value }) => TabsIconsMessage.SelectedView({ value }) },
       view: (tabs) =>
-        TabsRoot(h, tabs, { class: "max-w-lg" }).children(
-          TabsList(h, tabs, { variant: "segmented" }).children(
-            TabsIndicator(h, tabs),
+        tabs.root(h.div.class("max-w-lg")).children(
+          tabs.list(h.div).children(
+            tabs.indicator(h.span),
             views.map(({ icon: path, label, value }) =>
-              TabsTab(h, tabs, { value }).children(icon(h, path), label)
+              tabs.tab({ element: h.button, value }).children(icon(h, path), label)
             )
           ),
           views.map(({ text, value }) =>
-            TabsPanel(h, tabs, { value })?.children(
+            tabs.panel({ element: h.div, value })?.children(
               h.p.class("m-0 text-[13px] text-muted-foreground").children(text)
             )
           )

@@ -63,10 +63,12 @@ export const showcase: Showcase = {
     { name: "title", description: "A heading, <h1> to <h6>, that labels it." },
     { name: "description", description: "A <p> that describes it." },
     { name: "close", description: "A <button> that asks it to close." },
+    { name: "header / footer", description: "Any element, laid out for the title and description, and for the actions." },
     { name: "initialFocus", description: "Any element, focused when it opens." },
     { name: "finalFocus", description: "Any element, focused when it closes instead of the trigger." }
   ],
   props: [
+    { name: "size", type: "\"sm\" | \"default\"", description: "The popup's width." },
     { name: "open", type: "boolean", description: "Whether the alert dialog shows. Required: the consumer owns it." },
     { name: "triggerId", type: "string | null", description: "The id of the trigger it is open for, when it has several." },
     { name: "keepMounted", type: "boolean", description: "The portal stays in the page, hidden, while it is closed." },

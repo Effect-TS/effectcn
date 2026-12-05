@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { FileDrop } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FileDropHint, FileDropTitle, FileDropTrigger, FileDropZone } from "#ui/file-drop"
+import { FileDrop } from "#ui/file-drop"
 
 export const FileDropDisabled = Html.component({
   name: "FileDropDisabled",
@@ -15,9 +14,9 @@ export const FileDropDisabled = Html.component({
       // Disabled still takes the drop, so the browser doesn't open the file in the tab.
       props: { disabled: true },
       view: (fileDrop) =>
-        FileDropZone(h, fileDrop, { class: "mx-auto max-w-sm" }).children(
-          FileDropTitle(h).children("Uploads are closed. ", FileDropTrigger(h, fileDrop).children("Browse")),
-          FileDropHint(h).children("The storage quota is used up")
+        fileDrop.root(h.div.class("mx-auto max-w-sm")).children(
+          fileDrop.title(h.p).children("Uploads are closed. ", fileDrop.trigger(h.button).children("Browse")),
+          fileDrop.hint(h.p).children("The storage quota is used up")
         )
     })
 })

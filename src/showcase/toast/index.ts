@@ -54,7 +54,7 @@ export const showcase: Showcase = {
     {
       id: "positions",
       title: "Positions",
-      description: "The viewport is placed by its classes, so the position option moves the stack to any corner.",
+      description: "The viewport is placed by its classes, so the position prop moves the stack to any corner.",
       code: toastPositionsCode,
       render: (h) => ToastPositions(h, {})
     },
@@ -80,11 +80,14 @@ export const showcase: Showcase = {
     { name: "title", description: "Any element: the toast's label." },
     { name: "description", description: "Any element: the toast's description." },
     { name: "action", description: "<button> for the consumer's own action." },
-    { name: "close", description: "<button> that closes the toast." },
+    { name: "close", description: "<button> that closes the toast. Unstyled, so it stacks on another button, such as an action." },
+    { name: "closeIcon", description: "The close button as a small × at the end of the content, labelled Close." },
+    { name: "text", description: "Any element: the column that holds the title and the description. Takes the element alone." },
     { name: "toasts", description: "The toasts to draw, newest first, closing and limited ones included." },
     { name: "expanded", description: "Whether the pointer is on the viewport or keyboard focus is in it." }
   ],
   props: [
+    { name: "position", type: "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"", description: "The corner the viewport is pinned to. \"bottom-right\" by default." },
     { name: "timeout", type: "number", description: "Milliseconds before a toast without its own timeout closes. 5000 by default, 0 keeps toasts until they are closed." },
     { name: "limit", type: "number", description: "How many toasts show at once, 3 by default. Older ones stay in the list, limited and inert." },
     { name: "topLayer", type: "boolean", description: "false draws the viewport in place instead of as a popover in the top layer." },
@@ -96,7 +99,7 @@ export const showcase: Showcase = {
   ],
   events: [
     { name: "Dismissed", description: "The user closed the toast id with its close part or Escape, or its timeout ran out." },
-    { name: "$.send RequestedAdd", description: "{ toast }: shows a toast, or replaces the one that shows with the same id." },
+    { name: "$.send RequestedAdd", description: "$.send(Toasts, ...) with { toast }: shows a toast, or replaces the one that shows with the same id." },
     { name: "$.send RequestedUpdate", description: "{ id, ...changes }: changes the fields it names on a toast that shows." },
     { name: "$.send RequestedClose", description: "{ id }: closes a toast, without a Dismissed." }
   ],

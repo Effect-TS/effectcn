@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { ScrollArea } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ScrollAreaContent, ScrollAreaRoot, ScrollAreaScrollbar, ScrollAreaViewport } from "#ui/scroll-area"
+import { ScrollArea } from "#ui/scroll-area"
 
 const paragraphs = [
   "The viewport carries four CSS variables: how far the content overflows at the start and at the end of each axis, in px.",
@@ -20,14 +19,15 @@ export const ScrollAreaFade = Html.component({
   update: ($) => $.model,
   view: (h) =>
     ScrollArea(h, {
+      props: { fade: "y" },
       view: (scrollArea) =>
-        ScrollAreaRoot(h, scrollArea, { class: "h-56 w-80" }).children(
-          ScrollAreaViewport(h, scrollArea, { fade: "y" }).children(
-            ScrollAreaContent(h, scrollArea, { class: "flex flex-col gap-3 p-4" }).children(
+        scrollArea.root(h.div.class("h-56 w-80")).children(
+          scrollArea.viewport(h.div).children(
+            scrollArea.content(h.div.class("flex flex-col gap-3 p-4")).children(
               paragraphs.map((text) => h.p.class("m-0 text-[13px] leading-relaxed").children(text))
             )
           ),
-          ScrollAreaScrollbar(h, scrollArea)
+          scrollArea.scrollbar({ element: h.div, thumb: h.div })
         )
     })
 })

@@ -1,14 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DatePicker } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import {
-  DatePickerCalendar,
-  DatePickerControl,
-  DatePickerInput,
-  DatePickerPopup,
-  DatePickerTrigger
-} from "#ui/date-picker"
+import { DatePicker, DatePickerCalendar } from "#ui/date-picker"
 
 const DatePickerBasicMessage = UiSchema.TaggedEnum({
   PickedDatePickerDate: { date: Schema.NullOr(Schema.DateTimeUtc) },
@@ -45,11 +38,11 @@ export const DatePickerBasic = Html.component({
         RequestedMonth: ({ month }) => DatePickerBasicMessage.RequestedDatePickerMonth({ month })
       },
       view: (datePicker) =>
-        DatePickerControl(h).children(
-          DatePickerInput(h, datePicker).attr("aria-label", "Date"),
-          DatePickerTrigger(h, datePicker),
-          DatePickerPopup(h, datePicker).attr("aria-label", "Choose date").children(
-            DatePickerCalendar(h, datePicker)
+        datePicker.control(h.div).children(
+          datePicker.input(h.input).attr("aria-label", "Date"),
+          datePicker.trigger(h.button),
+          datePicker.positioner(h.div).children(
+            datePicker.popup(h.div).attr("aria-label", "Choose date").children(DatePickerCalendar(h, datePicker))
           )
         )
     })

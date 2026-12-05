@@ -1,18 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Autocomplete } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  AutocompleteEmpty,
-  AutocompleteInput,
-  AutocompleteInputGroup,
-  AutocompleteItem,
-  AutocompleteLabel,
-  AutocompleteList,
-  AutocompletePopup,
-  AutocompletePositioner,
-  AutocompleteTrigger
-} from "#ui/autocomplete"
+import { Autocomplete } from "#ui/autocomplete"
 
 const countries = [
   "Australia", "Austria", "Belgium", "Brazil", "Canada", "Denmark", "Finland", "France", "Germany", "Iceland",
@@ -58,17 +47,17 @@ export const AutocompleteInline = Html.component({
       },
       view: (autocomplete) =>
         h.div.class("flex flex-col").children(
-          AutocompleteLabel(h, autocomplete).children("Country"),
-          AutocompleteInputGroup(h, autocomplete).children(
-            AutocompleteInput(h, autocomplete).attr("placeholder", "Type “n” and press ↓"),
-            AutocompleteTrigger(h, autocomplete).attr("aria-label", "Show countries")
+          autocomplete.label(h.div).children("Country"),
+          autocomplete.inputGroup(h.div).children(
+            autocomplete.input(h.input).attr("placeholder", "Type “n” and press ↓"),
+            autocomplete.trigger(h.button).attr("aria-label", "Show countries").children(autocomplete.icon(h.span))
           ),
-          AutocompletePositioner(h, autocomplete).children(
-            AutocompletePopup(h, autocomplete).children(
-              AutocompleteEmpty(h, autocomplete).children("No country starts with that."),
-              AutocompleteList(h, autocomplete).children(
+          autocomplete.positioner(h.div).children(
+            autocomplete.popup(h.div).children(
+              autocomplete.empty(h.div).children("No country starts with that."),
+              autocomplete.list(h.div).children(
                 autocomplete.items.map(({ label, value }) =>
-                  AutocompleteItem(h, autocomplete, { value }).children(label)
+                  autocomplete.item({ element: h.div, value }).children(label)
                 )
               )
             )

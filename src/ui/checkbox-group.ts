@@ -1,58 +1,63 @@
 import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { Checkbox, CheckboxGroup } from "@effect/ui-kit"
-import { cn } from "#lib/cn"
-
-type CheckboxGroupParts = Component.Headless.Parts<typeof CheckboxGroup>
-type CheckboxParts = Component.Headless.Parts<typeof Checkbox>
-
-interface ClassOption {
-  readonly class?: string | undefined
-}
+import { Html } from "@effect/ui/html"
+import {
+  CheckboxGroup as KitCheckboxGroup,
+  CheckboxGroupEvents,
+  CheckboxGroupProps as KitCheckboxGroupProps
+} from "@effect/ui-kit"
+import { Schema } from "effect"
+import { layout, styled } from "#lib/cn"
 
 const orientations = {
   vertical: "grid gap-2.5",
   horizontal: "flex flex-wrap items-center gap-x-4 gap-y-2"
 } as const
 
+const CheckboxGroupOrientation = Schema.Literals(["vertical", "horizontal"])
+export type CheckboxGroupOrientation = typeof CheckboxGroupOrientation.Type
+
+/** The kit's CheckboxGroup props, and the root's `orientation`. */
+const CheckboxGroupProps = Schema.Struct({
+  ...KitCheckboxGroupProps.fields,
+  orientation: Schema.optional(CheckboxGroupOrientation)
+})
+export type CheckboxGroupProps = typeof CheckboxGroupProps.Type
+
 /**
- * The group. Its members are checkboxes from `#ui/checkbox`, each with a
- * `value` prop, drawn inside it.
+ * The kit's CheckboxGroup with its parts styled. Its members are checkboxes
+ * from `#ui/checkbox`, each with a `value` prop, drawn inside `checkboxGroup.root(h.div)`.
  */
-export const CheckboxGroupRoot = <Msg>(
-  h: Html.H<Msg>,
-  checkboxGroup: CheckboxGroupParts,
-  options: ClassOption & { readonly orientation?: keyof typeof orientations | undefined } = {}
-) =>
-  checkboxGroup.root(
-    h.div.class(cn("min-w-0", orientations[options.orientation ?? "vertical"], options.class))
-  )
+export const CheckboxGroup = Html.component({
+  name: "CheckboxGroup",
+  props: CheckboxGroupProps,
+  model: Schema.Struct({}),
+  message: CheckboxGroupEvents,
+  events: CheckboxGroupEvents
+}).make({
+  init: () => ({}),
+  update: ($, event) => $.emit(event),
+  parts: (p) => {
+    const { orientation = "vertical", ...props } = p.props
+    return p.child(KitCheckboxGroup, {
+      props,
+      onEmit: (event) => event,
+      parts: (checkboxGroup) => ({
+        ...checkboxGroup,
+        root: styled(checkboxGroup.root, "min-w-0", orientations[orientation]),
+        /** The group's name. Give it an `id` and point the root's `aria-labelledby` at it. */
+        legend: layout("text-[13px] leading-5 font-medium"),
+        /** A label around one member and its text. It dims with a disabled member, and is bolder around the parent. */
+        item: layout(
+          "inline-flex cursor-pointer items-center gap-2 text-[13px] leading-4 select-none " +
+            "has-[[data-parent]]:font-medium " +
+            "has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:text-muted-foreground"
+        ),
+        /** The members under a parent checkbox, indented. */
+        members: layout("grid gap-2.5 pl-6")
+      })
+    })
+  }
+})
 
-/** The group's name. Give it an `id` and point the root's `aria-labelledby` at it. */
-export const CheckboxGroupLegend = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("text-[13px] leading-5 font-medium", options.class))
-
-/** A label around one member and its text. It dims with a disabled member, and is bolder around the parent. */
-export const CheckboxGroupItem = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.label.class(cn(
-    "inline-flex cursor-pointer items-center gap-2 text-[13px] leading-4 select-none " +
-      "has-[[data-parent]]:font-medium " +
-      "has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:text-muted-foreground",
-    options.class
-  ))
-
-/** The members under a parent checkbox, indented. */
-export const CheckboxGroupMembers = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("grid gap-2.5 pl-6", options.class))
-
-/** A member drawn as a pill: the checkbox's root is the whole button, with its text inside. */
-export const CheckboxGroupChip = <Msg>(h: Html.H<Msg>, checkbox: CheckboxParts, options: ClassOption = {}) =>
-  checkbox.root(
-    h.button.class(cn(
-      "inline-flex h-7.5 min-w-10 items-center justify-center rounded-full border border-input bg-background px-2.5 " +
-        "text-xs font-medium text-foreground transition-colors duration-150 hover:bg-accent " +
-        "data-[checked]:border-brand data-[checked]:bg-brand data-[checked]:text-brand-foreground " +
-        "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
-      options.class
-    ))
-  )
+/** What a `CheckboxGroup`'s `view` closure receives. */
+export type CheckboxGroupParts = Component.Headless.Parts<typeof CheckboxGroup>

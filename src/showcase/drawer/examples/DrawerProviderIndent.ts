@@ -1,21 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Drawer, DrawerProvider } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DrawerBackdrop,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHandle,
-  DrawerHeader,
-  DrawerIndent,
-  DrawerIndentBackground,
-  DrawerPopup,
-  DrawerTitle,
-  DrawerViewport
-} from "#ui/drawer"
+import { Drawer, DrawerProvider } from "#ui/drawer"
 
 const DrawerProviderIndentMessage = UiSchema.TaggedEnum({
   RequestedOpenDrawer: {},
@@ -49,26 +36,26 @@ export const DrawerProviderIndent = Html.component({
           },
           view: (drawer) =>
             h.div.class("relative h-80 w-64 overflow-hidden rounded-xl border bg-background shadow-sm").children(
-              DrawerIndentBackground(h, drawerProvider),
+              drawerProvider.indentBackground(h.div),
               // The indent scales back while a drawer is open, and follows a swipe.
-              DrawerIndent(h, drawerProvider, { class: "flex flex-col items-start gap-2 border-b p-5" }).children(
+              drawerProvider.indent(h.div.class("flex flex-col items-start gap-2 border-b p-5")).children(
                 h.strong.class("text-[16px]").children("Inbox"),
                 h.p.class("m-0 text-xs text-muted-foreground tabular-nums").children("3 unread conversations"),
                 drawer.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children("Compose")
               ),
               drawer.portal(h.div)?.children(
-                DrawerBackdrop(h, drawer, { contained: true }),
-                DrawerViewport(h, drawer, { contained: true }).children(
-                  DrawerPopup(h, drawer).children(
-                    DrawerHandle(h),
-                    DrawerContent(h).children(
-                      DrawerHeader(h).children(
-                        DrawerTitle(h, drawer).children("New message"),
-                        DrawerDescription(h, drawer).children(
+                drawer.backdrop(h.div),
+                drawer.viewport(h.div).children(
+                  drawer.popup(h.div).children(
+                    drawer.handle(h.div),
+                    drawer.column(h.div).children(
+                      drawer.header(h.div).children(
+                        drawer.title(h.h2).children("New message"),
+                        drawer.description(h.p).children(
                           "The page behind steps back, as under a native sheet."
                         )
                       ),
-                      DrawerFooter(h).children(
+                      drawer.footer(h.div).children(
                         drawer.close(h.button.class(buttonVariants())).children("Send")
                       )
                     )

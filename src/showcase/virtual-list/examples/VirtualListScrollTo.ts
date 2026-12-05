@@ -1,9 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { VirtualList, VirtualListAlign, VirtualListScrollTarget } from "@effect/ui-kit"
+import { VirtualListAlign, VirtualListScrollTarget } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { VirtualListItem, VirtualListItems, VirtualListViewport } from "#ui/virtual-list"
+import { VirtualList } from "#ui/virtual-list"
 
 const VirtualListScrollToMessage = UiSchema.TaggedEnum({
   UpdatedRow: { value: Schema.String },
@@ -73,13 +73,12 @@ export const VirtualListScrollTo = Html.component({
           ...(model.request === null ? {} : { scrollTo: { ...model.request, align: model.align } })
         },
         view: (virtualList) =>
-          VirtualListViewport(h, virtualList, { class: "h-72" }).children(
-            VirtualListItems(h, virtualList).children(
+          virtualList.viewport(h.div.class("h-72")).children(
+            virtualList.list(h.div).children(
               virtualList.items.map((index) =>
-                VirtualListItem(h, virtualList, {
-                  index,
-                  key: String(index),
-                  class: index === highlighted ? "bg-brand-wash font-medium" : ""
+                virtualList.item({
+                  element: h.div.key(String(index)).class(index === highlighted ? "bg-brand-wash font-medium" : ""),
+                  index
                 }).children(
                   h.span.class("w-12 font-mono text-xs text-muted-foreground tabular-nums").children(String(index + 1)),
                   `Row ${index + 1}`

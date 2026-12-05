@@ -1,15 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Accordion, AccordionItem } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  AccordionContent,
-  AccordionHeader,
-  AccordionItemRoot,
-  AccordionPanel,
-  AccordionRoot,
-  AccordionTrigger
-} from "#ui/accordion"
+import { Accordion, AccordionItem } from "#ui/accordion"
 
 const AccordionCardMessage = UiSchema.TaggedEnum({
   ToggledAccordion: { value: Schema.Array(Schema.String) }
@@ -44,21 +36,21 @@ export const AccordionCard = Html.component({
   },
   view: (h, model) =>
     Accordion(h, {
-      props: { value: model.open },
+      props: { value: model.open, variant: "card" },
       onEmit: { Toggled: ({ value }) => AccordionCardMessage.ToggledAccordion({ value }) },
       view: (accordion) =>
-        AccordionRoot(h, accordion, { variant: "card", class: "max-w-md" }).children(
+        accordion.root(h.div.class("max-w-md")).children(
           settings.map((section) =>
             AccordionItem(h, {
               key: section.id,
               props: { value: section.id },
               view: (item) =>
-                AccordionItemRoot(h, item).children(
-                  AccordionHeader(h, item).children(
-                    AccordionTrigger(h, item).children(section.title)
+                item.root(h.div).children(
+                  item.header(h.h3).children(
+                    item.trigger(h.button).children(section.title)
                   ),
-                  AccordionPanel(h, item)?.children(
-                    AccordionContent(h).children(
+                  item.panel(h.div)?.children(
+                    item.content(h.div).children(
                       section.body.map((line) => h.p.children(line))
                     )
                   )

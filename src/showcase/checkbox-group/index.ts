@@ -65,9 +65,13 @@ export const showcase: Showcase = {
   ],
   parts: [
     { name: "root", description: "Any element, usually a <div>. It gets role=\"group\" and adds no markup." },
+    { name: "legend", description: "Any element for the group's name. Give it an id and point the root's aria-labelledby at it." },
+    { name: "item", description: "A <label> around one member and its text. It dims with a disabled member." },
+    { name: "members", description: "Any element that indents the members under a parent checkbox." },
     { name: "value, disabled", description: "The group's state, for markup that depends on it." }
   ],
   props: [
+    { name: "orientation", type: "\"vertical\" | \"horizontal\"", description: "Stacks the members, or lays them out in a wrapping row. \"vertical\" by default." },
     { name: "value", type: "ReadonlyArray<string>", description: "The values of the ticked members. Required." },
     {
       name: "allValues",

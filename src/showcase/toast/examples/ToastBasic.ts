@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToastProvider } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { Toaster } from "#ui/toast"
+import { Toaster, ToastProvider, Toasts } from "#ui/toast"
 
 const ToastBasicTriggerMessage = UiSchema.TaggedEnum({ PressedAddToCalendar: {} })
 
@@ -16,7 +15,7 @@ const ToastBasicTrigger = Html.component({
   init: () => ({ scheduled: 0 }),
   update: {
     PressedAddToCalendar: ($) =>
-      $.evolve({ scheduled: (scheduled) => scheduled + 1 }).send(ToastProvider, {
+      $.evolve({ scheduled: (scheduled) => scheduled + 1 }).send(Toasts, {
         _tag: "RequestedAdd",
         toast: {
           id: `event-${$.model.scheduled}`,

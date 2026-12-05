@@ -71,6 +71,8 @@ export const showcase: Showcase = {
   parts: [
     { name: "root", description: "Any element: the drop target. It can wrap trigger or share one <button> with it." },
     { name: "trigger", description: "The <button> that opens the browser's file picker. Always draw it." },
+    { name: "button", description: "button(h.button, { variant?, size? }): root and trigger on one outline button, for a compact attach control." },
+    { name: "icon / title / hint", description: "Any element, laid out for a round icon badge, the zone's title and the line under it." },
     { name: "dragOver, disabled", description: "Values: whether files are being dragged over root, and the prop." }
   ],
   props: [

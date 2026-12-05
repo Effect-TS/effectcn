@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DirectionProvider, Tabs } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { DirectionRegion } from "#ui/direction-provider"
+import { DirectionProvider } from "#ui/direction-provider"
+import { Tabs } from "#ui/tabs"
 
 const DirectionProviderNestedMessage = UiSchema.TaggedEnum({
   SelectedSection: { value: Schema.String },
@@ -21,11 +21,7 @@ const languages = [
   { value: "bun", code: "bun add @effect/ui-kit" }
 ]
 
-const tabsList = "flex gap-1 rounded-md bg-muted p-1"
-const tab =
-  "flex-1 rounded-sm px-3 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors duration-150 " +
-  "hover:text-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm"
-const panel = "px-1 pt-4 text-[13px] text-muted-foreground"
+const panel = "px-1 text-muted-foreground"
 
 export const DirectionProviderNested = Html.component({
   name: "DirectionProviderNested",
@@ -42,17 +38,16 @@ export const DirectionProviderNested = Html.component({
       key: "page",
       props: { direction: "rtl" },
       view: (pageDirection) =>
-        DirectionRegion(h, pageDirection, { class: "w-full max-w-sm rounded-lg border p-3" }).children(
+        pageDirection.region(h.div.class("w-full max-w-sm rounded-lg border p-3")).children(
           Tabs(h, {
             key: "sections",
-            props: { value: model.section, tabs: sections.map(({ value }) => ({ value })) },
+            props: { value: model.section, tabs: sections.map(({ value }) => ({ value })), variant: "segmented", fill: true },
             onEmit: { Selected: ({ value }) => DirectionProviderNestedMessage.SelectedSection({ value }) },
             view: (tabs) =>
               tabs.root(h.div).children(
-                tabs.list(h.div.class(tabsList)).children(
-                  sections.map(({ label, value }) =>
-                    tabs.tab({ element: h.button.class(tab), value }).children(label)
-                  )
+                tabs.list(h.div).children(
+                  tabs.indicator(h.span),
+                  sections.map(({ label, value }) => tabs.tab({ element: h.button, value }).children(label))
                 ),
                 tabs
                   .panel({ element: h.div.class(panel), value: "overview" })
@@ -65,25 +60,27 @@ export const DirectionProviderNested = Html.component({
                     key: "code",
                     props: { direction: "ltr" },
                     view: (codeDirection) =>
-                      DirectionRegion(h, codeDirection, { class: "mt-3 rounded-md border bg-background p-2" }).children(
+                      codeDirection.region(h.div.class("mt-3 rounded-md border bg-background p-2")).children(
                         Tabs(h, {
                           key: "languages",
-                          props: { value: model.language, tabs: languages.map(({ value }) => ({ value })) },
+                          props: {
+                            value: model.language,
+                            tabs: languages.map(({ value }) => ({ value })),
+                            variant: "segmented",
+                            fill: true
+                          },
                           onEmit: {
                             Selected: ({ value }) => DirectionProviderNestedMessage.SelectedLanguage({ value })
                           },
                           view: (codeTabs) =>
                             codeTabs.root(h.div).children(
-                              codeTabs.list(h.div.class(tabsList)).children(
-                                languages.map(({ value }) =>
-                                  codeTabs
-                                    .tab({ element: h.button.class(tab), value })
-                                    .children(value)
-                                )
+                              codeTabs.list(h.div).children(
+                                codeTabs.indicator(h.span),
+                                languages.map(({ value }) => codeTabs.tab({ element: h.button, value }).children(value))
                               ),
                               languages.map(({ code, value }) =>
                                 codeTabs
-                                  .panel({ element: h.pre.class("px-1 pt-3 pb-1 font-mono text-xs text-foreground"), value })
+                                  .panel({ element: h.pre.class("px-1 pb-1 font-mono text-xs text-foreground"), value })
                                   ?.children(code)
                               )
                             )

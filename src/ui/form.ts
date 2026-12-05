@@ -1,23 +1,36 @@
 import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { Form } from "@effect/ui-kit"
-import { cn } from "#lib/cn"
+import { Html } from "@effect/ui/html"
+import { Form as KitForm, FormEvents } from "@effect/ui-kit"
+import { Schema } from "effect"
+import { layout, styled } from "#lib/cn"
 
-/** What the kit's `Form` hands its `view` closure. */
+/**
+ * The kit's Form with its parts styled. It emits the same `Submitted` event:
+ * draw `form.root(h.form)` with the fields and `form.actions(h.div)` in it.
+ * After a submit it focuses its first invalid control.
+ */
+export const Form = Html.component({
+  name: "Form",
+  model: Schema.Struct({}),
+  message: FormEvents,
+  events: FormEvents
+}).make({
+  init: () => ({}),
+  update: ($, event) => $.emit(event),
+  parts: (p) =>
+    p.child(KitForm, {
+      onEmit: (event) => event,
+      parts: (form) => ({
+        ...form,
+        /** The `<form>`: a column of fields. */
+        root: styled(form.root, "flex w-full max-w-90 flex-col gap-4"),
+        /** The row for the submit button and a `status`. */
+        actions: layout("flex items-center gap-3 pt-1"),
+        /** A polite note beside the submit button, such as "Saved". */
+        status: layout("text-xs text-muted-foreground", { role: "status" })
+      })
+    })
+})
+
+/** What a `Form`'s `view` closure receives. */
 export type FormParts = Component.Headless.Parts<typeof Form>
-
-interface ClassOption {
-  readonly class?: string | undefined
-}
-
-/** The `<form>`: a column of fields. After a submit it focuses its first invalid control. */
-export const FormRoot = <Msg>(h: Html.H<Msg>, form: FormParts, options: ClassOption = {}) =>
-  form.root(h.form.class(cn("flex w-full max-w-90 flex-col gap-4", options.class)))
-
-/** The row for the submit button and a `FormStatus`. */
-export const FormActions = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("flex items-center gap-3 pt-1", options.class))
-
-/** A polite note beside the submit button, such as "Saved". */
-export const FormStatus = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.span.class(cn("text-xs text-muted-foreground", options.class)).attr("role", "status")

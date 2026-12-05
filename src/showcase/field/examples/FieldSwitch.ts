@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, Switch } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FieldContent, FieldDescription, FieldLabel, FieldRoot } from "#ui/field"
+import { Field } from "#ui/field"
+import { Switch } from "#ui/switch"
 
 const settings = [
   { name: "mentions", label: "Mentions", description: "Email me when someone mentions me." },
@@ -27,31 +27,17 @@ export const FieldSwitch = Html.component({
       settings.map(({ description, label, name }) =>
         Field(h, {
           key: name,
-          props: { described: true },
+          props: { described: true, orientation: "horizontal" },
           view: (field) =>
-            FieldRoot(h, field, { orientation: "horizontal" }).children(
-              FieldContent(h).children(
-                FieldLabel(h, field).children(label),
-                FieldDescription(h, field).children(description)
+            field.root(h.div).children(
+              field.content(h.div).children(
+                field.label(h.label).children(label),
+                field.description(h.p).children(description)
               ),
-              Switch(h, {
+              field.control(Switch(h, {
                 props: { checked: model[name], name, disabled: field.disabled },
-                onToggle: ({ checked }) => FieldSwitchMessage.ToggledSwitch({ name, checked }),
-                view: (parts) =>
-                  parts.root(
-                    field.control(
-                      h.button.class(
-                        "inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-input p-0.5 transition-colors duration-150 data-[checked]:bg-brand"
-                      )
-                    )
-                  ).children(
-                    parts.thumb(
-                      h.span.class(
-                        "size-4 rounded-full bg-background shadow-sm transition-transform duration-150 data-[checked]:translate-x-4"
-                      )
-                    )
-                  )
-              })
+                onToggle: ({ checked }) => FieldSwitchMessage.ToggledSwitch({ name, checked })
+              }))
             )
         })
       )

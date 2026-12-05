@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Collapsible } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CollapsiblePanel, CollapsibleRoot, CollapsibleTrigger } from "#ui/collapsible"
+import { Collapsible } from "#ui/collapsible"
 
 const CollapsibleSidebarMessage = UiSchema.TaggedEnum({
   ToggledSection: { id: Schema.String, open: Schema.Boolean }
@@ -37,9 +36,9 @@ export const CollapsibleSidebar = Html.component({
             Settled: () => undefined
           },
           view: (collapsible) =>
-            CollapsibleRoot(h, collapsible).children(
-              CollapsibleTrigger(h, collapsible).children(section.title),
-              CollapsiblePanel(h, collapsible)?.children(
+            collapsible.root(h.div).children(
+              collapsible.trigger(h.button).children(section.title),
+              collapsible.panel(h.div)?.children(
                 h.div.class("grid gap-px pt-0.5 pb-1.5 pl-3").children(
                   section.links.map((link) =>
                     h.a

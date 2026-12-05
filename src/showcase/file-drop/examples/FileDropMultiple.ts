@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { FileDrop } from "@effect/ui-kit"
 import { Array as Arr, Schema } from "effect"
 import { Button } from "#ui/button"
-import { FileDropHint, FileDropIcon, FileDropTitle, FileDropTrigger, FileDropZone } from "#ui/file-drop"
+import { FileDrop } from "#ui/file-drop"
 
 const PickedFile = Schema.Struct({ name: Schema.String, size: Schema.Number })
 
@@ -56,10 +55,10 @@ export const FileDropMultiple = Html.component({
       },
       view: (fileDrop) =>
         h.div.class("mx-auto flex w-full max-w-sm flex-col gap-3").children(
-          FileDropZone(h, fileDrop).children(
-            FileDropIcon(h).children(UploadIcon(h)),
-            FileDropTitle(h).children("Drag files here, or ", FileDropTrigger(h, fileDrop).children("browse")),
-            FileDropHint(h).children("Add as many as you need")
+          fileDrop.root(h.div).children(
+            fileDrop.icon(h.span).children(UploadIcon(h)),
+            fileDrop.title(h.p).children("Drag files here, or ", fileDrop.trigger(h.button).children("browse")),
+            fileDrop.hint(h.p).children("Add as many as you need")
           ),
           model.files.length > 0 &&
             h.ul.class("m-0 flex list-none flex-col gap-1 p-0").children(

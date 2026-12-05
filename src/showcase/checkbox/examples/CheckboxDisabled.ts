@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Checkbox } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CheckboxIndicator, CheckboxLabel, CheckboxRoot } from "#ui/checkbox"
+import { Checkbox } from "#ui/checkbox"
 
 const CheckboxDisabledMessage = UiSchema.TaggedEnum({
   ToggledCheckbox: { checked: Schema.Boolean }
@@ -31,8 +30,8 @@ export const CheckboxDisabled = Html.component({
           props,
           onEmit: { Toggled: ({ checked }) => CheckboxDisabledMessage.ToggledCheckbox({ checked }) },
           view: (checkbox) =>
-            CheckboxLabel(h).children(
-              CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox)),
+            checkbox.label(h.label).children(
+              checkbox.root(h.button).children(checkbox.indicator(h.span)),
               label
             )
         })

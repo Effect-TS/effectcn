@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ContextMenu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ContextMenuCheckboxItem, ContextMenuGroup, ContextMenuLabel, ContextMenuPopup, ContextMenuPositioner, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuTrigger } from "#ui/context-menu"
+import { ContextMenu } from "#ui/context-menu"
 
 const ContextMenuCheckableMessage = UiSchema.TaggedEnum({
   RequestedOpenContextMenu: {},
@@ -58,20 +57,20 @@ export const ContextMenuCheckable = Html.component({
       },
       view: (contextMenu) =>
         h.div.class("flex flex-col items-center gap-4").children(
-          ContextMenuTrigger(h, contextMenu, { class: area }).children(
+          contextMenu.trigger(h.div.class(area)).children(
             `Canvas at ${model.zoom}%` + (model.shown.length === 0 ? "" : `, with ${model.shown.join(", ")}`)
           ),
-          ContextMenuPositioner(h, contextMenu).children(
-            ContextMenuPopup(h, contextMenu).children(
+          contextMenu.positioner(h.div).children(
+            contextMenu.popup(h.div).children(
               toggles.map(({ label, value }) =>
-                ContextMenuCheckboxItem(h, contextMenu, { value }).children(label)
+                contextMenu.checkboxItem({ element: h.div, value }).children(label)
               ),
-              ContextMenuSeparator(h, contextMenu),
-              ContextMenuGroup(h, contextMenu, { group: "zoom" }).children(
-                ContextMenuLabel(h, contextMenu, { group: "zoom" }).children("Zoom"),
-                ContextMenuRadioGroup(h, contextMenu).children(
+              contextMenu.separator(h.div),
+              contextMenu.group({ element: h.div, group: "zoom" }).children(
+                contextMenu.groupLabel({ element: h.div, group: "zoom" }).children("Zoom"),
+                contextMenu.radioGroup(h.div).children(
                   zooms.map(({ label, value }) =>
-                    ContextMenuRadioItem(h, contextMenu, { value }).children(label)
+                    contextMenu.radioItem({ element: h.div, value }).children(label)
                   )
                 )
               )

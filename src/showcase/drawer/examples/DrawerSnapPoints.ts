@@ -1,20 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Drawer, DrawerSnapPoint } from "@effect/ui-kit"
+import { DrawerSnapPoint } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DrawerBackdrop,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerPopup,
-  DrawerScrollArea,
-  DrawerSnapHandle,
-  DrawerSnapStatus,
-  DrawerTitle,
-  DrawerViewport
-} from "#ui/drawer"
+import { Drawer } from "#ui/drawer"
 
 const DrawerSnapPointsMessage = UiSchema.TaggedEnum({
   RequestedOpenDrawer: {},
@@ -43,7 +32,7 @@ export const DrawerSnapPoints = Html.component({
   },
   view: (h, model) =>
     Drawer(h, {
-      props: { open: model.open, snapPoints, snapPoint: model.snapPoint },
+      props: { open: model.open, snapPoints, snapPoint: model.snapPoint, size: "full" },
       onEmit: {
         RequestedOpen: () => DrawerSnapPointsMessage.RequestedOpenDrawer(),
         RequestedClose: () => DrawerSnapPointsMessage.RequestedCloseDrawer(),
@@ -55,23 +44,23 @@ export const DrawerSnapPoints = Html.component({
           drawer.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children("Show the route"),
           drawer.portal(h.div)?.children(
             // The backdrop fades in only as the drawer leaves its lower snap points.
-            DrawerBackdrop(h, drawer),
-            DrawerViewport(h, drawer).children(
-              DrawerPopup(h, drawer, { size: "full" }).children(
+            drawer.backdrop(h.div),
+            drawer.viewport(h.div).children(
+              drawer.popup(h.div).children(
                 // The handle is a button: a press moves the drawer to its next snap point.
-                DrawerSnapHandle(h, drawer).attr("aria-label", "Resize the route"),
-                DrawerSnapStatus(h, drawer).children(
+                drawer.snapTrigger(h.button).attr("aria-label", "Resize the route"),
+                drawer.snapStatus(h.div).children(
                   model.snapPoint === 1 ? "Full height" : model.snapPoint === 0.5 ? "Half height" : "Collapsed"
                 ),
-                DrawerContent(h).children(
-                  DrawerHeader(h).children(
-                    DrawerTitle(h, drawer).children("Oslo to Kristiansand"),
-                    DrawerDescription(h, drawer).children(
+                drawer.column(h.div).children(
+                  drawer.header(h.div).children(
+                    drawer.title(h.h2).children("Oslo to Kristiansand"),
+                    drawer.description(h.p).children(
                       `${stops.length} stops · 4 h 31 min. Drag the sheet up for the stops.`
                     )
                   ),
                   // Inside `content`, a mouse drag selects text instead of swiping, and a touch scrolls.
-                  DrawerScrollArea(h, drawer).children(
+                  drawer.content(h.div).children(
                     h.ol.class("m-0 flex list-decimal flex-col gap-2 pl-5 text-[13px] marker:text-muted-foreground").children(
                       ...stops.map((stop) => h.li(stop))
                     )

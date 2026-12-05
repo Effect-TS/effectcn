@@ -69,6 +69,9 @@ export const showcase: Showcase = {
     { name: "table", description: "<table> around a <tbody> list, or a grid <div>: sets aria-rowcount." },
     { name: "list", description: "<div>, <ul>, <ol> or <tbody>: holds the items and carries the mount." },
     { name: "item", description: "<div>, <li> or <tr>: takes { element, index }. Key the element by the item's own id." },
+    { name: "header / head", description: "A <thead> that stays at the top of the viewport, and its <th> cells, with scope=\"col\"." },
+    { name: "body", description: "The list as a <tbody>, unstyled: the kit adds spacer rows to it instead of padding." },
+    { name: "row / cell", description: "The item as a <tr>, styled for a table, and its <td> cells." },
     { name: "items", description: "The indices to render, in order." },
     { name: "atStart / atEnd", description: "Whether the list is scrolled to its start and to its end." },
     { name: "scrolling", description: "Whether the list is scrolling, for rows that skip costly content meanwhile." }

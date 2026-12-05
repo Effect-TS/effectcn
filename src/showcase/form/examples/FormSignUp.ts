@@ -1,10 +1,10 @@
 import { UiSchema, Validation } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, fieldValidationProps, Form } from "@effect/ui-kit"
+import { fieldValidationProps } from "@effect/ui-kit"
 import { Option, Redacted, Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { FieldDescription, FieldError, FieldLabel, FieldRoot } from "#ui/field"
-import { FormActions, FormRoot, FormStatus } from "#ui/form"
+import { Field } from "#ui/field"
+import { Form } from "#ui/form"
 import { Input } from "#ui/input"
 
 const SignUpValidation = Validation.make({
@@ -66,14 +66,14 @@ export const FormSignUp = Html.component({
         key: name,
         props: fieldValidationProps(fields[name]),
         view: (field) =>
-          FieldRoot(h, field).children(
-            FieldLabel(h, field).children(label),
+          field.root(h.div).children(
+            field.label(h.label).children(label),
             Input(h, {
               element: field.control(h.input),
               props: { value: fields[name].value },
               onUpdate: ({ value }) => FormSignUpMessage.UpdatedField({ name, value })
             }).attrs({ name, type, autocomplete }),
-            FieldError(h, field)?.children(
+            field.error(h.div)?.children(
               fields[name]._tag === "Invalid" ? fields[name].errors[0] : null
             )
           )
@@ -82,32 +82,32 @@ export const FormSignUp = Html.component({
     return Form(h, {
       onEmit: () => FormSignUpMessage.SubmittedForm(),
       view: (form) =>
-        FormRoot(h, form).children(
+        form.root(h.form).children(
           text("name", "Name", "text", "name"),
           text("email", "Email", "email", "email"),
           Field(h, {
             key: "password",
             props: { ...fieldValidationProps(fields.password), described: true },
             view: (field) =>
-              FieldRoot(h, field).children(
-                FieldLabel(h, field).children("Password"),
+              field.root(h.div).children(
+                field.label(h.label).children("Password"),
                 // No name: a secret stays out of the form's Submitted event.
                 Input(h, {
                   element: field.control(h.input),
                   props: { value: Redacted.value(fields.password.value) },
                   onUpdate: ({ value }) => FormSignUpMessage.UpdatedPassword({ value: Redacted.make(value) })
                 }).attrs({ type: "password", autocomplete: "new-password" }),
-                FieldDescription(h, field).children("At least 8 characters."),
-                FieldError(h, field)?.children(
+                field.description(h.p).children("At least 8 characters."),
+                field.error(h.div)?.children(
                   fields.password._tag === "Invalid" ? fields.password.errors[0] : null
                 )
               )
           }),
-          FormActions(h).children(
+          form.actions(h.div).children(
             h.button.class(buttonVariants()).attr("type", "submit").children("Create account"),
             model.createdFor === null
               ? null
-              : FormStatus(h).children(
+              : form.status(h.span).children(
                 `Account created for ${model.createdFor}`
               )
           )

@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { ScrollArea } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ScrollAreaContent, ScrollAreaRoot, ScrollAreaScrollbar, ScrollAreaViewport } from "#ui/scroll-area"
+import { ScrollArea } from "#ui/scroll-area"
 import { Separator } from "#ui/separator"
 
 const versions = Array.from({ length: 30 }, (_, index) => `v0.${30 - index}.0`)
@@ -16,9 +15,9 @@ export const ScrollAreaVertical = Html.component({
   view: (h) =>
     ScrollArea(h, {
       view: (scrollArea) =>
-        ScrollAreaRoot(h, scrollArea, { class: "h-72 w-56" }).children(
-          ScrollAreaViewport(h, scrollArea).children(
-            ScrollAreaContent(h, scrollArea, { class: "p-4" }).children(
+        scrollArea.root(h.div.class("h-72 w-56")).children(
+          scrollArea.viewport(h.div).children(
+            scrollArea.content(h.div.class("p-4")).children(
               h.h4.class("m-0 mb-3 text-sm font-medium").children("Releases"),
               versions.flatMap((version, index) => [
                 index > 0 ? Separator(h, { class: "my-2" }) : undefined,
@@ -26,7 +25,7 @@ export const ScrollAreaVertical = Html.component({
               ])
             )
           ),
-          ScrollAreaScrollbar(h, scrollArea)
+          scrollArea.scrollbar({ element: h.div, thumb: h.div })
         )
     })
 })

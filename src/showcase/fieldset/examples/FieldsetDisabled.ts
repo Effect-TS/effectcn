@@ -1,10 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, Fieldset } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { FieldLabel, FieldRoot } from "#ui/field"
-import { FieldsetLegend, FieldsetRoot } from "#ui/fieldset"
+import { Field } from "#ui/field"
+import { Fieldset } from "#ui/fieldset"
 import { Input } from "#ui/input"
 
 const fields = [
@@ -35,14 +34,14 @@ export const FieldsetDisabled = Html.component({
       Fieldset(h, {
         props: { disabled: !model.editing },
         view: (fieldset) =>
-          FieldsetRoot(h, fieldset).children(
-            FieldsetLegend(h, fieldset).children("Profile"),
+          fieldset.root(h.fieldset).children(
+            fieldset.legend(h.div).children("Profile"),
             fields.map(({ label, name }) =>
               Field(h, {
                 key: name,
                 view: (field) =>
-                  FieldRoot(h, field).children(
-                    FieldLabel(h, field).children(label),
+                  field.root(h.div).children(
+                    field.label(h.label).children(label),
                     Input(h, {
                       element: field.control(h.input),
                       props: { value: model[name] },

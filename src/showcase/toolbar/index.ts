@@ -56,7 +56,8 @@ export const showcase: Showcase = {
   ],
   parts: [
     { name: "root", description: "The <div> with role=\"toolbar\"." },
-    { name: "button", description: "A <button> per button item, { element, value }. Stack it on a toggle group's item or a Menu, Select or Dialog trigger." },
+    { name: "button", description: "A square icon <button> per button item, { element, value }. Stack it on a toggle group's item or a Menu, Select or Dialog trigger." },
+    { name: "textButton", description: "The same button, sized for a text label." },
     { name: "link", description: "An <a> per link item. A link is never disabled." },
     { name: "input", description: "An <input> per input item. Put at most one in a horizontal toolbar, as its last item." },
     { name: "group", description: "A <div> around some items, { element, value }, that can disable them together." },

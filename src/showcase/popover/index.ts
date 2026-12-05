@@ -73,9 +73,11 @@ export const showcase: Showcase = {
     { name: "arrow", description: "A <div> that points at the trigger. Optional." },
     { name: "title", description: "A heading that labels the popover." },
     { name: "description", description: "A <p> that describes the popover." },
-    { name: "close", description: "A <button> that asks the popover to close." }
+    { name: "close", description: "A <button> that asks the popover to close." },
+    { name: "footer", description: "Any element, laid out for the popover's actions." }
   ],
   props: [
+    { name: "size", type: "\"sm\" | \"default\" | \"auto\"", description: "The popup's width. \"auto\" fits its content." },
     { name: "open", type: "boolean", description: "Whether the popover shows. Required: the consumer owns it." },
     { name: "modal", type: "boolean | \"trap-focus\"", description: "false by default." },
     { name: "triggerId", type: "string | null", description: "The id of the trigger the popover is open for and placed against." },

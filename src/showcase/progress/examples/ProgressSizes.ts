@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Progress } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ProgressIndicator, ProgressLabel, ProgressRoot, ProgressTrack, ProgressValue } from "#ui/progress"
+import { Progress } from "#ui/progress"
 
 const sizes = [
   { size: "sm", value: 30 },
@@ -21,13 +20,13 @@ export const ProgressSizes = Html.component({
       sizes.map(({ size, value }) =>
         Progress(h, {
           key: size,
-          props: { value },
+          props: { value, size },
           view: (progress) =>
-            ProgressRoot(h, progress, { size }).children(
-              ProgressLabel(h, progress).children(size),
-              ProgressValue(h, progress),
-              ProgressTrack(h, progress).children(
-                ProgressIndicator(h, progress)
+            progress.root(h.div).children(
+              progress.label(h.span).children(size),
+              progress.value(h.span),
+              progress.track(h.div).children(
+                progress.indicator(h.div)
               )
             )
         })

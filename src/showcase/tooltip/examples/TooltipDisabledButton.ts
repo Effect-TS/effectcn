@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Tooltip } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { TooltipArrow, TooltipPopup, TooltipPositioner } from "#ui/tooltip"
+import { Tooltip } from "#ui/tooltip"
 
 const TooltipDisabledButtonMessage = UiSchema.TaggedEnum({
   RequestedOpenTooltip: {},
@@ -41,9 +40,9 @@ export const TooltipDisabledButton = Html.component({
               props: { disabled: !model.agreed, focusableWhenDisabled: true },
               onPress: TooltipDisabledButtonMessage.PressedPublish()
             }).children("Publish"),
-            TooltipPositioner(h, tooltip).children(
-              TooltipPopup(h, tooltip).children(
-                TooltipArrow(h, tooltip),
+            tooltip.positioner(h.div).children(
+              tooltip.popup(h.div).children(
+                tooltip.arrow(h.div),
                 "Accept the terms to publish"
               )
             )

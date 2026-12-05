@@ -1,10 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Checkbox, CheckboxGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CheckboxIndicator, CheckboxRoot } from "#ui/checkbox"
-import { CheckboxGroupItem, CheckboxGroupLegend, CheckboxGroupRoot } from "#ui/checkbox-group"
 import { Button } from "#ui/button"
+import { Checkbox } from "#ui/checkbox"
+import { CheckboxGroup } from "#ui/checkbox-group"
 
 const CheckboxGroupFormMessage = UiSchema.TaggedEnum({
   UpdatedToppings: { value: Schema.Array(Schema.String) },
@@ -44,21 +43,21 @@ export const CheckboxGroupForm = Html.component({
           props: { value: model.toppings, name: "topping" },
           onEmit: { Updated: ({ value }) => CheckboxGroupFormMessage.UpdatedToppings({ value }) },
           view: (checkboxGroup) =>
-            CheckboxGroupRoot(h, checkboxGroup).attr("aria-labelledby", "checkbox-group-toppings")
+            checkboxGroup.root(h.div).attr("aria-labelledby", "checkbox-group-toppings")
               .children(
                 h.div.children(
-                  CheckboxGroupLegend(h).attr("id", "checkbox-group-toppings").children(
+                  checkboxGroup.legend(h.div).attr("id", "checkbox-group-toppings").children(
                     "Toppings"
                   ),
                   h.p.class("text-[13px] text-muted-foreground").children("Pick as many as you like.")
                 ),
                 toppings.map(({ label, value }) =>
-                  CheckboxGroupItem(h).children(
+                  checkboxGroup.item(h.label).children(
                     Checkbox(h, {
                       key: value,
                       props: { value },
                       view: (checkbox) =>
-                        CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox))
+                        checkbox.root(h.button).children(checkbox.indicator(h.span))
                     }),
                     label
                   )

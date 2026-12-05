@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Avatar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { AvatarCount, AvatarFallback, AvatarGroup, AvatarImage, AvatarRoot } from "#ui/avatar"
+import { Avatar, AvatarCount, AvatarGroup } from "#ui/avatar"
 import { Button } from "#ui/button"
 
 const AvatarStackMessage = UiSchema.TaggedEnum({ PressedInvite: {}, PressedReset: {} })
@@ -39,9 +38,9 @@ export const AvatarStack = Html.component({
             key: member.name,
             props: { src: member.src },
             view: (avatar) =>
-              AvatarRoot(h, avatar).children(
-                AvatarImage(h, avatar, { alt: member.name }),
-                AvatarFallback(h, avatar)?.attr("title", member.name).children(member.initials)
+              avatar.root(h.span).children(
+                avatar.image(h.img.attr("alt", member.name)),
+                avatar.fallback(h.span)?.attr("title", member.name).children(member.initials)
               )
           })
         ),

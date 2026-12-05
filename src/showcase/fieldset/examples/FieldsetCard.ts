@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, Fieldset } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FieldLabel, FieldRoot } from "#ui/field"
-import { FieldsetDescription, FieldsetLegend, FieldsetRoot } from "#ui/fieldset"
+import { Field } from "#ui/field"
+import { Fieldset } from "#ui/fieldset"
 import { Input } from "#ui/input"
 
 const FieldName = Schema.Literals(["first", "last", "city", "postcode"])
@@ -35,13 +34,14 @@ export const FieldsetCard = Html.component({
   },
   view: (h, model) =>
     Fieldset(h, {
+      props: { variant: "card" },
       view: (fieldset) =>
-        FieldsetRoot(h, fieldset, { variant: "card", class: "w-full max-w-110" })
+        fieldset.root(h.fieldset.class("w-full max-w-110"))
           .attr("aria-describedby", "fieldset-card-description")
           .children(
             h.div.children(
-              FieldsetLegend(h, fieldset).children("Invoice recipient"),
-              FieldsetDescription(h).attr("id", "fieldset-card-description").children(
+              fieldset.legend(h.div).children("Invoice recipient"),
+              fieldset.description(h.p).attr("id", "fieldset-card-description").children(
                 "Printed at the top of every invoice we send you."
               )
             ),
@@ -51,8 +51,8 @@ export const FieldsetCard = Html.component({
                   key: name,
                   props: { filled: model[name] !== "" },
                   view: (field) =>
-                    FieldRoot(h, field).children(
-                      FieldLabel(h, field).children(label),
+                    field.root(h.div).children(
+                      field.label(h.label).children(label),
                       Input(h, {
                         element: field.control(h.input),
                         props: { value: model[name] },

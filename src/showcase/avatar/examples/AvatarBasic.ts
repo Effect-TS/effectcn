@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Avatar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { AvatarFallback, AvatarImage, AvatarRoot } from "#ui/avatar"
+import { Avatar } from "#ui/avatar"
 
 export const AvatarBasic = Html.component({
   name: "AvatarBasic",
@@ -16,9 +15,9 @@ export const AvatarBasic = Html.component({
         key: "loaded",
         props: { src: "/avatars/ada.svg" },
         view: (avatar) =>
-          AvatarRoot(h, avatar).children(
-            AvatarImage(h, avatar, { alt: "Ada Moreau" }),
-            AvatarFallback(h, avatar)?.children("AM")
+          avatar.root(h.span).children(
+            avatar.image(h.img.attr("alt", "Ada Moreau")),
+            avatar.fallback(h.span)?.children("AM")
           )
       }),
       // The picture can't load, so the fallback stays.
@@ -26,14 +25,14 @@ export const AvatarBasic = Html.component({
         key: "broken",
         props: { src: "/avatars/missing.svg" },
         view: (avatar) =>
-          AvatarRoot(h, avatar).children(
-            AvatarImage(h, avatar, { alt: "Mira Santos" }),
-            AvatarFallback(h, avatar)?.children("MS")
+          avatar.root(h.span).children(
+            avatar.image(h.img.attr("alt", "Mira Santos")),
+            avatar.fallback(h.span)?.children("MS")
           )
       }),
       Avatar(h, {
         key: "none",
-        view: (avatar) => AvatarRoot(h, avatar).children(AvatarFallback(h, avatar)?.children("NH"))
+        view: (avatar) => avatar.root(h.span).children(avatar.fallback(h.span)?.children("NH"))
       })
     )
 })

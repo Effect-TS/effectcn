@@ -1,17 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { AlertDialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  AlertDialogBackdrop,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogPopup,
-  AlertDialogTitle,
-  AlertDialogViewport
-} from "#ui/alert-dialog"
+import { AlertDialog } from "#ui/alert-dialog"
 
 const AlertDialogDiscardMessage = UiSchema.TaggedEnum({
   UpdatedDraft: { value: Schema.String },
@@ -40,7 +31,7 @@ export const AlertDialogDiscard = Html.component({
   },
   view: (h, model) =>
     AlertDialog(h, {
-      props: { open: model.open },
+      props: { open: model.open, size: "sm" },
       onEmit: {
         RequestedOpen: () => AlertDialogDiscardMessage.RequestedOpenAlertDialog(),
         RequestedClose: () => AlertDialogDiscardMessage.RequestedCloseAlertDialog(),
@@ -62,16 +53,16 @@ export const AlertDialogDiscard = Html.component({
             h.button.class(buttonVariants()).disabled(model.draft === "").children("Send")
           ),
           alertDialog.portal(h.div)?.children(
-            AlertDialogBackdrop(h, alertDialog),
-            AlertDialogViewport(h, alertDialog).children(
-              AlertDialogPopup(h, alertDialog, { size: "sm" }).children(
-                AlertDialogHeader(h).children(
-                  AlertDialogTitle(h, alertDialog).children("Discard this reply?"),
-                  AlertDialogDescription(h, alertDialog).children(
+            alertDialog.backdrop(h.div),
+            alertDialog.viewport(h.div).children(
+              alertDialog.popup(h.div).children(
+                alertDialog.header(h.div).children(
+                  alertDialog.title(h.h2).children("Discard this reply?"),
+                  alertDialog.description(h.p).children(
                     "What you wrote isn't saved anywhere else."
                   )
                 ),
-                AlertDialogFooter(h).children(
+                alertDialog.footer(h.div).children(
                   alertDialog.initialFocus(
                     alertDialog.close(h.button.class(buttonVariants({ variant: "outline" })))
                   ).children("Keep writing"),

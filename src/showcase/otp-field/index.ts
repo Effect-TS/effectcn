@@ -67,9 +67,12 @@ export const showcase: Showcase = {
   parts: [
     { name: "root", description: "Any element, role=\"group\". Adds the hidden input that submits the whole code." },
     { name: "input", description: "input({ element, index }): the <input> of one slot, by its place in the code from 0." },
+    { name: "group", description: "Any element, laid out for a few slots that belong together." },
+    { name: "separator", description: "Any element, drawn as a dash between two groups, hidden from screen readers." },
     { name: "length", description: "The number of slots, to draw them from." }
   ],
   props: [
+    { name: "size", type: "\"default\" | \"lg\"", description: "The size of each slot." },
     { name: "value", type: "Redacted<string>", description: "The code. Redacted, so it stays out of message logs and history." },
     { name: "length", type: "number", description: "The number of slots." },
     { name: "validationType", type: "\"numeric\" | \"alpha\" | \"alphanumeric\" | \"none\"", description: "Which characters are accepted. \"numeric\" by default." },

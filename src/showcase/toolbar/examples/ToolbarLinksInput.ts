@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Button, Toolbar } from "@effect/ui-kit"
+import { Button } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToolbarButton, ToolbarInput, ToolbarLink, ToolbarRoot, ToolbarSeparator } from "#ui/toolbar"
+import { Toolbar } from "#ui/toolbar"
 
 const ToolbarLinksInputMessage = UiSchema.TaggedEnum({
   PressedNew: {},
@@ -24,20 +24,23 @@ export const ToolbarLinksInput = Html.component({
       Toolbar(h, {
         props: { items: [{ value: "new" }, { value: "docs" }, { value: "source" }, { value: "search" }] },
         view: (toolbar) =>
-          ToolbarRoot(h, toolbar, { label: "Issues" }).children(
+          toolbar.root(h.div).attr("aria-label", "Issues").children(
             Button(h, {
-              element: ToolbarButton(h, toolbar, { value: "new", size: "text" }),
+              element: toolbar.textButton({ element: h.button, value: "new" }),
               onPress: ToolbarLinksInputMessage.PressedNew()
             }).children("New issue"),
-            ToolbarSeparator(h, toolbar),
-            ToolbarLink(h, toolbar, { value: "docs", href: "https://effect.website/docs" })
+            toolbar.separator(h.div),
+            toolbar.link({ element: h.a.attr("href", "https://effect.website/docs"), value: "docs" })
               .attrs({ target: "_blank", rel: "noreferrer" })
               .children("Docs"),
-            ToolbarLink(h, toolbar, { value: "source", href: "https://github.com/Effect-TS/ui" })
+            toolbar.link({ element: h.a.attr("href", "https://github.com/Effect-TS/ui"), value: "source" })
               .attrs({ target: "_blank", rel: "noreferrer" })
               .children("Source"),
             // Left and Right also move the caret, so a text input goes last.
-            ToolbarInput(h, toolbar, { value: "search", type: "search", placeholder: "Search issues…" })
+            toolbar.input({
+              element: h.input.attrs({ type: "search", placeholder: "Search issues…", "aria-label": "Search issues…" }),
+              value: "search"
+            })
               .value(model.search)
               .on("input", ({ value }) => ToolbarLinksInputMessage.UpdatedSearch({ value }))
           )

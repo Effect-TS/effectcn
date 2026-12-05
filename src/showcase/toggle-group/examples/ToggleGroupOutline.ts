@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToggleGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToggleGroupItem, ToggleGroupRoot } from "#ui/toggle-group"
+import { ToggleGroup } from "#ui/toggle-group"
 
 const ToggleGroupOutlineMessage = UiSchema.TaggedEnum({
   ToggledView: { value: Schema.Array(Schema.String) }
@@ -30,13 +29,13 @@ export const ToggleGroupOutline = Html.component({
   view: (h, model) =>
     h.div.class("flex flex-col items-center gap-4").children(
       ToggleGroup(h, {
-        props: { value: [model.view], items: views.map(({ value }) => ({ value })) },
+        props: { value: [model.view], items: views.map(({ value }) => ({ value })), variant: "outline" },
         onEmit: { Toggled: ({ value }) => ToggleGroupOutlineMessage.ToggledView({ value }) },
         view: (toggleGroup) =>
-          ToggleGroupRoot(h, toggleGroup, { variant: "outline" }).attr("aria-label", "View")
+          toggleGroup.root(h.div).attr("aria-label", "View")
             .children(
               views.map(({ label, value }) =>
-                ToggleGroupItem(h, toggleGroup, { value }).children(label)
+                toggleGroup.item({ element: h.button, value }).children(label)
               )
             )
       }),

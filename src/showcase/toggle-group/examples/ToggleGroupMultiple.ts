@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToggleGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToggleGroupItem, ToggleGroupRoot } from "#ui/toggle-group"
+import { ToggleGroup } from "#ui/toggle-group"
 
 const ToggleGroupMultipleMessage = UiSchema.TaggedEnum({
   ToggledFormat: { value: Schema.Array(Schema.String) }
@@ -30,9 +29,9 @@ export const ToggleGroupMultiple = Html.component({
         props: { value: model.formats, items: formats.map(({ value }) => ({ value })), multiple: true },
         onEmit: { Toggled: ({ value }) => ToggleGroupMultipleMessage.ToggledFormat({ value }) },
         view: (toggleGroup) =>
-          ToggleGroupRoot(h, toggleGroup).attr("aria-label", "Text formatting").children(
+          toggleGroup.root(h.div).attr("aria-label", "Text formatting").children(
             formats.map(({ d, label, value }) =>
-              ToggleGroupItem(h, toggleGroup, { value })
+              toggleGroup.item({ element: h.button, value })
                 .attr("aria-label", label)
                 .children(
                   h.el("svg")

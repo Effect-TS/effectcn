@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToastProvider } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { Toast, ToastAction as ToastActionButton, ToastContent, ToastText, ToastTitle, ToastViewport } from "#ui/toast"
+import { ToastProvider, Toasts } from "#ui/toast"
 
 const ToastActionFilesMessage = UiSchema.TaggedEnum({ PressedDelete: { file: Schema.String } })
 
@@ -19,7 +18,7 @@ const ToastActionFiles = Html.component({
   init: () => ({}),
   update: {
     PressedDelete: ($, { file }) =>
-      $.send(ToastProvider, {
+      $.send(Toasts, {
         _tag: "RequestedAdd",
         toast: { id: file, title: `Moved ${file} to the bin`, timeout: 8000 }
       }).emit(ToastActionFilesEvents.Deleted({ file }))
@@ -64,15 +63,17 @@ export const ToastAction = Html.component({
             props: { files: files.filter((file) => !model.deleted.includes(file)) },
             onEmit: { Deleted: ({ file }) => ToastActionMessage.DeletedFile({ file }) }
           }),
-          ToastViewport(h, toastProvider).children(
+          toastProvider.viewport(h.div).children(
             toastProvider.toasts.map((toast) =>
-              Toast(h, toastProvider, toast).children(
-                ToastContent(h, toastProvider, toast, { class: "items-center" }).children(
-                  ToastText(h).children(ToastTitle(h, toastProvider, toast)),
+              toastProvider.root({ element: h.div, toast }).children(
+                toastProvider.content({ element: h.div.class("items-center"), toast }).children(
+                  toastProvider.text(h.div).children(
+                    toastProvider.title({ element: h.div, toast }).children(toast.title)
+                  ),
                   // Stacking `close` on the action closes the toast, and the
                   // consumer's own handler runs after the provider's.
                   toastProvider
-                    .close({ element: ToastActionButton(h, toastProvider, toast), toast })
+                    .close({ element: toastProvider.action({ element: h.button, toast }), toast })
                     .on("click", ToastActionMessage.ClickedUndo({ file: toast.id }))
                     .children("Undo")
                 )

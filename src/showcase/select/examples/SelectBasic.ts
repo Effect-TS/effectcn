@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Select } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectPopup, SelectPositioner, SelectTrigger, SelectValue } from "#ui/select"
+import { Select } from "#ui/select"
 
 const fruits = [
   { value: "apple", label: "Apple" },
@@ -40,16 +39,16 @@ export const SelectBasic = Html.component({
       },
       view: (select) =>
         h.div.children(
-          SelectTrigger(h, select).attr("aria-label", "Fruit").children(
-            SelectValue(h, select),
-            SelectIcon(h, select)
+          select.trigger(h.button).attr("aria-label", "Fruit").children(
+            select.value(h.span),
+            select.icon(h.span)
           ),
-          SelectPositioner(h, select).children(
-            SelectPopup(h, select).children(
+          select.positioner(h.div).children(
+            select.popup(h.div).children(
               fruits.map(({ label, value }) =>
-                SelectItem(h, select, { value }).children(
-                  SelectItemText(h, select).children(label),
-                  SelectItemIndicator(h, select, { value })
+                select.item({ element: h.div, value }).children(
+                  select.itemText(h.div).children(label),
+                  select.itemIndicator({ element: h.span, value })
                 )
               )
             )

@@ -1,8 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Button, ToggleGroup, Toolbar } from "@effect/ui-kit"
+import { Button } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToolbarButton, ToolbarRoot, ToolbarSeparator } from "#ui/toolbar"
+import { ToggleGroup } from "#ui/toggle-group"
+import { Toolbar } from "#ui/toolbar"
 
 const ToolbarVerticalMessage = UiSchema.TaggedEnum({
   ToggledTool: { value: Schema.Array(Schema.String) },
@@ -40,24 +41,24 @@ export const ToolbarVertical = Html.component({
           items: [...tools.map(({ value }) => ({ value })), { value: "zoom-in" }, { value: "zoom-out" }]
         },
         view: (toolbar) =>
-          ToolbarRoot(h, toolbar, { label: "Tools" }).children(
+          toolbar.root(h.div).attr("aria-label", "Tools").children(
             ToggleGroup(h, {
               props: { value: [model.tool], items: tools.map(({ value }) => ({ value })), orientation: "vertical" },
               onEmit: ({ value }) => ToolbarVerticalMessage.ToggledTool({ value }),
               view: (toggleGroup) =>
-                toggleGroup.root(h.div.class("flex flex-col gap-0.5").attr("aria-label", "Tool")).children(
+                toggleGroup.root(h.div.attr("aria-label", "Tool")).children(
                   tools.map(({ icon: d, label, value }) =>
-                    ToolbarButton(h, toolbar, { value, label, element: toggleGroup.item({ element: h.button, value }) }).children(icon(d))
+                    toolbar.button({ element: toggleGroup.item({ element: h.button, value }).attr("aria-label", label), value }).children(icon(d))
                   )
                 )
             }),
-            ToolbarSeparator(h, toolbar),
+            toolbar.separator(h.div),
             Button(h, {
-              element: ToolbarButton(h, toolbar, { value: "zoom-in", label: "Zoom in" }),
+              element: toolbar.button({ element: h.button.attr("aria-label", "Zoom in"), value: "zoom-in" }),
               onPress: ToolbarVerticalMessage.PressedZoomIn()
             }).children(icon("M12 5v14M5 12h14")),
             Button(h, {
-              element: ToolbarButton(h, toolbar, { value: "zoom-out", label: "Zoom out" }),
+              element: toolbar.button({ element: h.button.attr("aria-label", "Zoom out"), value: "zoom-out" }),
               onPress: ToolbarVerticalMessage.PressedZoomOut()
             }).children(icon("M5 12h14"))
           )

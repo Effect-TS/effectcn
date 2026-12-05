@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Calendar } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
 import { Button } from "#ui/button"
-import { CalendarGrid, CalendarHeader, CalendarRoot } from "#ui/calendar"
+import { Calendar, CalendarGrid, CalendarHeader } from "#ui/calendar"
 
 const Locale = Schema.Literals(["en-US", "de-DE", "fr-FR", "ja-JP", "pt-BR"])
 const WeekStart = Schema.Literals(["locale", "sunday", "monday"])
@@ -65,7 +64,7 @@ export const CalendarLocale = Html.component({
           RequestedMonth: ({ month }) => CalendarLocaleMessage.RequestedCalendarMonth({ month })
         },
         view: (calendar) =>
-          CalendarRoot(h, calendar).children(
+          calendar.root(h.div).children(
             CalendarHeader(h, calendar),
             CalendarGrid(h, calendar)
           )

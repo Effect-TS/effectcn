@@ -1,9 +1,10 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DirectionProvider, DirectionProviderDirection, Tabs } from "@effect/ui-kit"
+import { DirectionProviderDirection } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { DirectionRegion } from "#ui/direction-provider"
+import { DirectionProvider } from "#ui/direction-provider"
+import { Tabs } from "#ui/tabs"
 
 const DirectionProviderTabsMessage = UiSchema.TaggedEnum({
   PressedDirection: { direction: DirectionProviderDirection },
@@ -17,11 +18,7 @@ const labels = {
 
 const sections = ["account", "password", "billing"] as const
 
-const tabsList = "flex gap-1 rounded-md bg-muted p-1"
-const tab =
-  "flex-1 rounded-sm px-3 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors duration-150 " +
-  "hover:text-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm"
-const panel = "px-1 pt-4 text-[13px] text-muted-foreground"
+const panel = "px-1 text-muted-foreground"
 
 export const DirectionProviderTabs = Html.component({
   name: "DirectionProviderTabs",
@@ -51,16 +48,17 @@ export const DirectionProviderTabs = Html.component({
       DirectionProvider(h, {
         props: { direction: model.direction },
         view: (directionProvider) =>
-          DirectionRegion(h, directionProvider, { class: "rounded-lg border p-3" }).children(
+          directionProvider.region(h.div.class("rounded-lg border p-3")).children(
             Tabs(h, {
-              props: { value: model.tab, tabs: sections.map((value) => ({ value })) },
+              props: { value: model.tab, tabs: sections.map((value) => ({ value })), variant: "segmented", fill: true },
               onEmit: { Selected: ({ value }) => DirectionProviderTabsMessage.SelectedTab({ value }) },
               view: (tabs) =>
                 tabs.root(h.div).children(
-                  tabs.list(h.div.class(tabsList)).children(
+                  tabs.list(h.div).children(
+                    tabs.indicator(h.span),
                     sections.map((value) =>
                       tabs
-                        .tab({ element: h.button.class(tab), value })
+                        .tab({ element: h.button, value })
                         .children(labels[directionProvider.direction][value])
                     )
                   ),

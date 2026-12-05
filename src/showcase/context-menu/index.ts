@@ -46,14 +46,15 @@ export const showcase: Showcase = {
     }
   ],
   parts: [
-    { name: "trigger", description: "The <div> area a right click or a long press opens the menu over. Gets tabindex=\"0\"." },
+    { name: "trigger", description: "The <div> area a right click or a long press opens the menu over. Gets tabindex=\"0\" and a focus ring; give it the area's classes, and an id and a key when several share one menu." },
     { name: "positioner", description: "A <div>, a manual popover placed at the pointer." },
     { name: "popup", description: "The <div> inside the positioner with role=\"menu\"." },
-    { name: "item / linkItem", description: "A <div> or an <a> per value, { element, value }." },
+    { name: "item / linkItem", description: "A <div> or an <a> per value, { element, value }. data-variant=\"destructive\" on the element colours it. An item can open a submenu, a Menu with parentItem: { element: submenu.submenuTrigger(h.div), value }." },
     { name: "checkboxItem / checkboxItemIndicator", description: "An item checked when its entry in items has checked: true, and the <span> shown while it is checked." },
     { name: "radioGroup / radioItem / radioItemIndicator", description: "A <div> around radio items, each checked when its entry in items has checked: true, and the <span> shown in the checked one." },
     { name: "group / groupLabel", description: "A <div> around items and its label, tied together by { group }." },
     { name: "separator", description: "A <div> between items." },
+    { name: "shortcut", description: "Any element, a keyboard hint at the end of an item." },
     { name: "backdrop / arrow / finalFocus", description: "A <div> under the popup, an arrow, and an element to focus on close." }
   ],
   props: [

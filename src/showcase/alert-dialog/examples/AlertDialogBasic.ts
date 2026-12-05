@@ -1,17 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { AlertDialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  AlertDialogBackdrop,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogPopup,
-  AlertDialogTitle,
-  AlertDialogViewport
-} from "#ui/alert-dialog"
+import { AlertDialog } from "#ui/alert-dialog"
 
 const AlertDialogBasicMessage = UiSchema.TaggedEnum({
   RequestedOpenAlertDialog: {},
@@ -53,16 +44,16 @@ export const AlertDialogBasic = Html.component({
               "Delete project"
             ),
             alertDialog.portal(h.div)?.children(
-              AlertDialogBackdrop(h, alertDialog),
-              AlertDialogViewport(h, alertDialog).children(
-                AlertDialogPopup(h, alertDialog).children(
-                  AlertDialogHeader(h).children(
-                    AlertDialogTitle(h, alertDialog).children("Delete this project?"),
-                    AlertDialogDescription(h, alertDialog).children(
+              alertDialog.backdrop(h.div),
+              alertDialog.viewport(h.div).children(
+                alertDialog.popup(h.div).children(
+                  alertDialog.header(h.div).children(
+                    alertDialog.title(h.h2).children("Delete this project?"),
+                    alertDialog.description(h.p).children(
                       "The project, its deployments and its logs are removed for everyone. You can't undo this."
                     )
                   ),
-                  AlertDialogFooter(h).children(
+                  alertDialog.footer(h.div).children(
                     // Focus starts on the safe choice, and a press outside doesn't close an alert dialog.
                     alertDialog.initialFocus(
                       alertDialog.close(h.button.class(buttonVariants({ variant: "outline" })))

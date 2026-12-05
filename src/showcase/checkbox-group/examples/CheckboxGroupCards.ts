@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Checkbox, CheckboxGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CheckboxIndicator, CheckboxRoot } from "#ui/checkbox"
-import { CheckboxGroupRoot } from "#ui/checkbox-group"
+import { Checkbox } from "#ui/checkbox"
+import { CheckboxGroup } from "#ui/checkbox-group"
 
 const CheckboxGroupCardsMessage = UiSchema.TaggedEnum({
   UpdatedIntegrations: { value: Schema.Array(Schema.String) }
@@ -30,7 +29,7 @@ export const CheckboxGroupCards = Html.component({
       props: { value: model.integrations },
       onEmit: { Updated: ({ value }) => CheckboxGroupCardsMessage.UpdatedIntegrations({ value }) },
       view: (checkboxGroup) =>
-        CheckboxGroupRoot(h, checkboxGroup, { class: "w-full max-w-md grid-cols-2" })
+        checkboxGroup.root(h.div.class("w-full max-w-md grid-cols-2"))
           .attr("aria-label", "Integrations")
           .children(
             integrations.map(({ description, label, value }) =>
@@ -42,7 +41,7 @@ export const CheckboxGroupCards = Html.component({
                   key: value,
                   props: { value },
                   view: (checkbox) =>
-                    CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox))
+                    checkbox.root(h.button).children(checkbox.indicator(h.span))
                 }),
                 h.span.class("grid gap-0.5").children(
                   h.span.class("leading-4 font-medium").children(label),

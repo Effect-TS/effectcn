@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuChevron, MenuGroup, MenuItem, MenuLabel, MenuPopup, MenuPositioner, MenuSeparator, MenuShortcut, MenuTrigger } from "#ui/menu"
+import { Menu } from "#ui/menu"
 
 const MenuBasicMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: {},
@@ -48,18 +47,18 @@ export const MenuBasic = Html.component({
         },
         view: (menu) => {
           const item = ({ label, shortcut, value }: { value: string; label: string; shortcut?: string }) =>
-            MenuItem(h, menu, { value }).children(label, shortcut === undefined ? undefined : MenuShortcut(h).children(shortcut))
+            menu.item({ element: h.div, value }).children(label, shortcut === undefined ? undefined : menu.shortcut(h.span).children(shortcut))
           return h.div.children(
-            MenuTrigger(h, menu).children("My account", MenuChevron(h)),
-            MenuPositioner(h, menu).children(
-              MenuPopup(h, menu).children(
-                MenuGroup(h, menu, { group: "account" }).children(
-                  MenuLabel(h, menu, { group: "account" }).children("My account"),
+            menu.trigger({ element: h.button }).children("My account", menu.chevron(h.span)),
+            menu.positioner(h.div).children(
+              menu.popup(h.div).children(
+                menu.group({ element: h.div, group: "account" }).children(
+                  menu.groupLabel({ element: h.div, group: "account" }).children("My account"),
                   account.map(item)
                 ),
-                MenuSeparator(h, menu),
+                menu.separator(h.div),
                 team.map(item),
-                MenuSeparator(h, menu),
+                menu.separator(h.div),
                 item(items[items.length - 1]!)
               )
             )

@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToggleGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToggleGroupItem, ToggleGroupRoot } from "#ui/toggle-group"
+import { ToggleGroup } from "#ui/toggle-group"
 
 const ToggleGroupSingleMessage = UiSchema.TaggedEnum({
   ToggledAlignment: { value: Schema.Array(Schema.String) }
@@ -29,9 +28,9 @@ export const ToggleGroupSingle = Html.component({
         props: { value: model.alignment, items: alignments.map(({ value }) => ({ value })) },
         onEmit: { Toggled: ({ value }) => ToggleGroupSingleMessage.ToggledAlignment({ value }) },
         view: (toggleGroup) =>
-          ToggleGroupRoot(h, toggleGroup).attr("aria-label", "Text alignment").children(
+          toggleGroup.root(h.div).attr("aria-label", "Text alignment").children(
             alignments.map(({ d, label, value }) =>
-              ToggleGroupItem(h, toggleGroup, { value })
+              toggleGroup.item({ element: h.button, value })
                 .attr("aria-label", label)
                 .children(
                   h.el("svg")

@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { RangeCalendar } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import { RangeCalendarGrid, RangeCalendarHeader, RangeCalendarRoot } from "#ui/range-calendar"
+import { CalendarGrid, CalendarHeader } from "#ui/calendar"
+import { RangeCalendar } from "#ui/range-calendar"
 
 const DateRange = Schema.Struct({ start: Schema.DateTimeUtc, end: Schema.DateTimeUtc })
 
@@ -51,9 +51,9 @@ export const RangeCalendarUnavailable = Html.component({
           RequestedMonth: ({ month }) => RangeCalendarUnavailableMessage.RequestedCalendarMonth({ month })
         },
         view: (rangeCalendar) =>
-          RangeCalendarRoot(h, rangeCalendar).children(
-            RangeCalendarHeader(h, rangeCalendar),
-            RangeCalendarGrid(h, rangeCalendar, { unavailable: isBooked })
+          rangeCalendar.root(h.div).children(
+            CalendarHeader(h, rangeCalendar),
+            CalendarGrid(h, rangeCalendar, { unavailable: isBooked })
           )
       }),
       model.rejected

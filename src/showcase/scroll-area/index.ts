@@ -72,6 +72,8 @@ export const showcase: Showcase = {
     { name: "hasOverflowX, overflowYEnd, scrolling, hovering ...", description: "Plain values for markup that depends on the state." }
   ],
   props: [
+    { name: "fade", type: "\"none\" | \"x\" | \"y\"", description: "Masks the viewport's edges on that axis where more content is beyond them. Default \"none\"." },
+    { name: "scrollbars", type: "\"hover\" | \"always\"", description: "Scrollbars show on hover and while scrolling, or always. Default \"hover\"." },
     { name: "overflowEdgeThreshold", type: "number | { xStart?, xEnd?, yStart?, yEnd? }", description: "Pixels that must be scrolled past before an overflow edge attribute applies." }
   ],
   dataAttributes: [
