@@ -41,7 +41,7 @@ export const Progress = Html.component({
          * The `role="progressbar"` root: a two-column grid with the label and
          * the value above the track. Without a label, chain an `aria-label`.
          */
-        root: styled(progress.root, "group/progress grid w-full grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-2", {
+        root: styled(progress.root, "group/progress relative grid w-full grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-2", {
           "data-size": size,
           "data-variant": variant
         }),
