@@ -1,4 +1,4 @@
-import type { Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { ToggleGroup as KitToggleGroup, ToggleGroupEvents, ToggleGroupProps as KitToggleGroupProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -66,8 +66,7 @@ export const ToggleGroup = Html.component({
         ...toggleGroup,
         variant,
         size,
-        root: <B extends View.PartTarget<"div">>(element: B): ReturnType<B["attr"]> =>
-          styled(toggleGroup.root, root)(element).attrs({ "data-variant": variant, "data-size": size }),
+        root: styled(toggleGroup.root, root, { "data-variant": variant, "data-size": size }),
         /** One item, for the `value` of an entry in `items`. Chain its label or icon as children. */
         item: styled(toggleGroup.item, item, joined[toggleGroup.orientation])
       })

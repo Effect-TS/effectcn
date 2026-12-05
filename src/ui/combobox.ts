@@ -1,4 +1,4 @@
-import { type Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Combobox as KitCombobox, ComboboxEvents, ComboboxProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -143,10 +143,10 @@ export const Combobox = Html.component({
         /** A live region above the list, for a message such as "Searching…". */
         status: styled(combobox.status, "px-3 py-2.5 text-muted-foreground empty:hidden"),
         /** A spinner for the input group while results load. */
-        spinner: <B extends View.PartTarget<"span">>(element: B): ReturnType<B["attr"]> =>
-          layout(
-            "mx-1.5 size-3.5 shrink-0 animate-spin rounded-full border-2 border-muted-foreground border-r-transparent"
-          )(element).attr("aria-hidden", "true")
+        spinner: layout(
+          "mx-1.5 size-3.5 shrink-0 animate-spin rounded-full border-2 border-muted-foreground border-r-transparent",
+          { "aria-hidden": "true" }
+        )
       })
     })
   }

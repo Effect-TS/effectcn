@@ -1,4 +1,4 @@
-import type { Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Tabs as KitTabs, TabsEvents, TabsProps as KitTabsProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -60,13 +60,13 @@ export const Tabs = Html.component({
           "flex w-full gap-4 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-6"
         ),
         /** The row or column of tabs. */
-        list: <B extends View.PartTarget<string>>(element: B): ReturnType<B["attr"]> =>
-          styled(
-            tabs.list,
-            "group/tabs-list relative isolate flex shrink-0 data-[orientation=vertical]:flex-col",
-            "data-[fill]:w-full",
-            lists[variant]
-          )(element).attrs({ "data-variant": variant, "data-fill": fill ? "" : undefined }),
+        list: styled(
+          tabs.list,
+          "group/tabs-list relative isolate flex shrink-0 data-[orientation=vertical]:flex-col",
+          "data-[fill]:w-full",
+          lists[variant],
+          { "data-variant": variant, "data-fill": fill ? "" : undefined }
+        ),
         /** One tab, a `<button>`, or an `<a>` whose `href` a click and Enter follow. */
         tab: styled(tabs.tab, tab),
         /**

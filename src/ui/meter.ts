@@ -43,9 +43,10 @@ export const Meter = Html.component({
       parts: (meter) => ({
         ...meter,
         /** The `role="meter"` root: a two-column grid with the label and the value above the track. */
-        root: <B extends View.PartTarget<"div">>(element: B): ReturnType<B["attr"]> =>
-          styled(meter.root, "group/meter grid w-full grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-2")(element)
-            .attrs({ "data-size": size, "data-level": level }),
+        root: styled(meter.root, "group/meter grid w-full grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-2", {
+          "data-size": size,
+          "data-level": level
+        }),
         label: styled(meter.label, "text-[13px] font-medium text-foreground"),
         /** The value's text. The kit fills it in when it has no children. */
         value: styled(meter.value, "text-[13px] text-muted-foreground tabular-nums"),
@@ -62,6 +63,7 @@ export const Meter = Html.component({
             "group-data-[level=high]/meter:bg-destructive"
         ),
         /** The meter as a ring: a root that draws the fill from the percentage. Put the value and the label inside it. */
+        // Not `styled`: it sets the `--meter-percentage` style, which a default attribute would lose to the element's own `style`.
         ring: <B extends View.PartTarget<"div">>(element: B): ReturnType<B["attr"]> =>
           styled(
             meter.root,

@@ -46,7 +46,7 @@ export const Toolbar = Html.component({
          * `element`: a toggle group's item, which fills with the brand colour while
          * pressed, or a menu's trigger.
          */
-        button: styled(toolbar.button, ...button, "w-8 px-0"),
+        button: styled(toolbar.button, ...button, "w-8 min-w-8 px-0"),
         /** A button with a text label, as `button` otherwise. */
         textButton: styled(toolbar.button, ...button, "px-2.5"),
         link: styled(toolbar.link, control, "px-2.5 font-normal text-muted-foreground"),

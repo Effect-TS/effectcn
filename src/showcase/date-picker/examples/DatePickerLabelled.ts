@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
 import { DatePicker, DatePickerCalendar } from "#ui/date-picker"
+import { Field } from "#ui/field"
 
 const DatePickerLabelledMessage = UiSchema.TaggedEnum({
   PickedDatePickerDate: { date: Schema.NullOr(Schema.DateTimeUtc) },
@@ -52,7 +52,7 @@ export const DatePickerLabelled = Html.component({
             RequestedMonth: ({ month }) => DatePickerLabelledMessage.RequestedDatePickerMonth({ month })
           },
           view: (datePicker) =>
-            field.root(h.div.class("flex flex-col items-start gap-1.5")).children(
+            field.root(h.div.class("w-auto items-start")).children(
               // `focusWithin` writes no id, so the label points at the input itself.
               h.label.class("text-[13px] font-medium").attr("for", "date-picker-departure").children("Departure"),
               field.focusWithin(datePicker.control(h.div.class("w-56"))).children(
@@ -62,8 +62,8 @@ export const DatePickerLabelled = Html.component({
                   datePicker.popup(h.div).attr("aria-label", "Departure").children(DatePickerCalendar(h, datePicker))
                 )
               ),
-              field.description(h.p.class("m-0 text-xs text-muted-foreground")).children("Type a date or pick one from the calendar."),
-              field.error(h.div.class("text-xs text-destructive"))?.children("Choose a departure date.")
+              field.description(h.p).children("Type a date or pick one from the calendar."),
+              field.error(h.div)?.children("Choose a departure date.")
             )
         })
     })

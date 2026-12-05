@@ -1,4 +1,4 @@
-import type { Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { NavigationLinks as KitNavigationLinks, NavigationLinksProps as KitNavigationLinksProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -36,11 +36,10 @@ export const NavigationLinks = Html.component({
         variant,
         orientation,
         /** The `<nav>` landmark. Chain `.attr("aria-label", ...)` when the page has more than one. */
-        root: <B extends View.PartTarget<"nav">>(element: B): ReturnType<B["attr"]> =>
-          styled(navigationLinks.root, "group/navigation-links text-[13px]")(element).attrs({
-            "data-orientation": orientation,
-            "data-variant": variant
-          }),
+        root: styled(navigationLinks.root, "group/navigation-links text-[13px]", {
+          "data-orientation": orientation,
+          "data-variant": variant
+        }),
         list: styled(
           navigationLinks.list,
           "m-0 flex list-none items-center gap-1 p-0",
@@ -68,11 +67,7 @@ export const NavigationLinks = Html.component({
           "[&_svg]:size-[15px] [&_svg]:shrink-0"
         ),
         /** A heading between the links of a vertical list: an `<li>` the arrow keys pass over. */
-        title: <B extends View.PartTarget<"li">>(element: B): ReturnType<B["attr"]> =>
-          layout("px-3 pt-4 pb-1 text-xs font-medium text-muted-foreground first:pt-1")(element).attr(
-            "role",
-            "presentation"
-          ),
+        title: layout("px-3 pt-4 pb-1 text-xs font-medium text-muted-foreground first:pt-1", { role: "presentation" }),
         /** A count at the end of a link. */
         badge: layout(
           "ml-auto rounded-full bg-brand-wash px-1.5 text-[11px] leading-[18px] font-medium text-foreground tabular-nums"

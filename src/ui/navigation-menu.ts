@@ -1,4 +1,4 @@
-import { type Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import {
   NavigationMenu as KitNavigationMenu,
@@ -38,9 +38,7 @@ export const NavigationMenu = Html.component({
       parts: (navigationMenu) => ({
         ...navigationMenu,
         /** The `<nav>` landmark, laid out by the menu's `orientation`. Label it with `.attr("aria-label", ...)`. */
-        root: <B extends View.PartTarget<"nav">>(element: B): ReturnType<B["attr"]> =>
-          styled(navigationMenu.root, "group/navigation-menu text-[13px]")(element)
-            .attr("data-orientation", orientation),
+        root: styled(navigationMenu.root, "group/navigation-menu text-[13px]", { "data-orientation": orientation }),
         list: styled(
           navigationMenu.list,
           "m-0 flex list-none items-center gap-1 p-0",
@@ -56,15 +54,15 @@ export const NavigationMenu = Html.component({
           "data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
         ),
         /** A small chevron for a trigger, which turns while the trigger's panel is open. */
-        chevron: <B extends View.PartTarget<"span">>(element: B): ReturnType<B["attr"]> =>
-          layout(
-            "ml-0.5 size-1.5 shrink-0 translate-y-[-1px] rotate-45 border-r-[1.5px] border-b-[1.5px] border-current opacity-60",
-            "transition-transform duration-150 group-data-[popup-open]/navigation-menu-trigger:translate-y-[1px]",
-            "group-data-[popup-open]/navigation-menu-trigger:rotate-[225deg]",
-            "group-data-[orientation=vertical]/navigation-menu:ml-auto group-data-[orientation=vertical]/navigation-menu:-rotate-45",
-            "group-data-[orientation=vertical]/navigation-menu:translate-y-0",
-            "group-data-[orientation=vertical]/navigation-menu:group-data-[popup-open]/navigation-menu-trigger:rotate-[135deg]"
-          )(element).attr("aria-hidden", "true"),
+        chevron: layout(
+          "ml-0.5 size-1.5 shrink-0 translate-y-[-1px] rotate-45 border-r-[1.5px] border-b-[1.5px] border-current opacity-60",
+          "transition-transform duration-150 group-data-[popup-open]/navigation-menu-trigger:translate-y-[1px]",
+          "group-data-[popup-open]/navigation-menu-trigger:rotate-[225deg]",
+          "group-data-[orientation=vertical]/navigation-menu:ml-auto group-data-[orientation=vertical]/navigation-menu:-rotate-45",
+          "group-data-[orientation=vertical]/navigation-menu:translate-y-0",
+          "group-data-[orientation=vertical]/navigation-menu:group-data-[popup-open]/navigation-menu-trigger:rotate-[135deg]",
+          { "aria-hidden": "true" }
+        ),
         /** A link in the list, beside the triggers. `active` marks the page being shown. */
         link: styled(
           navigationMenu.link,

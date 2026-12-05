@@ -1,4 +1,4 @@
-import { type Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import {
   VirtualList as KitVirtualList,
@@ -52,8 +52,7 @@ export const VirtualList = Html.component({
         /** A `<thead>` that stays at the top of the viewport. Its row is row 1 of the table. */
         header: layout("sticky top-0 z-10 bg-muted text-xs text-muted-foreground"),
         /** A column's `<th>`. */
-        head: <B extends View.PartTarget<"th">>(element: B): ReturnType<B["attr"]> =>
-          layout("h-9 border-b px-3 font-medium whitespace-nowrap")(element).attr("scope", "col"),
+        head: layout("h-9 border-b px-3 font-medium whitespace-nowrap", { scope: "col" }),
         /** The `<tbody>` list. The kit adds empty spacer rows to it instead of padding. */
         body: virtualList.list,
         /** One `<tr>`: `{ element: h.tr.key(id), index }`. */

@@ -1,9 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Form } from "@effect/ui-kit"
 import { Redacted, Schema } from "effect"
 import { buttonVariants } from "#ui/button"
 import { Field } from "#ui/field"
+import { Form } from "#ui/form"
 import { OTPField } from "#ui/otp-field"
 
 const OTPFieldFormMessage = UiSchema.TaggedEnum({
@@ -31,7 +31,7 @@ export const OTPFieldForm = Html.component({
     Form(h, {
       onEmit: () => OTPFieldFormMessage.SubmittedForm(),
       view: (form) =>
-        form.root(h.form.class("flex flex-col items-center gap-3.5")).children(
+        form.root(h.form.class("items-center gap-3.5")).children(
           Field(h, {
             props: { invalid: model.status === "wrong", described: true },
             view: (field) =>

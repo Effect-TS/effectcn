@@ -1,10 +1,8 @@
-import type { Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Form as KitForm, FormEvents } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { layout, styled } from "#lib/cn"
-
-const status = layout("text-xs text-muted-foreground")
 
 /**
  * The kit's Form with its parts styled. It emits the same `Submitted` event:
@@ -29,8 +27,7 @@ export const Form = Html.component({
         /** The row for the submit button and a `status`. */
         actions: layout("flex items-center gap-3 pt-1"),
         /** A polite note beside the submit button, such as "Saved". */
-        status: <B extends View.PartTarget<string>>(element: B): ReturnType<B["attr"]> =>
-          status(element).attr("role", "status")
+        status: layout("text-xs text-muted-foreground", { role: "status" })
       })
     })
 })

@@ -1,4 +1,4 @@
-import { type Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Menu as KitMenu, MenuEvents, MenuProps as KitMenuProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -93,11 +93,11 @@ export const Menu = Html.component({
           variant === "menubar" ? menubarTrigger : buttonVariants({ variant, size, class: "group" })
         ),
         /** A chevron for inside the trigger. It turns while the popup is open. */
-        chevron: <B extends View.PartTarget<"span">>(element: B): ReturnType<B["attr"]> =>
-          layout(
-            "mr-0.5 ml-1 size-1.5 -translate-y-px rotate-45 border-r-[1.5px] border-b-[1.5px] border-current opacity-60",
-            "transition-[rotate,translate] duration-150 group-data-[popup-open]:translate-y-0.5 group-data-[popup-open]:rotate-[225deg]"
-          )(element).attr("aria-hidden", "true"),
+        chevron: layout(
+          "mr-0.5 ml-1 size-1.5 -translate-y-px rotate-45 border-r-[1.5px] border-b-[1.5px] border-current opacity-60",
+          "transition-[rotate,translate] duration-150 group-data-[popup-open]:translate-y-0.5 group-data-[popup-open]:rotate-[225deg]",
+          { "aria-hidden": "true" }
+        ),
         positioner: styled(menu.positioner, "outline-none"),
         popup: styled(menu.popup, popup),
         /** An action. `data-variant="destructive"` colours it, `data-inset` lines it up with checkbox items. */

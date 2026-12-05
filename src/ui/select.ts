@@ -63,6 +63,7 @@ export const Select = Html.component({
         /** The text above the trigger. It names the trigger, and a click focuses it. */
         label: styled(select.label, "mb-1.5 cursor-default text-[13px] leading-snug font-medium"),
         /** The button that opens the popup. Put `value` and `icon` inside. */
+        // Not `styled`: it adds a mousedown handler (`keepFocusOnPress`).
         trigger: <B extends View.PartTarget<"button">>(element: B): ReturnType<B["attr"]> =>
           styled(
             select.trigger,
@@ -121,14 +122,14 @@ export const Select = Html.component({
           "mr-1.5 mb-0.5 ml-2.5 h-[9px] w-[5px] shrink-0 rotate-45 border-r-[1.5px] border-b-[1.5px] border-brand"
         ),
         /** A checkbox in front of an option's label, for a `multiple` select. */
-        itemCheckbox: <B extends View.PartTarget<"span">>(element: B): ReturnType<B["attr"]> =>
-          layout(
-            "grid size-[15px] shrink-0 place-items-center rounded-xs border border-input bg-background transition-colors",
-            "duration-150 in-data-[selected]:border-brand in-data-[selected]:bg-brand",
-            "in-data-[selected]:before:mb-0.5 in-data-[selected]:before:h-2 in-data-[selected]:before:w-1",
-            "in-data-[selected]:before:rotate-45 in-data-[selected]:before:border-r-[1.5px]",
-            "in-data-[selected]:before:border-b-[1.5px] in-data-[selected]:before:border-brand-foreground"
-          )(element).attr("aria-hidden", "true"),
+        itemCheckbox: layout(
+          "grid size-[15px] shrink-0 place-items-center rounded-xs border border-input bg-background transition-colors",
+          "duration-150 in-data-[selected]:border-brand in-data-[selected]:bg-brand",
+          "in-data-[selected]:before:mb-0.5 in-data-[selected]:before:h-2 in-data-[selected]:before:w-1",
+          "in-data-[selected]:before:rotate-45 in-data-[selected]:before:border-r-[1.5px]",
+          "in-data-[selected]:before:border-b-[1.5px] in-data-[selected]:before:border-brand-foreground",
+          { "aria-hidden": "true" }
+        ),
         groupLabel: styled(select.groupLabel, "px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground"),
         separator: styled(select.separator, "-mx-1 my-1 h-px bg-border"),
         /** Shown while the list can scroll up. Hovering it scrolls. Needs `list`. */

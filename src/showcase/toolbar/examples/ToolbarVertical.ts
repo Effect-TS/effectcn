@@ -1,7 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Button, ToggleGroup } from "@effect/ui-kit"
+import { Button } from "@effect/ui-kit"
 import { Schema } from "effect"
+import { ToggleGroup } from "#ui/toggle-group"
 import { Toolbar } from "#ui/toolbar"
 
 const ToolbarVerticalMessage = UiSchema.TaggedEnum({
@@ -45,7 +46,7 @@ export const ToolbarVertical = Html.component({
               props: { value: [model.tool], items: tools.map(({ value }) => ({ value })), orientation: "vertical" },
               onEmit: ({ value }) => ToolbarVerticalMessage.ToggledTool({ value }),
               view: (toggleGroup) =>
-                toggleGroup.root(h.div.class("flex flex-col gap-0.5").attr("aria-label", "Tool")).children(
+                toggleGroup.root(h.div.attr("aria-label", "Tool")).children(
                   tools.map(({ icon: d, label, value }) =>
                     toolbar.button({ element: toggleGroup.item({ element: h.button, value }).attr("aria-label", label), value }).children(icon(d))
                   )

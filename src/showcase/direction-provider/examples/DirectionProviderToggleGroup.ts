@@ -1,8 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DirectionProviderDirection, ToggleGroup } from "@effect/ui-kit"
+import { DirectionProviderDirection } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { DirectionProvider } from "#ui/direction-provider"
+import { ToggleGroup } from "#ui/toggle-group"
 
 const DirectionProviderToggleGroupMessage = UiSchema.TaggedEnum({
   ToggledAlignment: { direction: DirectionProviderDirection, value: Schema.Array(Schema.String) }
@@ -33,25 +34,12 @@ export const DirectionProviderToggleGroup = Html.component({
               h.span.class("text-[13px] font-medium").children(direction === "ltr" ? "Left to right" : "من اليمين إلى اليسار"),
               ToggleGroup(h, {
                 key: direction,
-                props: { value: model[direction], items: alignments.map((value) => ({ value })) },
+                props: { value: model[direction], items: alignments.map((value) => ({ value })), size: "sm" },
                 onEmit: ({ value }) => DirectionProviderToggleGroupMessage.ToggledAlignment({ direction, value }),
                 view: (toggleGroup) =>
                   toggleGroup
-                    .root(h.div.class("inline-flex gap-0.5 rounded-md border p-0.5").attr("aria-label", "Text alignment"))
-                    .children(
-                      alignments.map((value) =>
-                        toggleGroup
-                          .item({
-                            element: h.button
-                              .class(
-                                "rounded-sm px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors " +
-                                  "duration-150 hover:bg-accent data-[pressed]:bg-brand data-[pressed]:text-brand-foreground"
-                              ),
-                            value
-                          })
-                          .children(value)
-                      )
-                    )
+                    .root(h.div.class("border p-0.5").attr("aria-label", "Text alignment"))
+                    .children(alignments.map((value) => toggleGroup.item({ element: h.button, value }).children(value)))
               }),
               h.p.class("text-xs text-muted-foreground").children(`Arrow Right moves to the ${direction === "ltr" ? "next" : "previous"} item`)
             )

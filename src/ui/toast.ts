@@ -1,4 +1,4 @@
-import { type Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import {
   type ToastItem,
@@ -71,13 +71,13 @@ export const ToastProvider = Html.component({
          * it to a corner. With `topLayer: false` it is an ordinary element:
          * give it `absolute` inside a `relative` ancestor.
          */
-        viewport: <B extends View.PartTarget<"div">>(element: B): ReturnType<B["attr"]> =>
-          styled(
-            toastProvider.viewport,
-            "group/toasts fixed m-0 h-[var(--toast-frontmost-height,0px)] w-[356px] max-w-[calc(100vw-2rem)] overflow-visible",
-            "border-0 bg-transparent p-0 text-foreground outline-none [--toast-gap:10px] [--toast-peek:12px]",
-            positions[position]
-          )(element).attr("data-side", position.startsWith("top") ? "top" : "bottom"),
+        viewport: styled(
+          toastProvider.viewport,
+          "group/toasts fixed m-0 h-[var(--toast-frontmost-height,0px)] w-[356px] max-w-[calc(100vw-2rem)] overflow-visible",
+          "border-0 bg-transparent p-0 text-foreground outline-none [--toast-gap:10px] [--toast-peek:12px]",
+          positions[position],
+          { "data-side": position.startsWith("top") ? "top" : "bottom" }
+        ),
         /**
          * One toast. Collapsed, the toasts sit behind the front one and peek
          * out; while the pointer or keyboard focus is on the stack they fan
@@ -116,9 +116,7 @@ export const ToastProvider = Html.component({
           "text-primary-foreground transition-opacity duration-150 hover:opacity-85"
         ),
         /** The small close button with a ×, labelled Close. The kit's unstyled `close` stacks on any button. */
-        closeIcon: <B extends View.PartTarget<"button">>(
-          options: { readonly element: B; readonly toast: ToastItem }
-        ): ReturnType<B["attr"]> => styled(toastProvider.close, closeButton)(options).attr("aria-label", "Close")
+        closeIcon: styled(toastProvider.close, closeButton, { "aria-label": "Close" })
       })
     })
   }

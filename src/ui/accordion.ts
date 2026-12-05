@@ -62,9 +62,9 @@ export const Accordion = Html.component({
         ...accordion,
         variant,
         /** The `<div>` around the items. It numbers the `AccordionItem`s inside, as the kit's does. */
+        // Not `styled`: it builds the element to number the items inside it.
         root: <B extends View.PartTarget<"div">>(element: B): ReturnType<B["attr"]> =>
-          styled(accordion.root, "group/accordion w-full", variants[variant])(element)
-            .attr("data-variant", variant)
+          styled(accordion.root, "group/accordion w-full", variants[variant], { "data-variant": variant })(element)
             .forward((node: any) => numbered(View.build(node, [])))
       })
     })

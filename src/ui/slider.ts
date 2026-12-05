@@ -1,10 +1,9 @@
-import type { Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Slider as KitSlider, SliderEvents, SliderProps } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { layout, styled } from "#lib/cn"
 
-const header = layout("flex items-baseline justify-between gap-3 data-[disabled]:opacity-50")
 
 /**
  * The kit's Slider with every part styled. It takes the same props and emits
@@ -34,8 +33,7 @@ export const Slider = Html.component({
           "data-[orientation=vertical]:h-45 data-[orientation=vertical]:w-auto data-[orientation=vertical]:min-w-0 data-[orientation=vertical]:flex-row"
         ),
         /** A row above the control for the label and the value. It dims while the slider is disabled. */
-        header: <B extends View.PartTarget<string>>(element: B): ReturnType<B["attr"]> =>
-          header(element).attr("data-disabled", slider.disabled ? "" : undefined),
+        header: layout("flex items-baseline justify-between gap-3 data-[disabled]:opacity-50", { "data-disabled": slider.disabled ? "" : undefined }),
         /** A `<label>`. Point its `for` at the id of the thumb's input. */
         label: layout("text-[13px] font-medium"),
         /** The `<output>` that shows the value. */

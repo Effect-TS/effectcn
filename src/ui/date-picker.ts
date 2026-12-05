@@ -1,4 +1,4 @@
-import type { Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { DatePicker as KitDatePicker, DatePickerEvents, DatePickerProps as KitDatePickerProps } from "@effect/ui-kit"
 import { type DateTime, Schema } from "effect"
@@ -49,11 +49,7 @@ export const DatePicker = Html.component({
          */
         control: layout("relative inline-flex w-44 items-center"),
         /** The typed date, with room for the trigger. Inside a `Field`, pass `field.member(h.input)`. */
-        input: <B extends View.PartTarget<"input">>(element: B): ReturnType<B["attr"]> =>
-          styled(datePicker.input, dateFieldInputClass(size), "w-full pe-9")(element).attr(
-            "placeholder",
-            datePicker.pattern
-          ),
+        input: styled(datePicker.input, dateFieldInputClass(size), "w-full pe-9", { placeholder: datePicker.pattern }),
         /** The calendar button at the end of the input. */
         trigger: styled(datePicker.trigger, triggerClass),
         positioner: styled(datePicker.positioner, "z-50"),

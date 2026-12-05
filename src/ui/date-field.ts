@@ -1,4 +1,4 @@
-import type { Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { DateField as KitDateField, DateFieldEvents, DateFieldProps as KitDateFieldProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -52,8 +52,7 @@ export const DateField = Html.component({
         ...dateField,
         size,
         /** The typed date. Inside a `Field`, pass the decorated input: `dateField.input(field.control(h.input))`. */
-        input: <B extends View.PartTarget<"input">>(element: B): ReturnType<B["attr"]> =>
-          styled(dateField.input, dateFieldInputClass(size))(element).attr("placeholder", dateField.pattern)
+        input: styled(dateField.input, dateFieldInputClass(size), { placeholder: dateField.pattern })
       })
     })
   }

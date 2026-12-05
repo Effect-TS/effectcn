@@ -89,11 +89,13 @@ export const Avatar = Html.component({
         /** The initials or icon shown while the picture isn't loaded. `undefined` otherwise, so chain with `?.children(...)`. */
         fallback: styled(avatar.fallback, fallbackClass, variant === "brand" && "border-transparent"),
         /** A dot on the avatar's corner, after the image and the fallback: `avatar.status(h.span, "online")`. */
+        // Not `layout`: the status is the part's second argument, so the colour and label vary per call.
         status: <B extends View.PartTarget<"span">>(element: B, status: AvatarStatusValue): ReturnType<B["attr"]> =>
           layout(
             "absolute right-0 bottom-0 size-[28%] min-h-2 min-w-2 rounded-full ring-2 ring-background",
-            statuses[status]
-          )(element).attrs({ role: "img", "aria-label": status })
+            statuses[status],
+            { role: "img", "aria-label": status }
+          )(element)
       })
     })
   }

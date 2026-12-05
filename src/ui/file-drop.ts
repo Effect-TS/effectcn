@@ -49,6 +49,7 @@ export const FileDrop = Html.component({
             "data-[disabled]:cursor-not-allowed data-[disabled]:hover:decoration-muted-foreground/50"
         ),
         /** Zone and trigger on one button: press it to browse, or drop files on it. An outline button by default. */
+        // Not `styled`: it applies two kit parts, the zone and the trigger, to one element.
         button: <B extends View.PartTarget<"button">>(
           element: B,
           options: { readonly variant?: ButtonVariant | undefined; readonly size?: ButtonSize | undefined } = {}

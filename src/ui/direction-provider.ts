@@ -1,4 +1,4 @@
-import { type Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import {
   DirectionProvider as KitDirectionProvider,
@@ -28,8 +28,7 @@ export const DirectionProvider = Html.component({
       parts: (directionProvider) => ({
         ...directionProvider,
         /** The element the direction applies to: any element, with `dir` set. */
-        region: <B extends View.PartTarget<string>>(element: B): ReturnType<B["attr"]> =>
-          layout("text-start")(element).attr("dir", directionProvider.direction)
+        region: layout("text-start", { dir: directionProvider.direction })
       })
     })
 })

@@ -1,7 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Button, ToggleGroup } from "@effect/ui-kit"
+import { Button } from "@effect/ui-kit"
 import { Schema } from "effect"
+import { ToggleGroup } from "#ui/toggle-group"
 import { Toolbar } from "#ui/toolbar"
 
 const ToolbarEditorMessage = UiSchema.TaggedEnum({
@@ -57,7 +58,7 @@ export const ToolbarEditor = Html.component({
               props: { value: model.marks, items: marks.map(({ value }) => ({ value })), multiple: true },
               onEmit: ({ value }) => ToolbarEditorMessage.ToggledMarks({ value }),
               view: (toggleGroup) =>
-                toggleGroup.root(h.div.class("flex items-center gap-0.5").attr("aria-label", "Text style")).children(
+                toggleGroup.root(h.div.attr("aria-label", "Text style")).children(
                   marks.map(({ glyph, label, value }) =>
                     // Stack the toolbar's button on the toggle group's item, with one value.
                     toolbar.button({
@@ -73,7 +74,7 @@ export const ToolbarEditor = Html.component({
               props: { value: [model.align], items: alignments.map(({ value }) => ({ value })) },
               onEmit: ({ value }) => ToolbarEditorMessage.ToggledAlign({ value }),
               view: (toggleGroup) =>
-                toggleGroup.root(h.div.class("flex items-center gap-0.5").attr("aria-label", "Alignment")).children(
+                toggleGroup.root(h.div.attr("aria-label", "Alignment")).children(
                   alignments.map(({ icon: d, label, value }) =>
                     toolbar.button({ element: toggleGroup.item({ element: h.button, value }).attr("aria-label", label), value }).children(icon(d))
                   )

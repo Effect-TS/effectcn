@@ -83,14 +83,37 @@ Pick the shape by what the kit gives you:
     over its defaults through `cn`, wherever they chain them. Never restate a
     part's signature by hand (`<B extends View.PartTarget<"div">>(element: B) => ...`)
     just to add classes.
+  - Default attributes go in the same call as objects:
+    `styled(dialog.close, "classes", { "aria-label": "Close" })`,
+    `layout("classes", { role: "status" })`, values from props or the kit's
+    parts (`{ "data-size": size, "data-disabled": slider.disabled ? "" : undefined }`).
+    `undefined` sets nothing, and an attribute the consumer or the kit sets
+    on the element wins. Write a part by hand only when it needs more (an
+    event handler, two kit parts on one element, a second argument, default
+    options): annotate it `ReturnType<B["attr"]>` and say in a comment why it
+    isn't `styled`.
+  - A kit component with no events (Field, Toolbar): `message: Schema.Never`,
+    `update: ($) => $.model`, and no `events` or `onEmit`.
+  - Name parts by the kit: when a kit part and an older helper had different
+    names for the same thing, the kit's name wins.
   - Layout with no behaviour of its own (a dialog's header and footer) is a
     part too: `header: layout("flex flex-col gap-1.5")`, applied as
     `dialog.header(h.div)`.
   - Spread the kit's parts first (`...dialog`) so states such as `open` and
     parts you don't restyle pass through.
   - A part that adds markup can't create elements (there is no `h` in
-    `parts`): draw icons with CSS (`before:` / `after:`), or keep a plain
-    function that takes `h` for that one piece.
+    `parts`): draw icons with CSS, as `before:` / `after:` shapes or a mask
+    of the SVG path
+    (`before:[mask:url(data:image/svg+xml,...)_center/contain_no-repeat] before:bg-current`),
+    or keep a plain function that takes `h` for that one piece.
+  - Helpers that examples shouldn't import (a class recipe used inside the
+    file) are `export function`, not `export const`, so the page's Usage
+    line, which lists the `export const`s, shows only what to import.
+  - Careful wrapping a component that goes inside a kit root: a root that
+    recognises its children by identity (Accordion numbering its
+    `AccordionItem`s) silently stops recognising a wrapped child. Before
+    wrapping one, look in the kit source for `component ===`-style checks
+    and redo that work in the styled root (as `src/ui/accordion.ts` does).
   - Export `<Name>Parts = Component.Headless.Parts<typeof <Name>>` for
     functions that take the parts.
   Examples import the component from `#ui/<slug>`, not `@effect/ui-kit`;

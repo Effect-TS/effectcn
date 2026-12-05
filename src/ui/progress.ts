@@ -1,4 +1,4 @@
-import { type Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Progress as KitProgress, ProgressProps as KitProgressProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -41,11 +41,10 @@ export const Progress = Html.component({
          * The `role="progressbar"` root: a two-column grid with the label and
          * the value above the track. Without a label, chain an `aria-label`.
          */
-        root: <B extends View.PartTarget<"div">>(element: B): ReturnType<B["attr"]> =>
-          styled(
-            progress.root,
-            "group/progress grid w-full grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-2"
-          )(element).attrs({ "data-size": size, "data-variant": variant }),
+        root: styled(progress.root, "group/progress grid w-full grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-2", {
+          "data-size": size,
+          "data-variant": variant
+        }),
         label: styled(progress.label, "text-[13px] font-medium text-foreground"),
         /** The value's text. The kit fills it in when it has no children. */
         value: styled(progress.value, "text-[13px] text-muted-foreground tabular-nums"),

@@ -1,4 +1,4 @@
-import type { Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { OTPField as KitOTPField, OTPFieldEvents, OTPFieldProps as KitOTPFieldProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -55,8 +55,7 @@ export const OTPField = Html.component({
         /** A few slots that belong together, with a `separator` between two groups. */
         group: layout("flex items-center gap-2"),
         /** A dash between two groups of slots. */
-        separator: <B extends View.PartTarget<string>>(element: B): ReturnType<B["attr"]> =>
-          layout("h-0.5 w-3 rounded-full bg-input")(element).attr("aria-hidden", "true")
+        separator: layout("h-0.5 w-3 rounded-full bg-input", { "aria-hidden": "true" })
       })
     })
   }

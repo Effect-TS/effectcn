@@ -1,4 +1,4 @@
-import type { Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { NumberField as KitNumberField, NumberFieldEvents, NumberFieldProps as KitNumberFieldProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -74,11 +74,9 @@ export const NumberField = Html.component({
         /** Pass `field.root(h.div)` when the number field is a `Field`. */
         root: styled(numberField.root, "inline-flex flex-col items-start gap-1.5"),
         /** A `<label>`. Point its `for` at the input's id, or draw `field.label` instead. */
-        label: <B extends View.PartTarget<"label">>(element: B): ReturnType<B["attr"]> =>
-          layout("text-[13px] font-medium data-[disabled]:opacity-50")(element).attr(
-            "data-disabled",
-            numberField.disabled ? "" : undefined
-          ),
+        label: layout("text-[13px] font-medium data-[disabled]:opacity-50", {
+          "data-disabled": numberField.disabled ? "" : undefined
+        }),
         /** The bordered box around the input and the buttons. */
         group: styled(
           numberField.group,
