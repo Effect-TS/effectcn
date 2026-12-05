@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Tabs } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { TabsIndicator, TabsList, TabsPanel, TabsRoot, TabsTab } from "#ui/tabs"
+import { Tabs } from "#ui/tabs"
 
 const sections = [
   { value: "overview", label: "Overview", text: "Requests are up 12% this week, with a p95 latency of 182 ms." },
@@ -27,16 +26,16 @@ export const TabsUnderline = Html.component({
       props: { value: model.tab, tabs: sections.map(({ value }) => ({ value })) },
       onEmit: { Selected: ({ value }) => TabsUnderlineMessage.SelectedTab({ value }) },
       view: (tabs) =>
-        TabsRoot(h, tabs, { class: "max-w-lg" }).children(
-          TabsList(h, tabs).children(
+        tabs.root(h.div.class("max-w-lg")).children(
+          tabs.list(h.div).children(
             sections.map(({ label, value }) =>
-              TabsTab(h, tabs, { value }).children(label)
+              tabs.tab({ element: h.button, value }).children(label)
             ),
             // Placed by the --active-tab-left and --active-tab-width variables the kit measures.
-            TabsIndicator(h, tabs)
+            tabs.indicator(h.span)
           ),
           sections.map(({ label, text, value }) =>
-            TabsPanel(h, tabs, { value })?.children(
+            tabs.panel({ element: h.div, value })?.children(
               h.h4.class("m-0 text-sm font-semibold").children(label),
               h.p.class("m-0 text-[13px] text-muted-foreground").children(text)
             )

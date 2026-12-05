@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { RangeCalendar } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import { RangeCalendarGrid, RangeCalendarHeader, RangeCalendarRoot } from "#ui/range-calendar"
+import { CalendarGrid, CalendarHeader } from "#ui/calendar"
+import { RangeCalendar } from "#ui/range-calendar"
 
 const DateRange = Schema.Struct({ start: Schema.DateTimeUtc, end: Schema.DateTimeUtc })
 
@@ -41,9 +41,9 @@ export const RangeCalendarBasic = Html.component({
       },
       view: (rangeCalendar) =>
         h.div.class("flex flex-col items-center gap-3.5").children(
-          RangeCalendarRoot(h, rangeCalendar).children(
-            RangeCalendarHeader(h, rangeCalendar),
-            RangeCalendarGrid(h, rangeCalendar)
+          rangeCalendar.root(h.div).children(
+            CalendarHeader(h, rangeCalendar),
+            CalendarGrid(h, rangeCalendar)
           ),
           // `anchor` is set between the first press and the second.
           h.p.class("m-0 text-[13px] tabular-nums").children(

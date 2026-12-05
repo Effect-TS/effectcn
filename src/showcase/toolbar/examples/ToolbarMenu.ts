@@ -1,9 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Button, Menu, Toolbar } from "@effect/ui-kit"
+import { Button } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuChevron, MenuPopup, MenuPositioner, MenuRadioGroup, MenuRadioItem } from "#ui/menu"
-import { ToolbarButton, ToolbarRoot, ToolbarSeparator } from "#ui/toolbar"
+import { Menu } from "#ui/menu"
+import { Toolbar } from "#ui/toolbar"
 
 const ToolbarMenuMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: {},
@@ -44,10 +44,18 @@ export const ToolbarMenu = Html.component({
         ]
       },
       view: (toolbar) =>
-        ToolbarRoot(h, toolbar, { label: "Text" }).children(
+        toolbar.root(h.div).attr("aria-label", "Text").children(
           Menu(h, {
-            // A trigger handles clicks on its own layer, so it takes the item's disabled state too.
-            props: { open: model.open, items: styles.map((style) => ({ ...style, checked: style.value === model.style })), disabled: toolbar.isDisabled("style"), align: "start", sideOffset: 8 },
+            props: {
+              open: model.open,
+              items: styles.map((style) => ({ ...style, checked: style.value === model.style })),
+              // A trigger handles clicks on its own layer, so it takes the item's disabled state too.
+              disabled: toolbar.isDisabled("style"),
+              align: "start",
+              sideOffset: 8,
+              // The toolbar's button draws the trigger: ghost leaves it no border or shadow of its own.
+              variant: "ghost"
+            },
             onEmit: {
               RequestedOpen: () => ToolbarMenuMessage.RequestedOpenMenu(),
               RequestedClose: () => ToolbarMenuMessage.RequestedCloseMenu(),
@@ -58,27 +66,27 @@ export const ToolbarMenu = Html.component({
             },
             view: (menu) =>
               h.div.children(
-                ToolbarButton(h, toolbar, { value: "style", size: "text", element: menu.trigger({ element: h.button }) })
-                  .children(styles.find((style) => style.value === model.style)?.label, MenuChevron(h)),
-                MenuPositioner(h, menu).children(
-                  MenuPopup(h, menu).children(
-                    MenuRadioGroup(h, menu, { label: "Text style" }).children(
+                toolbar.textButton({ element: menu.trigger({ element: h.button }), value: "style" })
+                  .children(styles.find((style) => style.value === model.style)?.label, menu.chevron(h.span)),
+                menu.positioner(h.div).children(
+                  menu.popup(h.div).children(
+                    menu.radioGroup(h.div.attr("aria-label", "Text style")).children(
                       styles.map(({ label, value }) =>
-                        MenuRadioItem(h, menu, { value, closeOnClick: true }).children(label)
+                        menu.radioItem({ element: h.div, value, closeOnClick: true }).children(label)
                       )
                     )
                   )
                 )
               )
           }),
-          ToolbarSeparator(h, toolbar),
+          toolbar.separator(h.div),
           Button(h, {
-            element: ToolbarButton(h, toolbar, { value: "smaller", label: "Smaller text" }),
+            element: toolbar.button({ element: h.button.attr("aria-label", "Smaller text"), value: "smaller" }),
             onPress: ToolbarMenuMessage.PressedSmaller()
           }).children("A−"),
           h.span.class("w-10 text-center text-xs text-muted-foreground tabular-nums").children(`${model.size}px`),
           Button(h, {
-            element: ToolbarButton(h, toolbar, { value: "larger", label: "Larger text" }),
+            element: toolbar.button({ element: h.button.attr("aria-label", "Larger text"), value: "larger" }),
             onPress: ToolbarMenuMessage.PressedLarger()
           }).children("A+")
         )

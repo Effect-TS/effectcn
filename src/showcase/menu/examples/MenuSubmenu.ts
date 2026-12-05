@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuChevron, MenuItem, MenuPopup, MenuPositioner, MenuSeparator, MenuSubTrigger, MenuTrigger } from "#ui/menu"
+import { Menu } from "#ui/menu"
 
 const MenuSubmenuMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: {},
@@ -76,11 +75,11 @@ export const MenuSubmenu = Html.component({
         },
         view: (menu) =>
           h.div.children(
-            MenuTrigger(h, menu).children("File", MenuChevron(h)),
-            MenuPositioner(h, menu).children(
-              MenuPopup(h, menu).children(
-                MenuItem(h, menu, { value: "open" }).children("Open"),
-                MenuSeparator(h, menu),
+            menu.trigger({ element: h.button }).children("File", menu.chevron(h.span)),
+            menu.positioner(h.div).children(
+              menu.popup(h.div).children(
+                menu.item({ element: h.div, value: "open" }).children("Open"),
+                menu.separator(h.div),
                 submenus.map(({ items, label, parentItem }) =>
                   Menu(h, {
                     key: parentItem,
@@ -92,20 +91,20 @@ export const MenuSubmenu = Html.component({
                     },
                     view: (submenu) =>
                       h.div.children(
-                        MenuSubTrigger(h, menu, submenu, { value: parentItem })
+                        menu.item({ element: submenu.submenuTrigger(h.div), value: parentItem })
                           .children(label),
-                        MenuPositioner(h, submenu).children(
-                          MenuPopup(h, submenu).children(
+                        submenu.positioner(h.div).children(
+                          submenu.popup(h.div).children(
                             items.map((item) =>
-                              MenuItem(h, submenu, { value: item.value }).children(item.label)
+                              submenu.item({ element: h.div, value: item.value }).children(item.label)
                             )
                           )
                         )
                       )
                   })
                 ),
-                MenuSeparator(h, menu),
-                MenuItem(h, menu, { value: "delete", variant: "destructive" })
+                menu.separator(h.div),
+                menu.item({ element: h.div.attr("data-variant", "destructive"), value: "delete" })
                   .children("Delete")
               )
             )

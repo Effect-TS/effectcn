@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Avatar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { AvatarFallback, AvatarImage, AvatarRoot } from "#ui/avatar"
+import { Avatar } from "#ui/avatar"
 
 export const AvatarFallbacks = Html.component({
   name: "AvatarFallbacks",
@@ -14,18 +13,19 @@ export const AvatarFallbacks = Html.component({
     h.div.class("flex items-center gap-3").children(
       Avatar(h, {
         key: "initials",
-        view: (avatar) => AvatarRoot(h, avatar).children(AvatarFallback(h, avatar)?.children("MN"))
+        view: (avatar) => avatar.root(h.span).children(avatar.fallback(h.span)?.children("MN"))
       }),
       Avatar(h, {
         key: "brand",
+        props: { variant: "brand" },
         view: (avatar) =>
-          AvatarRoot(h, avatar, { variant: "brand" }).children(AvatarFallback(h, avatar)?.children("KT"))
+          avatar.root(h.span).children(avatar.fallback(h.span)?.children("KT"))
       }),
       Avatar(h, {
         key: "icon",
         view: (avatar) =>
-          AvatarRoot(h, avatar).children(
-            AvatarFallback(h, avatar)?.attrs({ role: "img", "aria-label": "Unknown user" }).children(
+          avatar.root(h.span).children(
+            avatar.fallback(h.span)?.attrs({ role: "img", "aria-label": "Unknown user" }).children(
               h.el("svg").attrs({
                 viewBox: "0 0 24 24",
                 fill: "none",
@@ -45,9 +45,9 @@ export const AvatarFallbacks = Html.component({
         key: "delayed",
         props: { src: "/avatars/grace.svg", fallbackDelay: 600 },
         view: (avatar) =>
-          AvatarRoot(h, avatar).children(
-            AvatarImage(h, avatar, { alt: "Grace Okafor" }),
-            AvatarFallback(h, avatar)?.children("GO")
+          avatar.root(h.span).children(
+            avatar.image(h.img.attr("alt", "Grace Okafor")),
+            avatar.fallback(h.span)?.children("GO")
           )
       })
     )

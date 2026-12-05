@@ -65,9 +65,10 @@ export const showcase: Showcase = {
   ],
   parts: [
     { name: "root", description: "Any element around the header and the grids. Keep it mounted across month changes." },
+    { name: "header", description: "Any element, laid out for previous, the heading and next. CalendarHeader(h, calendar) draws all three." },
     { name: "heading", description: "Per month: any element showing month.title; it labels that month's grid." },
-    { name: "previous", description: "The <button> that asks for the previous month." },
-    { name: "next", description: "The <button> that asks for the next month." },
+    { name: "previous", description: "The <button> that asks for the previous month, drawn with a chevron." },
+    { name: "next", description: "The <button> that asks for the next month, drawn with a chevron." },
     { name: "grid", description: "Per month: the <table> with role=\"grid\"." },
     { name: "weekday", description: "A <th> of the header row: weekday({ element, index })." },
     { name: "cell", description: "Per month: a <td> of the body: month.cell({ element, date })." },
@@ -79,6 +80,7 @@ export const showcase: Showcase = {
     }
   ],
   props: [
+    { name: "variant", type: "\"card\" | \"ghost\"", description: "\"card\" by default. \"ghost\" drops the root's card, for a calendar inside one." },
     { name: "value", type: "DateTime | null", description: "The selected date, normalized to midnight UTC." },
     { name: "month", type: "DateTime", description: "Any date in the first month to show. Controlled." },
     { name: "months", type: "number", description: "How many consecutive months to show. Defaults to 1." },

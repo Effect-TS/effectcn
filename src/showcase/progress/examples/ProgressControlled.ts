@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Progress } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { ProgressIndicator, ProgressRoot, ProgressTrack } from "#ui/progress"
+import { Progress } from "#ui/progress"
 
 const ProgressControlledMessage = UiSchema.TaggedEnum({ PressedDecrease: {}, PressedIncrease: {} })
 
@@ -23,9 +22,9 @@ export const ProgressControlled = Html.component({
       Progress(h, {
         props: { value: model.value },
         view: (progress) =>
-          ProgressRoot(h, progress).attr("aria-label", "Profile completed").children(
-            ProgressTrack(h, progress).children(
-              ProgressIndicator(h, progress)
+          progress.root(h.div).attr("aria-label", "Profile completed").children(
+            progress.track(h.div).children(
+              progress.indicator(h.div)
             )
           )
       }),

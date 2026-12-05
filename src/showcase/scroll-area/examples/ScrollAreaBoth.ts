@@ -1,13 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { ScrollArea } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  ScrollAreaContent,
-  ScrollAreaCorner,
-  ScrollAreaRoot,
-  ScrollAreaScrollbar,
-  ScrollAreaViewport
-} from "#ui/scroll-area"
+import { ScrollArea } from "#ui/scroll-area"
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const regions = [
@@ -27,9 +20,9 @@ export const ScrollAreaBoth = Html.component({
   view: (h) =>
     ScrollArea(h, {
       view: (scrollArea) =>
-        ScrollAreaRoot(h, scrollArea, { class: "h-72 w-full max-w-md" }).children(
-          ScrollAreaViewport(h, scrollArea).children(
-            ScrollAreaContent(h, scrollArea).children(
+        scrollArea.root(h.div.class("h-72 w-full max-w-md")).children(
+          scrollArea.viewport(h.div).children(
+            scrollArea.content(h.div).children(
               h.table.class("border-separate border-spacing-0 text-[13px] whitespace-nowrap tabular-nums").children(
                 h.thead.children(
                   h.tr.class("text-muted-foreground").children(
@@ -52,9 +45,9 @@ export const ScrollAreaBoth = Html.component({
               )
             )
           ),
-          ScrollAreaScrollbar(h, scrollArea),
-          ScrollAreaScrollbar(h, scrollArea, { orientation: "horizontal" }),
-          ScrollAreaCorner(h, scrollArea)
+          scrollArea.scrollbar({ element: h.div, thumb: h.div }),
+          scrollArea.scrollbar({ element: h.div, thumb: h.div, orientation: "horizontal" }),
+          scrollArea.corner(h.div)
         )
     })
 })

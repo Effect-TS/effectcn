@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { OTPField } from "@effect/ui-kit"
 import { Redacted, Schema } from "effect"
-import { OTPFieldInput, OTPFieldRoot } from "#ui/otp-field"
+import { OTPField } from "#ui/otp-field"
 
 const OTPFieldAlphanumericMessage = UiSchema.TaggedEnum({
   UpdatedOTPField: { value: Schema.Redacted(Schema.String) },
@@ -34,9 +33,9 @@ export const OTPFieldAlphanumeric = Html.component({
           Rejected: () => OTPFieldAlphanumericMessage.RejectedOTPField()
         },
         view: (otpField) =>
-          OTPFieldRoot(h, otpField).children(
+          otpField.root(h.div).children(
             Array.from({ length: otpField.length }, (_, index) =>
-              OTPFieldInput(h, otpField, { index }))
+              otpField.input({ element: h.input, index }))
           )
       }),
       h.p.class("text-xs text-muted-foreground tabular-nums").attr("role", "status").children(

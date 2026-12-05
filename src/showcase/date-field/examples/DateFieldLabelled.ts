@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DateField, Field } from "@effect/ui-kit"
+import { Field } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import { DateFieldInput } from "#ui/date-field"
+import { DateField } from "#ui/date-field"
 
 const DateFieldLabelledMessage = UiSchema.TaggedEnum({
   CommittedDateField: { date: Schema.NullOr(Schema.DateTimeUtc) }
@@ -39,7 +39,7 @@ export const DateFieldLabelled = Html.component({
           view: (dateField) =>
             field.root(h.div.class("flex flex-col items-start gap-1.5")).children(
               field.label(h.label.class("text-[13px] font-medium")).children("Due date"),
-              DateFieldInput(h, dateField, { element: field.control(h.input), class: "w-56" }),
+              dateField.input(field.control(h.input.class("w-56"))),
               field.description(h.p.class("m-0 text-xs text-muted-foreground")).children("Invoices are due at the end of this day."),
               field.error(h.div.class("text-xs text-destructive"))?.children(error ?? "")
             )

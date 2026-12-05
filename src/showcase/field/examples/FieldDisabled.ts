@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { FieldDescription, FieldError, FieldLabel, FieldRoot } from "#ui/field"
+import { Field } from "#ui/field"
 import { Input } from "#ui/input"
 
 const FieldDisabledMessage = UiSchema.TaggedEnum({
@@ -26,17 +25,17 @@ export const FieldDisabled = Html.component({
       Field(h, {
         props: { disabled: model.locked, described: true, invalid: model.domain === "" },
         view: (field) =>
-          FieldRoot(h, field).children(
-            FieldLabel(h, field).children("Custom domain"),
+          field.root(h.div).children(
+            field.label(h.label).children("Custom domain"),
             Input(h, {
               element: field.control(h.input),
               props: { value: model.domain },
               onUpdate: ({ value }) => FieldDisabledMessage.UpdatedDomain({ value })
             }).attr("name", "domain"),
-            FieldDescription(h, field).children(
+            field.description(h.p).children(
               field.disabled ? "Managed by your organisation." : "Point a CNAME record at this domain."
             ),
-            FieldError(h, field)?.children("Enter a domain")
+            field.error(h.div)?.children("Enter a domain")
           )
       }),
       h.div.children(

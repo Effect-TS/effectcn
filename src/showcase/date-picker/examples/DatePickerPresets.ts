@@ -1,15 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DatePicker } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
 import { Button } from "#ui/button"
-import {
-  DatePickerCalendar,
-  DatePickerControl,
-  DatePickerInput,
-  DatePickerPopup,
-  DatePickerTrigger
-} from "#ui/date-picker"
+import { DatePicker, DatePickerCalendar } from "#ui/date-picker"
 
 const DatePickerPresetsMessage = UiSchema.TaggedEnum({
   PickedDatePickerDate: { date: Schema.NullOr(Schema.DateTimeUtc) },
@@ -67,21 +60,23 @@ export const DatePickerPresets = Html.component({
         RequestedMonth: ({ month }) => DatePickerPresetsMessage.RequestedDatePickerMonth({ month })
       },
       view: (datePicker) =>
-        DatePickerControl(h).children(
-          DatePickerInput(h, datePicker).attr("aria-label", "Remind me on"),
-          DatePickerTrigger(h, datePicker),
-          DatePickerPopup(h, datePicker).attr("aria-label", "Remind me on").children(
-            h.div.class("flex min-w-28 flex-col gap-0.5 border-e pe-3").children(
-              ...presets.map(({ days, label }) =>
-                Button(h, {
-                  variant: "ghost",
-                  size: "sm",
-                  class: "justify-start",
-                  onPress: DatePickerPresetsMessage.ClickedPreset({ days })
-                }).children(label)
-              )
-            ),
-            DatePickerCalendar(h, datePicker)
+        datePicker.control(h.div).children(
+          datePicker.input(h.input).attr("aria-label", "Remind me on"),
+          datePicker.trigger(h.button),
+          datePicker.positioner(h.div).children(
+            datePicker.popup(h.div).attr("aria-label", "Remind me on").children(
+              h.div.class("flex min-w-28 flex-col gap-0.5 border-e pe-3").children(
+                ...presets.map(({ days, label }) =>
+                  Button(h, {
+                    variant: "ghost",
+                    size: "sm",
+                    class: "justify-start",
+                    onPress: DatePickerPresetsMessage.ClickedPreset({ days })
+                  }).children(label)
+                )
+              ),
+              DatePickerCalendar(h, datePicker)
+            )
           )
         )
     })

@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { FileDrop } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FileDropHint, FileDropIcon, FileDropTitle, FileDropTrigger, FileDropZone } from "#ui/file-drop"
+import { FileDrop } from "#ui/file-drop"
 
 const FileDropBasicMessage = UiSchema.TaggedEnum({
   PickedFile: { name: Schema.String, size: Schema.Number },
@@ -44,10 +43,10 @@ export const FileDropBasic = Html.component({
       },
       view: (fileDrop) =>
         h.div.class("mx-auto flex w-full max-w-sm flex-col gap-3").children(
-          FileDropZone(h, fileDrop).children(
-            FileDropIcon(h).children(UploadIcon(h)),
-            FileDropTitle(h).children("Drag a file here, or ", FileDropTrigger(h, fileDrop).children("browse")),
-            FileDropHint(h).children("One file, any type")
+          fileDrop.root(h.div).children(
+            fileDrop.icon(h.span).children(UploadIcon(h)),
+            fileDrop.title(h.p).children("Drag a file here, or ", fileDrop.trigger(h.button).children("browse")),
+            fileDrop.hint(h.p).children("One file, any type")
           ),
           model.error !== null
             ? h.p.class("m-0 text-xs text-destructive").attr("role", "alert").children(model.error)

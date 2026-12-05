@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Select } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { SelectIcon, SelectItem, SelectItemCheckbox, SelectItemText, SelectLabel, SelectPopup, SelectPositioner, SelectTrigger, SelectValue } from "#ui/select"
+import { Select } from "#ui/select"
 
 const channels = [
   { value: "email", label: "Email" },
@@ -52,17 +51,17 @@ export const SelectMultiple = Html.component({
         },
         view: (select) =>
           h.div.class("flex w-60 flex-col").children(
-            SelectLabel(h, select).children("Notify me by"),
-            SelectTrigger(h, select, { class: "w-full" }).children(
-              SelectValue(h, select),
-              SelectIcon(h, select)
+            select.label(h.div).children("Notify me by"),
+            select.trigger(h.button.class("w-full")).children(
+              select.value(h.span),
+              select.icon(h.span)
             ),
-            SelectPositioner(h, select).children(
-              SelectPopup(h, select).children(
+            select.positioner(h.div).children(
+              select.popup(h.div).children(
                 channels.map(({ label, value }) =>
-                  SelectItem(h, select, { value }).children(
-                    SelectItemCheckbox(h),
-                    SelectItemText(h, select).children(label)
+                  select.item({ element: h.div, value }).children(
+                    select.itemCheckbox(h.span),
+                    select.itemText(h.div).children(label)
                   )
                 )
               )

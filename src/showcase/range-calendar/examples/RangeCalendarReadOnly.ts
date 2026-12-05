@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { RangeCalendar } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import { RangeCalendarGrid, RangeCalendarHeader, RangeCalendarRoot } from "#ui/range-calendar"
+import { CalendarGrid, CalendarHeader } from "#ui/calendar"
+import { RangeCalendar } from "#ui/range-calendar"
 
 const RangeCalendarReadOnlyMessage = UiSchema.TaggedEnum({
   RequestedCalendarMonth: { month: Schema.DateTimeUtc }
@@ -34,9 +34,9 @@ export const RangeCalendarReadOnly = Html.component({
           RequestedMonth: ({ month }) => RangeCalendarReadOnlyMessage.RequestedCalendarMonth({ month })
         },
         view: (rangeCalendar) =>
-          RangeCalendarRoot(h, rangeCalendar).children(
-            RangeCalendarHeader(h, rangeCalendar),
-            RangeCalendarGrid(h, rangeCalendar)
+          rangeCalendar.root(h.div).children(
+            CalendarHeader(h, rangeCalendar),
+            CalendarGrid(h, rangeCalendar)
           )
       }),
       h.p.class("m-0 text-[13px] tabular-nums text-muted-foreground").children("Sprint 48 is locked.")

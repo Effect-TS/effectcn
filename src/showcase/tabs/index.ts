@@ -61,7 +61,7 @@ export const showcase: Showcase = {
     {
       id: "links",
       title: "Link tabs",
-      description: "A tab can be an <a>, with an address to copy or open in a new tab. Here follow is off, so a click only activates.",
+      description: "A tab can be an <a>, with an address to copy or open in a new tab. Here its click handler prevents the default, so a click only activates.",
       code: tabsLinksCode,
       render: (h) => TabsLinks(h, {}),
       layout: "stretch"
@@ -75,6 +75,8 @@ export const showcase: Showcase = {
     { name: "panel({ element, value })", description: "Any element in the root. undefined while hidden, unless kept mounted." }
   ],
   props: [
+    { name: "variant", type: "\"underline\" | \"segmented\"", description: "A line under the active tab, or a raised pill behind it on a muted track. Default \"underline\"." },
+    { name: "fill", type: "boolean", description: "Stretches the tabs over the list's width." },
     { name: "value", type: "string | null", description: "The active tab. Required: the consumer owns it." },
     { name: "tabs", type: "ReadonlyArray<{ value, disabled?, keepMounted? }>", description: "Every tab, in the order the list shows them." },
     { name: "orientation", type: "\"horizontal\" | \"vertical\"", description: "Which arrow keys move between tabs. Default \"horizontal\"." },

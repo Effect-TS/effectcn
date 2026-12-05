@@ -1,14 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DatePicker } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import {
-  DatePickerCalendar,
-  DatePickerControl,
-  DatePickerInput,
-  DatePickerPopup,
-  DatePickerTrigger
-} from "#ui/date-picker"
+import { DatePicker, DatePickerCalendar } from "#ui/date-picker"
 
 const DatePickerBoundedMessage = UiSchema.TaggedEnum({
   PickedDatePickerDate: { date: Schema.NullOr(Schema.DateTimeUtc) },
@@ -57,11 +50,11 @@ export const DatePickerBounded = Html.component({
       },
       view: (datePicker) =>
         h.div.class("flex flex-col items-center gap-3").children(
-          DatePickerControl(h).children(
-            DatePickerInput(h, datePicker).attr("aria-label", "Pickup date"),
-            DatePickerTrigger(h, datePicker),
-            DatePickerPopup(h, datePicker).attr("aria-label", "Pickup date").children(
-              DatePickerCalendar(h, datePicker)
+          datePicker.control(h.div).children(
+            datePicker.input(h.input).attr("aria-label", "Pickup date"),
+            datePicker.trigger(h.button),
+            datePicker.positioner(h.div).children(
+              datePicker.popup(h.div).attr("aria-label", "Pickup date").children(DatePickerCalendar(h, datePicker))
             )
           ),
           h.p.class("m-0 text-xs text-muted-foreground tabular-nums").children("Pickup is possible within the next 14 days.")

@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToggleGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToggleGroupItem, ToggleGroupRoot } from "#ui/toggle-group"
+import { ToggleGroup } from "#ui/toggle-group"
 
 const ToggleGroupDisabledMessage = UiSchema.TaggedEnum({
   ToggledPlan: { value: Schema.Array(Schema.String) },
@@ -32,25 +31,25 @@ export const ToggleGroupDisabled = Html.component({
       // The arrow keys skip a disabled item.
       ToggleGroup(h, {
         key: "plan",
-        props: { value: model.plan, items: plans.map(({ disabled, value }) => ({ value, disabled })) },
+        props: { value: model.plan, items: plans.map(({ disabled, value }) => ({ value, disabled })), variant: "outline" },
         onEmit: { Toggled: ({ value }) => ToggleGroupDisabledMessage.ToggledPlan({ value }) },
         view: (toggleGroup) =>
-          ToggleGroupRoot(h, toggleGroup, { variant: "outline" }).attr("aria-label", "Billing")
+          toggleGroup.root(h.div).attr("aria-label", "Billing")
             .children(
               plans.map(({ label, value }) =>
-                ToggleGroupItem(h, toggleGroup, { value }).children(label)
+                toggleGroup.item({ element: h.button, value }).children(label)
               )
             )
       }),
       ToggleGroup(h, {
         key: "region",
-        props: { value: model.region, items: regions.map((value) => ({ value })), disabled: true },
+        props: { value: model.region, items: regions.map((value) => ({ value })), disabled: true, variant: "outline" },
         onEmit: { Toggled: ({ value }) => ToggleGroupDisabledMessage.ToggledRegion({ value }) },
         view: (toggleGroup) =>
-          ToggleGroupRoot(h, toggleGroup, { variant: "outline" }).attr("aria-label", "Region")
+          toggleGroup.root(h.div).attr("aria-label", "Region")
             .children(
               regions.map((value) =>
-                ToggleGroupItem(h, toggleGroup, { value }).children(value)
+                toggleGroup.item({ element: h.button, value }).children(value)
               )
             )
       }),

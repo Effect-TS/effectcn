@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Progress } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { ProgressIndicator, ProgressLabel, ProgressRoot, ProgressTrack } from "#ui/progress"
+import { Progress } from "#ui/progress"
 
 const ProgressIndeterminateMessage = UiSchema.TaggedEnum({ PressedConnect: {}, PressedReset: {} })
 
@@ -23,12 +22,12 @@ export const ProgressIndeterminate = Html.component({
       Progress(h, {
         props: { value: model.value },
         view: (progress) =>
-          ProgressRoot(h, progress).children(
-            ProgressLabel(h, progress).children(
+          progress.root(h.div).children(
+            progress.label(h.span).children(
               progress.status === "indeterminate" ? "Connecting to the server" : "Connected"
             ),
-            ProgressTrack(h, progress).children(
-              ProgressIndicator(h, progress)
+            progress.track(h.div).children(
+              progress.indicator(h.div)
             )
           )
       }),

@@ -1,18 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Drawer } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DrawerBackdrop,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerPopup,
-  DrawerTitle,
-  DrawerViewport
-} from "#ui/drawer"
+import { Drawer } from "#ui/drawer"
 
 const Filters = Schema.Struct({ query: Schema.String, assignee: Schema.String })
 
@@ -61,14 +51,14 @@ export const DrawerForm = Html.component({
           drawer.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children("Filters"),
           h.p.class("m-0 text-xs text-muted-foreground tabular-nums").children(count === 0 ? "No filters applied" : `${count} filters applied`),
           drawer.portal(h.div)?.children(
-            DrawerBackdrop(h, drawer),
-            DrawerViewport(h, drawer).children(
-              DrawerPopup(h, drawer).children(
+            drawer.backdrop(h.div),
+            drawer.viewport(h.div).children(
+              drawer.popup(h.div).children(
                 h.form.class("flex min-h-0 flex-1 flex-col").on("submit", DrawerFormMessage.SubmittedFilters()).children(
-                  DrawerContent(h).children(
-                    DrawerHeader(h).children(
-                      DrawerTitle(h, drawer).children("Filter issues"),
-                      DrawerDescription(h, drawer).children(
+                  drawer.column(h.div).children(
+                    drawer.header(h.div).children(
+                      drawer.title(h.h2).children("Filter issues"),
+                      drawer.description(h.p).children(
                         "Narrow the list down. Swipe right or press Escape to close without applying."
                       )
                     ),
@@ -84,7 +74,7 @@ export const DrawerForm = Html.component({
                         .value(model.draft.assignee)
                         .on("input", ({ value }) => DrawerFormMessage.UpdatedAssignee({ value }))
                     ),
-                    DrawerFooter(h).children(
+                    drawer.footer(h.div).children(
                       h.button.class(buttonVariants({ variant: "ghost" })).attrs({ type: "button" })
                         .on("click", DrawerFormMessage.ClickedClear())
                         .children("Clear"),

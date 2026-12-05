@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { NavigationLinks } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { NavigationLinksItem, NavigationLinksLink, NavigationLinksList, NavigationLinksRoot } from "#ui/navigation-links"
+import { NavigationLinks } from "#ui/navigation-links"
 
 const NavigationLinksSegmentedMessage = UiSchema.TaggedEnum({
   ClickedLink: { path: Schema.String }
@@ -27,15 +26,15 @@ export const NavigationLinksSegmented = Html.component({
   },
   view: (h, model) =>
     NavigationLinks(h, {
+      props: { variant: "segmented" },
       view: (navigationLinks) =>
-        NavigationLinksRoot(h, navigationLinks, { label: "Repository", variant: "segmented" }).children(
-          NavigationLinksList(h, navigationLinks).children(
+        navigationLinks.root(h.nav).attr("aria-label", "Repository").children(
+          navigationLinks.list(h.ul).children(
             pages.map((page) =>
-              NavigationLinksItem(h, navigationLinks, { key: page.path }).children(
-                NavigationLinksLink(h, navigationLinks, {
-                  href: page.path,
-                  active: page.path === model.path,
-                  disabled: page.disabled
+              navigationLinks.item(h.li.key(page.path)).children(
+                navigationLinks.link({
+                  element: h.a.attrs({ href: page.path, "aria-disabled": page.disabled === true ? "true" : undefined }),
+                  active: page.path === model.path
                 })
                   .on(
                     "click",

@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Popover } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { PopoverArrow, PopoverDescription, PopoverPopup, PopoverPositioner, PopoverTitle } from "#ui/popover"
+import { Popover } from "#ui/popover"
 
 const PopoverWithArrowMessage = UiSchema.TaggedEnum({
   RequestedOpenPopover: {},
@@ -39,12 +38,12 @@ export const PopoverWithArrow = Html.component({
         h.div(
           popover.trigger({ element: h.button.class(buttonVariants({ variant: "outline" })) }).children("Share"),
           popover.portal(h.div)?.children(
-            PopoverPositioner(h, popover).children(
-              PopoverPopup(h, popover).children(
+            popover.positioner(h.div).children(
+              popover.popup(h.div).children(
                 // The kit gives the arrow its place along the edge; the styles give it its size.
-                PopoverArrow(h, popover),
-                PopoverTitle(h, popover).children("Share link"),
-                PopoverDescription(h, popover).children(
+                popover.arrow(h.div),
+                popover.title(h.h2).children("Share link"),
+                popover.description(h.p).children(
                   "Anyone with this link can view the document."
                 ),
                 h.div.class("mt-1 flex items-center gap-2").children(

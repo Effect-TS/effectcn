@@ -1,4 +1,4 @@
-import { type Component, View } from "@effect/ui"
+import type { Component } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Dialog as KitDialog, DialogEvents, DialogProps as KitDialogProps } from "@effect/ui-kit"
 import { Schema } from "effect"
@@ -83,9 +83,8 @@ export const Dialog = Html.component({
           "-mx-6 flex min-h-0 flex-col gap-3 overflow-y-auto border-y px-6 py-4 text-[13px] text-muted-foreground"
         ),
         footer: layout("flex flex-wrap items-center justify-end gap-2"),
-        /** The small close button in the popup's corner. Chain `.attr("aria-label", ...)` to rename it. */
-        closeIcon: <B extends View.PartTarget<"button">>(element: B): ReturnType<B["attr"]> =>
-          styled(dialog.close, closeButton)(element).attr("aria-label", "Close")
+        /** The small close button in the popup's corner, labelled Close unless the element has its own label. */
+        closeIcon: styled(dialog.close, closeButton, { "aria-label": "Close" })
       })
     })
   }

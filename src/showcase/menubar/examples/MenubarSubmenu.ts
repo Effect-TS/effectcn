@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu, Menubar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuItem, MenuPopup, MenuPositioner, MenuSubTrigger } from "#ui/menu"
-import { MenubarRoot, MenubarTrigger } from "#ui/menubar"
+import { Menu } from "#ui/menu"
+import { Menubar } from "#ui/menubar"
 
 const MenubarSubmenuMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: { menu: Schema.String },
@@ -90,11 +89,11 @@ export const MenubarSubmenu = Html.component({
       Menubar(h, {
         props: {},
         view: (menubar) =>
-          MenubarRoot(h, menubar, { label: "Editor" }).children(
+          menubar.root(h.div.attr("aria-label", "Editor")).children(
             menus.map(({ items, name }) =>
               Menu(h, {
                 key: name,
-                props: { open: model.open === name, items, sideOffset: 6 },
+                props: { variant: "menubar", open: model.open === name, items, sideOffset: 6 },
                 onEmit: {
                   ...reports,
                   RequestedOpen: () => MenubarSubmenuMessage.RequestedOpenMenu({ menu: name }),
@@ -102,12 +101,12 @@ export const MenubarSubmenu = Html.component({
                 },
                 view: (menu) =>
                   h.div.children(
-                    MenubarTrigger(h, menu).children(name),
-                    MenuPositioner(h, menu).children(
-                      MenuPopup(h, menu).children(
+                    menu.trigger({ element: h.button }).children(name),
+                    menu.positioner(h.div).children(
+                      menu.popup(h.div).children(
                         items.map(({ label, submenu, value }) =>
                           submenu === undefined
-                            ? MenuItem(h, menu, { value }).children(label)
+                            ? menu.item({ element: h.div, value }).children(label)
                             : Menu(h, {
                               key: value,
                               props: {
@@ -124,12 +123,12 @@ export const MenubarSubmenu = Html.component({
                               },
                               view: (nested) =>
                                 h.div.children(
-                                  MenuSubTrigger(h, menu, nested, { value })
+                                  menu.item({ element: nested.submenuTrigger(h.div), value })
                                     .children(label),
-                                  MenuPositioner(h, nested).children(
-                                    MenuPopup(h, nested).children(
+                                  nested.positioner(h.div).children(
+                                    nested.popup(h.div).children(
                                       submenu.map((item) =>
-                                        MenuItem(h, nested, { value: item.value })
+                                        nested.item({ element: h.div, value: item.value })
                                           .children(item.label)
                                       )
                                     )

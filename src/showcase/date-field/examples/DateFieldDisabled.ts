@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { DateField } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import { DateFieldInput } from "#ui/date-field"
+import { DateField } from "#ui/date-field"
 
 const created = DateTime.makeUnsafe("2026-11-26T00:00:00Z")
 
@@ -21,7 +20,7 @@ export const DateFieldDisabled = Html.component({
         view: (dateField) =>
           h.label.class("flex flex-col items-start gap-1.5").children(
             h.span.class("text-[13px] font-medium text-muted-foreground").children("Disabled"),
-            DateFieldInput(h, dateField)
+            dateField.input(h.input)
           )
       }),
       DateField(h, {
@@ -30,7 +29,7 @@ export const DateFieldDisabled = Html.component({
         view: (dateField) =>
           h.label.class("flex flex-col items-start gap-1.5").children(
             h.span.class("text-[13px] font-medium").children("Read-only"),
-            DateFieldInput(h, dateField)
+            dateField.input(h.input)
           )
       })
     )

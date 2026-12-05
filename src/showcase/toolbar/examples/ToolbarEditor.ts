@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Button, ToggleGroup, Toolbar } from "@effect/ui-kit"
+import { Button, ToggleGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToolbarButton, ToolbarRoot, ToolbarSeparator } from "#ui/toolbar"
+import { Toolbar } from "#ui/toolbar"
 
 const ToolbarEditorMessage = UiSchema.TaggedEnum({
   ToggledMarks: { value: Schema.Array(Schema.String) },
@@ -51,7 +51,7 @@ export const ToolbarEditor = Html.component({
       Toolbar(h, {
         props: { items },
         view: (toolbar) =>
-          ToolbarRoot(h, toolbar, { label: "Formatting" }).children(
+          toolbar.root(h.div).attr("aria-label", "Formatting").children(
             ToggleGroup(h, {
               key: "marks",
               props: { value: model.marks, items: marks.map(({ value }) => ({ value })), multiple: true },
@@ -60,16 +60,14 @@ export const ToolbarEditor = Html.component({
                 toggleGroup.root(h.div.class("flex items-center gap-0.5").attr("aria-label", "Text style")).children(
                   marks.map(({ glyph, label, value }) =>
                     // Stack the toolbar's button on the toggle group's item, with one value.
-                    ToolbarButton(h, toolbar, {
-                      value,
-                      label,
-                      class: "font-serif text-[15px]",
-                      element: toggleGroup.item({ element: h.button, value })
+                    toolbar.button({
+                      element: toggleGroup.item({ element: h.button.class("font-serif text-[15px]"), value }).attr("aria-label", label),
+                      value
                     }).children(glyph)
                   )
                 )
             }),
-            ToolbarSeparator(h, toolbar),
+            toolbar.separator(h.div),
             ToggleGroup(h, {
               key: "align",
               props: { value: [model.align], items: alignments.map(({ value }) => ({ value })) },
@@ -77,17 +75,17 @@ export const ToolbarEditor = Html.component({
               view: (toggleGroup) =>
                 toggleGroup.root(h.div.class("flex items-center gap-0.5").attr("aria-label", "Alignment")).children(
                   alignments.map(({ icon: d, label, value }) =>
-                    ToolbarButton(h, toolbar, { value, label, element: toggleGroup.item({ element: h.button, value }) }).children(icon(d))
+                    toolbar.button({ element: toggleGroup.item({ element: h.button, value }).attr("aria-label", label), value }).children(icon(d))
                   )
                 )
             }),
-            ToolbarSeparator(h, toolbar),
+            toolbar.separator(h.div),
             Button(h, {
-              element: ToolbarButton(h, toolbar, { value: "undo", label: "Undo" }),
+              element: toolbar.button({ element: h.button.attr("aria-label", "Undo"), value: "undo" }),
               onPress: ToolbarEditorMessage.PressedUndo()
             }).children(icon("M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3")),
             Button(h, {
-              element: ToolbarButton(h, toolbar, { value: "redo", label: "Redo" }),
+              element: toolbar.button({ element: h.button.attr("aria-label", "Redo"), value: "redo" }),
               onPress: ToolbarEditorMessage.PressedRedo()
             }).children(icon("m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"))
           )

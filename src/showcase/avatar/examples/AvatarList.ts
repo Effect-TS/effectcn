@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Avatar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { AvatarFallback, AvatarImage, AvatarRoot } from "#ui/avatar"
+import { Avatar } from "#ui/avatar"
 
 const people = [
   { name: "Ada Moreau", email: "ada@example.com", initials: "AM", src: "/avatars/ada.svg" },
@@ -25,9 +24,9 @@ export const AvatarList = Html.component({
             props: { src: person.src },
             view: (avatar) =>
               // The name is beside the picture, so the picture itself is decorative.
-              AvatarRoot(h, avatar).attr("aria-hidden", "true").children(
-                AvatarImage(h, avatar, { alt: "" }),
-                AvatarFallback(h, avatar)?.children(person.initials)
+              avatar.root(h.span).attr("aria-hidden", "true").children(
+                avatar.image(h.img.attr("alt", "")),
+                avatar.fallback(h.span)?.children(person.initials)
               )
           }),
           h.div.class("min-w-0").children(

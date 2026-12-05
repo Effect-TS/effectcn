@@ -1,19 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Autocomplete } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import {
-  AutocompleteClear,
-  AutocompleteEmpty,
-  AutocompleteInput,
-  AutocompleteInputGroup,
-  AutocompleteItem,
-  AutocompleteList,
-  AutocompletePopup,
-  AutocompletePositioner,
-  AutocompleteSearchIcon
-} from "#ui/autocomplete"
+import { Autocomplete, AutocompleteSearchIcon } from "#ui/autocomplete"
 
 const products = [
   "Mechanical keyboard", "Mechanical pencil", "Monitor arm", "Monitor light bar", "Mouse pad", "Laptop stand",
@@ -65,24 +54,20 @@ export const AutocompleteSearch = Html.component({
           },
           view: (autocomplete) =>
             h.div.class("flex flex-wrap items-center gap-2.5").children(
-              AutocompleteInputGroup(h, autocomplete).children(
+              autocomplete.inputGroup(h.div).children(
                 AutocompleteSearchIcon(h),
-                AutocompleteInput(h, autocomplete).attrs({
-                    type: "search",
-                    placeholder: "Search products",
-                    "aria-label": "Search products"
-                  }),
-                AutocompleteClear(h, autocomplete)
+                autocomplete.input(h.input).attrs({ type: "search", placeholder: "Search products", "aria-label": "Search products" }),
+                autocomplete.clear({ element: h.button })
               ),
               Button(h, { props: { type: "submit" } }).children("Search"),
-              AutocompletePositioner(h, autocomplete).children(
-                AutocompletePopup(h, autocomplete).children(
-                  AutocompleteEmpty(h, autocomplete).children(
+              autocomplete.positioner(h.div).children(
+                autocomplete.popup(h.div).children(
+                  autocomplete.empty(h.div).children(
                     `No suggestions. Press Enter to search for “${model.query}”.`
                   ),
-                  AutocompleteList(h, autocomplete).children(
+                  autocomplete.list(h.div).children(
                     autocomplete.items.map(({ label, value }) =>
-                      AutocompleteItem(h, autocomplete, { value }).children(label)
+                      autocomplete.item({ element: h.div, value }).children(label)
                     )
                   )
                 )

@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuChevron, MenuLinkItem, MenuPopup, MenuPositioner, MenuShortcut, MenuTrigger } from "#ui/menu"
+import { Menu } from "#ui/menu"
 
 const MenuOpenOnHoverMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: {},
@@ -27,7 +26,7 @@ export const MenuOpenOnHover = Html.component({
   },
   view: (h, model) =>
     Menu(h, {
-      props: { open: model.open, items: resources, openOnHover: true, delay: 80, closeDelay: 120, sideOffset: 6 },
+      props: { open: model.open, items: resources, variant: "ghost", openOnHover: true, delay: 80, closeDelay: 120, sideOffset: 6 },
       onEmit: {
         RequestedOpen: () => MenuOpenOnHoverMessage.RequestedOpenMenu(),
         RequestedClose: () => MenuOpenOnHoverMessage.RequestedCloseMenu(),
@@ -38,13 +37,13 @@ export const MenuOpenOnHover = Html.component({
       },
       view: (menu) =>
         h.div.children(
-          MenuTrigger(h, menu, { variant: "ghost" }).children("Resources", MenuChevron(h)),
-          MenuPositioner(h, menu).children(
-            MenuPopup(h, menu).children(
+          menu.trigger({ element: h.button }).children("Resources", menu.chevron(h.span)),
+          menu.positioner(h.div).children(
+            menu.popup(h.div).children(
               resources.map(({ href, label, value }) =>
-                MenuLinkItem(h, menu, { value, href, closeOnClick: true })
+                menu.linkItem({ element: h.a.attr("href", href), value, closeOnClick: true })
                   .attrs({ target: "_blank", rel: "noreferrer" })
-                  .children(label, MenuShortcut(h).children("↗"))
+                  .children(label, menu.shortcut(h.span).children("↗"))
               )
             )
           )

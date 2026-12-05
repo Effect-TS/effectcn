@@ -1,20 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { NavigationMenu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  NavigationMenuChevron,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuPanelLink,
-  NavigationMenuPopup,
-  NavigationMenuPortal,
-  NavigationMenuPositioner,
-  NavigationMenuRoot,
-  NavigationMenuTrigger,
-  NavigationMenuViewport
-} from "#ui/navigation-menu"
+import { NavigationMenu } from "#ui/navigation-menu"
 
 const NavigationMenuVerticalMessage = UiSchema.TaggedEnum({
   RequestedOpenNavigationMenu: { value: Schema.String },
@@ -61,27 +48,27 @@ export const NavigationMenuVertical = Html.component({
       },
       view: (navigationMenu) => {
         const open = sections.find((section) => section.value === navigationMenu.value)
-        return NavigationMenuRoot(h, navigationMenu, { label: "Workspace", orientation: "vertical", class: "w-48" }).children(
-          NavigationMenuList(h, navigationMenu).children(
-            NavigationMenuItem(h, navigationMenu, { key: "home" }).children(
-              NavigationMenuLink(h, navigationMenu, { href: "#home", active: true }).children("Home")
+        return navigationMenu.root(h.nav.class("w-48").attr("aria-label", "Workspace")).children(
+          navigationMenu.list(h.ul).children(
+            navigationMenu.item(h.li.key("home")).children(
+              navigationMenu.link({ element: h.a.attr("href", "#home"), active: true, closeOnClick: true }).children("Home")
             ),
             sections.map((section) =>
-              NavigationMenuItem(h, navigationMenu, { key: section.value }).children(
-                NavigationMenuTrigger(h, navigationMenu, { value: section.value }).children(
+              navigationMenu.item(h.li.key(section.value)).children(
+                navigationMenu.trigger({ element: h.button, value: section.value }).children(
                   section.label,
-                  NavigationMenuChevron(h)
+                  navigationMenu.chevron(h.span)
                 )
               )
             )
           ),
-          NavigationMenuPortal(h, navigationMenu)?.children(
-            NavigationMenuPositioner(h, navigationMenu).children(
-              NavigationMenuPopup(h, navigationMenu).children(
-                NavigationMenuViewport(h, navigationMenu).children(
+          navigationMenu.portal(h.div)?.children(
+            navigationMenu.positioner(h.div).children(
+              navigationMenu.popup(h.div).children(
+                navigationMenu.viewport(h.div).children(
                   open === undefined ? undefined : h.div.class("flex w-56 flex-col gap-1 p-2").children(
                     open.links.map((link) =>
-                      NavigationMenuPanelLink(h, navigationMenu, { href: link.href }).key(link.href).children(
+                      navigationMenu.panelLink({ element: h.a.attr("href", link.href), closeOnClick: true }).key(link.href).children(
                         h.span.children(link.title),
                         h.p.children(link.text)
                       )

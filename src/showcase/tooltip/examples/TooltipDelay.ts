@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Tooltip } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { TooltipPopup, TooltipPositioner } from "#ui/tooltip"
+import { Tooltip } from "#ui/tooltip"
 
 const Timing = Schema.Literals(["instant", "default", "slow", "lingering"])
 
@@ -43,8 +42,8 @@ export const TooltipDelay = Html.component({
           view: (tooltip) =>
             h.div(
               tooltip.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children(label),
-              TooltipPositioner(h, tooltip).children(
-                TooltipPopup(h, tooltip).children(text)
+              tooltip.positioner(h.div).children(
+                tooltip.popup(h.div).children(text)
               )
             )
         })

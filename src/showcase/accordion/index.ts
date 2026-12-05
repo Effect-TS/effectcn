@@ -44,7 +44,7 @@ export const showcase: Showcase = {
     {
       id: "card",
       title: "Card",
-      description: "The same parts inside a bordered card, from the root's variant option.",
+      description: "The same parts inside a bordered card, from the variant prop.",
       code: accordionCardCode,
       render: (h) => AccordionCard(h, {})
     },
@@ -68,9 +68,11 @@ export const showcase: Showcase = {
     { name: "item.root", description: "The <div> around an item's header and panel." },
     { name: "item.header", description: "An <h1> to <h6> around the trigger." },
     { name: "item.trigger", description: "The <button> that opens and closes the item's panel." },
-    { name: "item.panel", description: "The <div> with the content. Returns undefined once it has closed, unless kept mounted." }
+    { name: "item.panel", description: "The <div> with the content. Returns undefined once it has closed, unless kept mounted." },
+    { name: "item.content", description: "Any element, the padding inside a panel, so the panel itself can shrink to nothing." }
   ],
   props: [
+    { name: "variant", type: "\"default\" | \"card\" | \"separated\"", description: "The look: plain rows, rows inside a bordered card, or separate bordered items." },
     { name: "value", type: "ReadonlyArray<string>", description: "The values of the open items. Required: the consumer owns it." },
     { name: "multiple", type: "boolean", description: "Lets several items be open at once. Off by default." },
     { name: "disabled", type: "boolean", description: "Disables every item." },

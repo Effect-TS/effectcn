@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DateField } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import { DateFieldInput } from "#ui/date-field"
+import { DateField } from "#ui/date-field"
 
 const DateFieldLocalesMessage = UiSchema.TaggedEnum({
   CommittedDateField: { date: Schema.NullOr(Schema.DateTimeUtc) }
@@ -36,7 +35,7 @@ export const DateFieldLocales = Html.component({
           view: (dateField) =>
             h.label.class("flex flex-col items-start gap-1.5").children(
               h.span.class("text-[13px] font-medium").children(label),
-              DateFieldInput(h, dateField),
+              dateField.input(h.input),
               h.span.class("text-xs text-muted-foreground").children(dateField.pattern)
             )
         })

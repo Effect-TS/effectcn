@@ -1,9 +1,8 @@
 import { Subscription, UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Progress } from "@effect/ui-kit"
 import { Schema, Stream } from "effect"
 import { Button } from "#ui/button"
-import { ProgressIndicator, ProgressLabel, ProgressRoot, ProgressTrack, ProgressValue } from "#ui/progress"
+import { Progress } from "#ui/progress"
 
 const ProgressUploadMessage = UiSchema.TaggedEnum({ Ticked: {}, PressedRestart: {} })
 
@@ -26,13 +25,13 @@ export const ProgressUpload = Html.component({
       Progress(h, {
         props: { value: model.sent },
         view: (progress) =>
-          ProgressRoot(h, progress).children(
-            ProgressLabel(h, progress).children(
+          progress.root(h.div).children(
+            progress.label(h.span).children(
               progress.status === "complete" ? "Uploaded" : "Uploading report.pdf"
             ),
-            ProgressValue(h, progress),
-            ProgressTrack(h, progress).children(
-              ProgressIndicator(h, progress)
+            progress.value(h.span),
+            progress.track(h.div).children(
+              progress.indicator(h.div)
             )
           )
       }),

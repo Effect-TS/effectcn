@@ -49,7 +49,7 @@ export const showcase: Showcase = {
     {
       id: "sizes",
       title: "Sizes",
-      description: "Three trigger sizes from a data-size attribute.",
+      description: "Three sizes from the size prop, for the trigger and the options.",
       code: selectSizesCode,
       render: (h) => SelectSizes(h, {})
     },
@@ -98,16 +98,18 @@ export const showcase: Showcase = {
       name: "itemIndicator({ element, value })",
       description: "A <span> in an item, undefined unless the item is selected or keepMounted is set."
     },
+    { name: "itemCheckbox", description: "A <span> in an item: a checkbox that fills while the item is selected, for multiple." },
     { name: "group({ element, group })", description: "A <div> around related items." },
     { name: "groupLabel({ element, group })", description: "A <div> in a group that names it." },
     { name: "separator", description: "A <div> between items or groups." },
     {
       name: "scrollUpArrow / scrollDownArrow({ element })",
-      description: "A <div> in the popup, drawn while the list can scroll that way."
+      description: "A <div> in the popup that shows while the list can scroll that way. keepMounted is true unless you pass false."
     },
     { name: "arrow", description: "A <div> in the popup that points at the trigger. Hidden while the popup covers it." }
   ],
   props: [
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", description: "The trigger's height and the options' text size." },
     { name: "open", type: "boolean", description: "Whether the popup shows. Required: the consumer owns it." },
     {
       name: "items",

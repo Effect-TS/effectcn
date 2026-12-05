@@ -72,6 +72,7 @@ export const showcase: Showcase = {
     { name: "disabled, readOnly, required", description: "Values: the props, as booleans." }
   ],
   props: [
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", description: "The input's height, width and text size." },
     { name: "value", type: "DateTime | null", description: "The date, or null for an empty field." },
     { name: "locale", type: "string | string[]", description: "Formats, parses and derives pattern." },
     { name: "name", type: "string", description: "Adds a hidden input that submits the date as YYYY-MM-DD." },

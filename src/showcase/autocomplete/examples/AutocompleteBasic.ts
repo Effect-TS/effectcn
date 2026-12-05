@@ -1,18 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Autocomplete } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  AutocompleteClear,
-  AutocompleteEmpty,
-  AutocompleteInput,
-  AutocompleteInputGroup,
-  AutocompleteItem,
-  AutocompleteLabel,
-  AutocompleteList,
-  AutocompletePopup,
-  AutocompletePositioner
-} from "#ui/autocomplete"
+import { Autocomplete } from "#ui/autocomplete"
 
 const tags = [
   "accessibility", "animation", "components", "css", "design-systems", "effect", "forms", "headless",
@@ -49,17 +38,17 @@ export const AutocompleteBasic = Html.component({
         },
         view: (autocomplete) =>
           h.div.class("flex flex-col").children(
-            AutocompleteLabel(h, autocomplete).children("Tag"),
-            AutocompleteInputGroup(h, autocomplete).children(
-              AutocompleteInput(h, autocomplete).attr("placeholder", "e.g. typescript"),
-              AutocompleteClear(h, autocomplete)
+            autocomplete.label(h.div).children("Tag"),
+            autocomplete.inputGroup(h.div).children(
+              autocomplete.input(h.input).attr("placeholder", "e.g. typescript"),
+              autocomplete.clear({ element: h.button })
             ),
-            AutocompletePositioner(h, autocomplete).children(
-              AutocompletePopup(h, autocomplete).children(
-                AutocompleteEmpty(h, autocomplete).children("No suggestions. Keep your own tag."),
-                AutocompleteList(h, autocomplete).children(
+            autocomplete.positioner(h.div).children(
+              autocomplete.popup(h.div).children(
+                autocomplete.empty(h.div).children("No suggestions. Keep your own tag."),
+                autocomplete.list(h.div).children(
                   autocomplete.items.map(({ label, value }) =>
-                    AutocompleteItem(h, autocomplete, { value }).children(label)
+                    autocomplete.item({ element: h.div, value }).children(label)
                   )
                 )
               )

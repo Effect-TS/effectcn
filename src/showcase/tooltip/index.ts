@@ -67,9 +67,11 @@ export const showcase: Showcase = {
     { name: "trigger", description: "The <button> or <a href> the tooltip describes." },
     { name: "positioner", description: "A <div>, a manual popover placed by the tooltip. sideOffset is its padding." },
     { name: "popup", description: "A <div> inside the positioner." },
-    { name: "arrow", description: "A <div> inside the popup that points at the trigger. Optional." }
+    { name: "arrow", description: "A <div> inside the popup that points at the trigger. Optional." },
+    { name: "shortcut", description: "A <kbd> inside the popup, for the trigger's keyboard shortcut." }
   ],
   props: [
+    { name: "variant", type: "\"default\" | \"rich\"", description: "The popup's look. \"rich\" is a small card for more than a label." },
     { name: "open", type: "boolean", description: "Whether the tooltip shows. Required: the consumer owns it." },
     { name: "disabled", type: "boolean", description: "The tooltip never shows and emits nothing. The trigger stays enabled." },
     { name: "delay", type: "number", description: "Milliseconds the pointer rests on the trigger before it opens, 600 by default." },

@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Popover } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { PopoverDescription, PopoverFooter, PopoverPopup, PopoverPositioner, PopoverTitle } from "#ui/popover"
+import { Popover } from "#ui/popover"
 
 const PopoverBasicMessage = UiSchema.TaggedEnum({
   RequestedOpenPopover: {},
@@ -34,13 +33,13 @@ export const PopoverBasic = Html.component({
             "Notifications"
           ),
           popover.portal(h.div)?.children(
-            PopoverPositioner(h, popover).children(
-              PopoverPopup(h, popover).children(
-                PopoverTitle(h, popover).children("You're all caught up"),
-                PopoverDescription(h, popover).children(
+            popover.positioner(h.div).children(
+              popover.popup(h.div).children(
+                popover.title(h.h2).children("You're all caught up"),
+                popover.description(h.p).children(
                   "New mentions and review requests show up here as they arrive."
                 ),
-                PopoverFooter(h).children(
+                popover.footer(h.div).children(
                   popover.close(h.button.class(buttonVariants({ variant: "outline", size: "sm" })))
                     .children("Close")
                 )

@@ -1,9 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Tooltip, TooltipProvider } from "@effect/ui-kit"
+import { TooltipProvider } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { TooltipPopup, TooltipPositioner, TooltipShortcut } from "#ui/tooltip"
+import { Tooltip } from "#ui/tooltip"
 
 const Tool = Schema.Literals(["bold", "italic", "underline", "link"])
 
@@ -54,8 +54,8 @@ export const TooltipProviderToolbar = Html.component({
                   tooltip.trigger(
                     h.button.class(buttonVariants({ variant: model.active.includes(tool) ? "secondary" : "ghost", size: "icon" })).attrs({ "aria-label": label, "aria-pressed": model.active.includes(tool) ? "true" : "false" })
                   ).on("click", TooltipProviderToolbarMessage.ClickedTool({ tool })).children(glyph),
-                  TooltipPositioner(h, tooltip).children(
-                    TooltipPopup(h, tooltip).children(label, TooltipShortcut(h).children(shortcut))
+                  tooltip.positioner(h.div).children(
+                    tooltip.popup(h.div).children(label, tooltip.shortcut(h.kbd).children(shortcut))
                   )
                 )
             })

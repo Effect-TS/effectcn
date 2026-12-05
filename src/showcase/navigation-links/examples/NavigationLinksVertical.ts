@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { NavigationLinks } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { NavigationLinksItem, NavigationLinksLink, NavigationLinksList, NavigationLinksRoot, NavigationLinksTitle } from "#ui/navigation-links"
+import { NavigationLinks } from "#ui/navigation-links"
 
 const NavigationLinksVerticalMessage = UiSchema.TaggedEnum({
   ClickedLink: { path: Schema.String }
@@ -40,13 +39,13 @@ export const NavigationLinksVertical = Html.component({
     NavigationLinks(h, {
       props: { orientation: "vertical" },
       view: (navigationLinks) =>
-        NavigationLinksRoot(h, navigationLinks, { label: "Documentation", orientation: "vertical", class: "w-56" }).children(
-          NavigationLinksList(h, navigationLinks).children(
+        navigationLinks.root(h.nav.class("w-56")).attr("aria-label", "Documentation").children(
+          navigationLinks.list(h.ul).children(
             sections.flatMap((section) => [
-              NavigationLinksTitle(h, { key: section.title }).children(section.title),
+              navigationLinks.title(h.li.key(section.title)).children(section.title),
               ...section.pages.map((page) =>
-                NavigationLinksItem(h, navigationLinks, { key: page.path }).children(
-                  NavigationLinksLink(h, navigationLinks, { href: page.path, active: page.path === model.path })
+                navigationLinks.item(h.li.key(page.path)).children(
+                  navigationLinks.link({ element: h.a.attr("href", page.path), active: page.path === model.path })
                   .on("click", NavigationLinksVerticalMessage.ClickedLink({ path: page.path }), { preventDefault: "always" })
                   .children(page.label)
                 )

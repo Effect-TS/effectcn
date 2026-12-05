@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { VirtualList } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { VirtualListItem, VirtualListItems, VirtualListViewport } from "#ui/virtual-list"
+import { VirtualList } from "#ui/virtual-list"
 
 const sentences = [
   "Shipped the new onboarding flow.",
@@ -32,14 +31,13 @@ export const VirtualListVariable = Html.component({
     VirtualList(h, {
       props: { keys: notes.map((note) => note.id), itemSize: 72, initialCount: 8 },
       view: (virtualList) =>
-        VirtualListViewport(h, virtualList, { class: "w-full max-w-md" }).children(
-          VirtualListItems(h, virtualList).children(
+        virtualList.viewport(h.div.class("w-full max-w-md")).children(
+          virtualList.list(h.div).children(
             virtualList.items.map((index) => {
               const note = notes[index]!
-              return VirtualListItem(h, virtualList, {
-                index,
-                key: note.id,
-                class: "flex-col items-start gap-1 py-2.5"
+              return virtualList.item({
+                element: h.div.key(note.id).class("flex-col items-start gap-1 py-2.5"),
+                index
               }).children(
                 h.div.class("text-xs font-medium text-muted-foreground").children(`${note.author} · #${index + 1}`),
                 h.p.class("leading-relaxed").children(note.text)

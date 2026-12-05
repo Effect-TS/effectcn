@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Calendar } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import { CalendarGrid, CalendarHeader, CalendarRoot } from "#ui/calendar"
+import { Calendar, CalendarGrid, CalendarHeader } from "#ui/calendar"
 
 const CalendarBoundsMessage = UiSchema.TaggedEnum({
   PickedCalendarDate: { date: Schema.DateTimeUtc },
@@ -35,7 +34,7 @@ export const CalendarBounds = Html.component({
           RequestedMonth: ({ month }) => CalendarBoundsMessage.RequestedCalendarMonth({ month })
         },
         view: (calendar) =>
-          CalendarRoot(h, calendar).children(
+          calendar.root(h.div).children(
             CalendarHeader(h, calendar),
             CalendarGrid(h, calendar)
           )

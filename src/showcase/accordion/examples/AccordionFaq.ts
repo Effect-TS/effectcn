@@ -1,15 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Accordion, AccordionItem } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  AccordionContent,
-  AccordionHeader,
-  AccordionItemRoot,
-  AccordionPanel,
-  AccordionRoot,
-  AccordionTrigger
-} from "#ui/accordion"
+import { Accordion, AccordionItem } from "#ui/accordion"
 
 const AccordionFaqMessage = UiSchema.TaggedEnum({
   ToggledAccordion: { value: Schema.Array(Schema.String) }
@@ -24,7 +16,7 @@ const questions = [
   {
     id: "styled",
     question: "Is it styled?",
-    answer: "The kit is headless: it sets the ARIA and data attributes, and the helpers in ui/accordion.ts add the classes."
+    answer: "The kit is headless: it sets the ARIA and data attributes, and ui/accordion.ts styles its parts."
   },
   {
     id: "animated",
@@ -47,15 +39,15 @@ export const AccordionFaq = Html.component({
       props: { value: model.open },
       onEmit: { Toggled: ({ value }) => AccordionFaqMessage.ToggledAccordion({ value }) },
       view: (accordion) =>
-        AccordionRoot(h, accordion, { class: "max-w-md" }).children(
+        accordion.root(h.div.class("max-w-md")).children(
           questions.map((entry) =>
             AccordionItem(h, {
               key: entry.id,
               props: { value: entry.id },
               view: (item) =>
-                AccordionItemRoot(h, item).children(
-                  AccordionHeader(h, item).children(AccordionTrigger(h, item).children(entry.question)),
-                  AccordionPanel(h, item)?.children(AccordionContent(h).children(entry.answer))
+                item.root(h.div).children(
+                  item.header(h.h3).children(item.trigger(h.button).children(entry.question)),
+                  item.panel(h.div)?.children(item.content(h.div).children(entry.answer))
                 )
             })
           )

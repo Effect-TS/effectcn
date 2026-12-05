@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToastProvider } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { Toaster } from "#ui/toast"
+import { Toaster, ToastProvider, Toasts } from "#ui/toast"
 
 const ToastStackedTriggersMessage = UiSchema.TaggedEnum({ PressedAdd: {}, PressedClear: {} })
 
@@ -17,7 +16,7 @@ const ToastStackedTriggers = Html.component({
   init: () => ({ added: 0 }),
   update: {
     PressedAdd: ($) =>
-      $.evolve({ added: (added) => added + 1 }).send(ToastProvider, {
+      $.evolve({ added: (added) => added + 1 }).send(Toasts, {
         _tag: "RequestedAdd",
         toast: {
           id: `reminder-${$.model.added}`,
@@ -28,8 +27,8 @@ const ToastStackedTriggers = Html.component({
     // One send per toast. Closing one that has already gone does nothing.
     PressedClear: ($) =>
       Array.from({ length: $.model.added }, (_, index) => `reminder-${index}`).reduce(
-        (step, id) => step.send(ToastProvider, { _tag: "RequestedClose", id }),
-        $.send(ToastProvider, { _tag: "RequestedClose", id: "reminder-0" }).evolve({ added: 0 })
+        (step, id) => step.send(Toasts, { _tag: "RequestedClose", id }),
+        $.send(Toasts, { _tag: "RequestedClose", id: "reminder-0" }).evolve({ added: 0 })
       )
   },
   view: (h) =>

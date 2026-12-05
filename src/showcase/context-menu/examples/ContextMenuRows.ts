@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ContextMenu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuPopup, ContextMenuPositioner, ContextMenuSeparator, ContextMenuTrigger } from "#ui/context-menu"
+import { ContextMenu } from "#ui/context-menu"
 
 const ContextMenuRowsMessage = UiSchema.TaggedEnum({
   RequestedOpenContextMenu: { triggerId: Schema.NullOr(Schema.String) },
@@ -82,27 +81,27 @@ export const ContextMenuRows = Html.component({
             model.files.length === 0
               ? h.p.class("text-xs text-muted-foreground tabular-nums").children("No files left")
               : model.files.map((file) =>
-                ContextMenuTrigger(h, contextMenu, {
-                  id: file.id,
-                  class: "flex h-8 items-center justify-between rounded-sm px-2 text-[13px] hover:bg-accent data-[popup-open]:bg-accent"
-                }).children(
+                contextMenu.trigger(
+                  h.div.key(file.id).attr("id", file.id)
+                    .class("flex h-8 items-center justify-between rounded-sm px-2 text-[13px] hover:bg-accent data-[popup-open]:bg-accent")
+                ).children(
                   h.span.children(file.name),
                   file.starred ? h.span.class("text-brand").attr("aria-label", "Starred").children("★") : undefined
                 )
               )
           ),
           h.p.class("text-xs text-muted-foreground tabular-nums").children("Right click a file"),
-          ContextMenuPositioner(h, contextMenu).children(
-            ContextMenuPopup(h, contextMenu).children(
-              ContextMenuGroup(h, contextMenu, { group: "file" }).children(
-                ContextMenuLabel(h, contextMenu, { group: "file" })
+          contextMenu.positioner(h.div).children(
+            contextMenu.popup(h.div).children(
+              contextMenu.group({ element: h.div, group: "file" }).children(
+                contextMenu.groupLabel({ element: h.div, group: "file" })
                   .children(target?.name ?? "File"),
-                ContextMenuItem(h, contextMenu, { value: "star" })
+                contextMenu.item({ element: h.div, value: "star" })
                   .children(target?.starred === true ? "Remove star" : "Star"),
-                ContextMenuItem(h, contextMenu, { value: "duplicate" }).children("Duplicate")
+                contextMenu.item({ element: h.div, value: "duplicate" }).children("Duplicate")
               ),
-              ContextMenuSeparator(h, contextMenu),
-              ContextMenuItem(h, contextMenu, { value: "delete", variant: "destructive" }).children("Delete")
+              contextMenu.separator(h.div),
+              contextMenu.item({ element: h.div.attr("data-variant", "destructive"), value: "delete" }).children("Delete")
             )
           )
         )

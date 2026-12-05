@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Checkbox } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CheckboxIndicator, CheckboxLabel, CheckboxRoot } from "#ui/checkbox"
+import { Checkbox } from "#ui/checkbox"
 
 const CheckboxBasicMessage = UiSchema.TaggedEnum({ ToggledTerms: { checked: Schema.Boolean } })
 
@@ -20,8 +19,8 @@ export const CheckboxBasic = Html.component({
       props: { checked: model.terms },
       onEmit: { Toggled: ({ checked }) => CheckboxBasicMessage.ToggledTerms({ checked }) },
       view: (checkbox) =>
-        CheckboxLabel(h).children(
-          CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox)),
+        checkbox.label(h.label).children(
+          checkbox.root(h.button).children(checkbox.indicator(h.span)),
           "Accept terms and conditions"
         )
     })

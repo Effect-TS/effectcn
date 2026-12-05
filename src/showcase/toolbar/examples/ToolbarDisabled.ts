@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Button, Toolbar } from "@effect/ui-kit"
+import { Button } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToolbarButton, ToolbarGroup, ToolbarRoot, ToolbarSeparator } from "#ui/toolbar"
+import { Toolbar } from "#ui/toolbar"
 
 const ToolbarDisabledMessage = UiSchema.TaggedEnum({
   PressedLock: {},
@@ -38,23 +38,23 @@ export const ToolbarDisabled = Html.component({
           ]
         },
         view: (toolbar) =>
-          ToolbarRoot(h, toolbar, { label: "Clipboard" }).children(
+          toolbar.root(h.div).attr("aria-label", "Clipboard").children(
             Button(h, {
-              element: ToolbarButton(h, toolbar, { value: "lock", size: "text" }),
+              element: toolbar.textButton({ element: h.button, value: "lock" }),
               onPress: ToolbarDisabledMessage.PressedLock()
             }).children(model.locked ? "Unlock" : "Lock"),
-            ToolbarSeparator(h, toolbar),
-            ToolbarGroup(h, toolbar, { value: "clipboard", label: "Clipboard" })
+            toolbar.separator(h.div),
+            toolbar.group({ element: h.div.attr("aria-label", "Clipboard"), value: "clipboard" })
               .children(
                 clipboard.map(({ label, value }) =>
                   Button(h, {
-                    element: ToolbarButton(h, toolbar, { value, size: "text" }),
+                    element: toolbar.textButton({ element: h.button, value }),
                     onPress: ToolbarDisabledMessage.PressedAction({ action: label })
                   }).children(label)
                 )
               ),
             Button(h, {
-              element: ToolbarButton(h, toolbar, { value: "delete", size: "text" }),
+              element: toolbar.textButton({ element: h.button, value: "delete" }),
               onPress: ToolbarDisabledMessage.PressedAction({ action: "Delete" })
             }).children("Delete")
           )

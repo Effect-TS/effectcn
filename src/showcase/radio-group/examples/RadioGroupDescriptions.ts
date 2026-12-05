@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { RadioGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { RadioGroupIndicator, RadioGroupLabel, RadioGroupLegend, RadioGroupRadio, RadioGroupRoot } from "#ui/radio-group"
+import { RadioGroup } from "#ui/radio-group"
 
 const RadioGroupDescriptionsMessage = UiSchema.TaggedEnum({ PickedNotify: { value: Schema.String } })
 
@@ -26,16 +25,16 @@ export const RadioGroupDescriptions = Html.component({
       props: { value: model.notify, items: options.map(({ value }) => ({ value })) },
       onEmit: { Picked: ({ value }) => RadioGroupDescriptionsMessage.PickedNotify({ value }) },
       view: (radioGroup) =>
-        RadioGroupRoot(h, radioGroup).attr("aria-labelledby", "radio-group-notify")
+        radioGroup.root(h.div).attr("aria-labelledby", "radio-group-notify")
           .children(
-            RadioGroupLegend(h).attr("id", "radio-group-notify").children("Notify me about"),
+            radioGroup.legend(h.div).attr("id", "radio-group-notify").children("Notify me about"),
             options.map(({ description, label, value }) =>
               h.div.class("flex max-w-xs items-start gap-2.5").children(
-                RadioGroupRadio(h, radioGroup, { value })
+                radioGroup.radio({ element: h.button, value })
                   .attrs({ id: `radio-group-notify-${value}`, "aria-describedby": `radio-group-notify-${value}-description` })
-                  .children(RadioGroupIndicator(h, radioGroup, { value })),
+                  .children(radioGroup.indicator({ element: h.span, value })),
                 h.div.class("grid gap-1").children(
-                  RadioGroupLabel(h, { class: "font-medium" }).attr("for", `radio-group-notify-${value}`).children(label),
+                  radioGroup.label(h.label.class("font-medium")).attr("for", `radio-group-notify-${value}`).children(label),
                   h.p
                     .class("text-[13px] text-muted-foreground")
                     .attr("id", `radio-group-notify-${value}-description`)

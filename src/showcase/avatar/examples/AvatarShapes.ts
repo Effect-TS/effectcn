@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Avatar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { AvatarFallback, AvatarImage, AvatarRoot } from "#ui/avatar"
+import { Avatar } from "#ui/avatar"
 
 const shapes = ["circle", "rounded", "square"] as const
 
@@ -19,17 +18,18 @@ export const AvatarShapes = Html.component({
           h.div.class("flex items-center gap-2.5").children(
             Avatar(h, {
               key: `image-${shape}`,
-              props: { src: "/avatars/linus.svg" },
+              props: { src: "/avatars/linus.svg", shape, size: "lg" },
               view: (avatar) =>
-                AvatarRoot(h, avatar, { shape, size: "lg" }).children(
-                  AvatarImage(h, avatar, { alt: "Linus Vik" }),
-                  AvatarFallback(h, avatar)?.children("LV")
+                avatar.root(h.span).children(
+                  avatar.image(h.img.attr("alt", "Linus Vik")),
+                  avatar.fallback(h.span)?.children("LV")
                 )
             }),
             Avatar(h, {
               key: `initials-${shape}`,
+              props: { shape, size: "lg" },
               view: (avatar) =>
-                AvatarRoot(h, avatar, { shape, size: "lg" }).children(AvatarFallback(h, avatar)?.children("LV"))
+                avatar.root(h.span).children(avatar.fallback(h.span)?.children("LV"))
             })
           ),
           h.p.class("m-0 text-xs text-muted-foreground").children(shape)

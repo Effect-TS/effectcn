@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuChevron, MenuLabel, MenuPopup, MenuPositioner, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuTrigger } from "#ui/menu"
+import { Menu } from "#ui/menu"
 
 const MenuRadioItemsMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: {},
@@ -55,18 +54,18 @@ export const MenuRadioItems = Html.component({
         },
         view: (menu) => {
           const radioItem = ({ label, value }: { readonly value: string; readonly label: string }) =>
-            MenuRadioItem(h, menu, { value }).children(label)
+            menu.radioItem({ element: h.div, value }).children(label)
           return h.div.children(
-            MenuTrigger(h, menu).children("Sort", MenuChevron(h)),
-            MenuPositioner(h, menu).children(
-              MenuPopup(h, menu).children(
-                MenuLabel(h, menu, { group: "field" }).children("Sort by"),
-                MenuRadioGroup(h, menu, { label: "Sort by" }).children(
+            menu.trigger({ element: h.button }).children("Sort", menu.chevron(h.span)),
+            menu.positioner(h.div).children(
+              menu.popup(h.div).children(
+                menu.groupLabel({ element: h.div, group: "field" }).children("Sort by"),
+                menu.radioGroup(h.div.attr("aria-label", "Sort by")).children(
                   fields.map(radioItem)
                 ),
-                MenuSeparator(h, menu),
-                MenuLabel(h, menu, { group: "order" }).children("Order"),
-                MenuRadioGroup(h, menu, { label: "Order" }).children(
+                menu.separator(h.div),
+                menu.groupLabel({ element: h.div, group: "order" }).children("Order"),
+                menu.radioGroup(h.div.attr("aria-label", "Order")).children(
                   orders.map(radioItem)
                 )
               )

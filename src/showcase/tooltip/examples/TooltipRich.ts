@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Tooltip } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { TooltipPopup, TooltipPositioner } from "#ui/tooltip"
+import { Tooltip } from "#ui/tooltip"
 
 const TooltipRichMessage = UiSchema.TaggedEnum({
   RequestedOpenTooltip: {},
@@ -26,7 +25,7 @@ export const TooltipRich = Html.component({
       "Usage this month: 82% of quota ",
       Tooltip(h, {
         // The pointer can move onto the popup, so its text can be selected. closeDelay gives it time to get there.
-        props: { open: model.open, side: "bottom", align: "start", sideOffset: 8, delay: 150, closeDelay: 150 },
+        props: { open: model.open, side: "bottom", align: "start", sideOffset: 8, delay: 150, closeDelay: 150, variant: "rich" },
         onEmit: {
           RequestedOpen: () => TooltipRichMessage.RequestedOpenTooltip(),
           RequestedClose: () => TooltipRichMessage.RequestedCloseTooltip()
@@ -39,8 +38,8 @@ export const TooltipRich = Html.component({
                   "transition-colors duration-150 hover:bg-accent hover:text-foreground"
               )
               .attr("aria-label", "How quota is counted")).children("?"),
-            TooltipPositioner(h, tooltip).children(
-              TooltipPopup(h, tooltip, { variant: "rich" }).children(
+            tooltip.positioner(h.div).children(
+              tooltip.popup(h.div).children(
                 h.strong.class("text-[13px]").children("How quota is counted"),
                 h.span.class("text-muted-foreground").children("Every request that reaches your project counts once, cached responses included."),
                 h.dl.class("m-0 mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 border-t pt-2 tabular-nums").children(

@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { PreviewCard } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { PreviewCardLink, PreviewCardMeta, PreviewCardPopup, PreviewCardPositioner } from "#ui/preview-card"
+import { PreviewCard } from "#ui/preview-card"
 
 const PreviewCardUserMessage = UiSchema.TaggedEnum({
   RequestedOpenPreviewCard: {},
@@ -34,12 +33,12 @@ export const PreviewCardUser = Html.component({
         h.div(
           h.p.class("m-0 max-w-sm text-sm leading-relaxed text-muted-foreground").children(
             "Reviewed by ",
-            PreviewCardLink(h, previewCard, { href: "https://github.com/effect-ts", delay: 300 }).children("@effect-ts"),
+            previewCard.trigger({ element: h.a.attr("href", "https://github.com/effect-ts"), delay: 300 }).children("@effect-ts"),
             " two days ago."
           ),
           previewCard.portal(h.div)?.children(
-            PreviewCardPositioner(h, previewCard).children(
-              PreviewCardPopup(h, previewCard).children(
+            previewCard.positioner(h.div).children(
+              previewCard.popup(h.div).children(
                 h.div.class("mb-1 flex items-start justify-between").children(
                   h.span
                     .class("grid size-11 place-items-center rounded-full bg-brand text-lg font-semibold text-brand-foreground")
@@ -51,9 +50,9 @@ export const PreviewCardUser = Html.component({
                     .children(model.following ? "Following" : "Follow")
                 ),
                 h.strong.class("text-sm").children("Effect"),
-                PreviewCardMeta(h).children("@effect-ts"),
+                previewCard.meta(h.span).children("@effect-ts"),
                 h.p("The missing standard library for TypeScript: typed errors, concurrency and resources."),
-                PreviewCardMeta(h).children(
+                previewCard.meta(h.span).children(
                   h.strong.class("text-foreground").children(model.following ? "12 401" : "12 400"),
                   " followers · joined March 2021"
                 )

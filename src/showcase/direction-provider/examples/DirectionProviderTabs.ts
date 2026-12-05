@@ -1,9 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DirectionProvider, DirectionProviderDirection, Tabs } from "@effect/ui-kit"
+import { DirectionProviderDirection, Tabs } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { DirectionRegion } from "#ui/direction-provider"
+import { DirectionProvider } from "#ui/direction-provider"
 
 const DirectionProviderTabsMessage = UiSchema.TaggedEnum({
   PressedDirection: { direction: DirectionProviderDirection },
@@ -51,7 +51,7 @@ export const DirectionProviderTabs = Html.component({
       DirectionProvider(h, {
         props: { direction: model.direction },
         view: (directionProvider) =>
-          DirectionRegion(h, directionProvider, { class: "rounded-lg border p-3" }).children(
+          directionProvider.region(h.div.class("rounded-lg border p-3")).children(
             Tabs(h, {
               props: { value: model.tab, tabs: sections.map((value) => ({ value })) },
               onEmit: { Selected: ({ value }) => DirectionProviderTabsMessage.SelectedTab({ value }) },

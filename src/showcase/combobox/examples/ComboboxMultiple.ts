@@ -1,21 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Combobox } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  ComboboxChip,
-  ComboboxChipRemove,
-  ComboboxChips,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxPositioner
-} from "#ui/combobox"
+import { Combobox } from "#ui/combobox"
 
 const labels = [
   { value: "bug", label: "Bug" },
@@ -71,27 +57,27 @@ export const ComboboxMultiple = Html.component({
       },
       view: (combobox) =>
         h.div.class("flex flex-col").children(
-          ComboboxLabel(h, combobox).children("Labels"),
-          ComboboxInputGroup(h, combobox).children(
+          combobox.label(h.div).children("Labels"),
+          combobox.inputGroup(h.div).children(
             // Backspace in the empty input removes the last chip, and ArrowLeft moves onto the chips.
-            ComboboxChips(h, combobox).children(
+            combobox.chips(h.div).children(
               combobox.selectedItems.map(({ label, value }) =>
-                ComboboxChip(h, combobox, { value }).children(
+                combobox.chip({ element: h.div, value }).children(
                   label,
-                  ComboboxChipRemove(h, combobox, { value, label: `Remove ${label}` })
+                  combobox.chipRemove({ element: h.button.attr("aria-label", `Remove ${label}`), value })
                 )
               ),
-              ComboboxInput(h, combobox).attr("placeholder", model.labels.length === 0 ? "Add labels" : undefined)
+              combobox.input(h.input).attr("placeholder", model.labels.length === 0 ? "Add labels" : undefined)
             )
           ),
-          ComboboxPositioner(h, combobox).children(
-            ComboboxPopup(h, combobox).children(
-              ComboboxEmpty(h, combobox).children("No labels found."),
-              ComboboxList(h, combobox).children(
+          combobox.positioner(h.div).children(
+            combobox.popup(h.div).children(
+              combobox.empty(h.div).children("No labels found."),
+              combobox.list(h.div).children(
                 combobox.items.map(({ label, value }) =>
-                  ComboboxItem(h, combobox, { value }).children(
+                  combobox.item({ element: h.div, value }).children(
                     label,
-                    ComboboxItemIndicator(h, combobox, { value })
+                    combobox.itemIndicator({ element: h.span, value })
                   )
                 )
               )

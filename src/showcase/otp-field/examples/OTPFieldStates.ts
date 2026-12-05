@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { OTPField } from "@effect/ui-kit"
 import { Redacted, Schema } from "effect"
-import { OTPFieldInput, OTPFieldRoot } from "#ui/otp-field"
+import { OTPField } from "#ui/otp-field"
 
 const states = [
   { key: "disabled", label: "Disabled", props: { disabled: true } },
@@ -26,9 +25,9 @@ export const OTPFieldStates = Html.component({
             props: { ...props, value: model.code, length: 4 },
             onEmit: { Updated: () => undefined, Completed: () => undefined, Rejected: () => undefined },
             view: (otpField) =>
-              OTPFieldRoot(h, otpField).attr("aria-labelledby", `otp-${key}-label`).children(
+              otpField.root(h.div).attr("aria-labelledby", `otp-${key}-label`).children(
                 Array.from({ length: otpField.length }, (_, index) =>
-                  OTPFieldInput(h, otpField, { index }))
+                  otpField.input({ element: h.input, index }))
               )
           })
         )

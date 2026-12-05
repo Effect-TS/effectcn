@@ -1,17 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { AlertDialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button, buttonVariants } from "#ui/button"
-import {
-  AlertDialogBackdrop,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogPopup,
-  AlertDialogTitle,
-  AlertDialogViewport
-} from "#ui/alert-dialog"
+import { AlertDialog } from "#ui/alert-dialog"
 
 const AlertDialogTypeToConfirmMessage = UiSchema.TaggedEnum({
   RequestedOpenAlertDialog: {},
@@ -55,15 +46,15 @@ export const AlertDialogTypeToConfirm = Html.component({
           ),
           h.p.class("m-0 text-xs text-muted-foreground tabular-nums").children(model.transferred ? "Ownership transferred" : `You own ${workspace}`),
           alertDialog.portal(h.div)?.children(
-            AlertDialogBackdrop(h, alertDialog),
-            AlertDialogViewport(h, alertDialog).children(
-              AlertDialogPopup(h, alertDialog).children(
+            alertDialog.backdrop(h.div),
+            alertDialog.viewport(h.div).children(
+              alertDialog.popup(h.div).children(
                 h.form.class("flex flex-col gap-4")
                   .on("submit", AlertDialogTypeToConfirmMessage.SubmittedConfirmation())
                   .children(
-                    AlertDialogHeader(h).children(
-                      AlertDialogTitle(h, alertDialog).children("Transfer this workspace?"),
-                      AlertDialogDescription(h, alertDialog).children(
+                    alertDialog.header(h.div).children(
+                      alertDialog.title(h.h2).children("Transfer this workspace?"),
+                      alertDialog.description(h.p).children(
                         "The new owner can remove you. Type ",
                         h.code(workspace),
                         " to confirm."
@@ -75,7 +66,7 @@ export const AlertDialogTypeToConfirm = Html.component({
                         .value(model.typed)
                         .on("input", ({ value }) => AlertDialogTypeToConfirmMessage.UpdatedConfirmation({ value }))
                     ),
-                    AlertDialogFooter(h).children(
+                    alertDialog.footer(h.div).children(
                       alertDialog.close(h.button.class(buttonVariants({ variant: "outline" }))).children("Cancel"),
                       Button(h, { variant: "destructive", props: { type: "submit", disabled: model.typed !== workspace } })
                         .children("Transfer")

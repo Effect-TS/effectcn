@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DateField } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import { DateFieldInput } from "#ui/date-field"
+import { DateField } from "#ui/date-field"
 
 const DateFieldSizesMessage = UiSchema.TaggedEnum({
   CommittedDateField: { date: Schema.NullOr(Schema.DateTimeUtc) }
@@ -24,11 +23,11 @@ export const DateFieldSizes = Html.component({
       ...sizes.map((size) =>
         DateField(h, {
           key: size,
-          props: { value: model.date, locale: "en-US" },
+          props: { value: model.date, locale: "en-US", size },
           onEmit: {
             Committed: ({ date }) => DateFieldSizesMessage.CommittedDateField({ date })
           },
-          view: (dateField) => DateFieldInput(h, dateField, { size }).attr("aria-label", `Date, ${size}`)
+          view: (dateField) => dateField.input(h.input).attr("aria-label", `Date, ${size}`)
         })
       )
     )

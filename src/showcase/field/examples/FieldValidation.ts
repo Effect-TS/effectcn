@@ -1,8 +1,8 @@
 import { UiSchema, Validation } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, fieldValidationProps } from "@effect/ui-kit"
+import { fieldValidationProps } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FieldDescription, FieldError, FieldLabel, FieldRoot } from "#ui/field"
+import { Field } from "#ui/field"
 import { Input } from "#ui/input"
 
 const EmailValidation = Validation.make({
@@ -33,18 +33,18 @@ export const FieldValidation = Html.component({
       Field(h, {
         props: { ...fieldValidationProps(email), described: true },
         view: (field) =>
-          FieldRoot(h, field).children(
-            FieldLabel(h, field).children("Work email"),
+          field.root(h.div).children(
+            field.label(h.label).children("Work email"),
             Input(h, {
               element: field.control(h.input),
               props: { value: email.value },
               onUpdate: ({ value }) => FieldValidationMessage.UpdatedEmail({ value })
             }).attrs({ type: "email", name: "email", placeholder: "ada@example.com" }),
-            FieldDescription(h, field).children(
+            field.description(h.p).children(
               field.valid ? "This address can receive invoices." : "The result shows once you start typing."
             ),
             // `error` is undefined unless the field is invalid and enabled.
-            FieldError(h, field)?.children(
+            field.error(h.div)?.children(
               email._tag === "Invalid" ? email.errors[0] : null
             )
           )

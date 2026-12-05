@@ -1,8 +1,8 @@
 import { UiSchema, Validation } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, fieldValidationProps } from "@effect/ui-kit"
+import { fieldValidationProps } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FieldDescription, FieldError, FieldLabel, FieldRoot } from "#ui/field"
+import { Field } from "#ui/field"
 import { Input } from "#ui/input"
 
 const ProjectValidation = Validation.make({
@@ -34,8 +34,8 @@ export const FieldRequired = Html.component({
       Field(h, {
         props: { ...fieldValidationProps(name), described: true },
         view: (field) =>
-          FieldRoot(h, field).children(
-            FieldLabel(h, field).children(
+          field.root(h.div).children(
+            field.label(h.label).children(
               "Project name",
               name.required ? h.span.class("ml-0.5 text-destructive").attr("aria-hidden", "true").children("*") : null
             ),
@@ -47,10 +47,10 @@ export const FieldRequired = Html.component({
             })
               .attrs({ name: "project", "aria-required": "true" })
               .on("blur", FieldRequiredMessage.BlurredName()),
-            FieldDescription(h, field).children(
+            field.description(h.p).children(
               "3 to 24 characters. Checked when you leave the field."
             ),
-            FieldError(h, field)?.children(
+            field.error(h.div)?.children(
               name._tag === "Invalid" ? name.errors[0] : null
             )
           )

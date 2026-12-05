@@ -70,9 +70,12 @@ export const showcase: Showcase = {
       name: "indicator",
       description: "indicator({ element: h.span, value, keepMounted? }): undefined while its radio is unchecked and not leaving."
     },
+    { name: "legend", description: "Any element for the group's name. Give it an id and point the root's aria-labelledby at it." },
+    { name: "label", description: "A <label> for one radio, around it or beside it with for. It dims with a disabled radio inside it." },
     { name: "value, disabled, readOnly, required, invalid", description: "The group's state, for markup that depends on it." }
   ],
   props: [
+    { name: "orientation", type: "\"vertical\" | \"horizontal\"", description: "Stacks the radios, or lays them out in a wrapping row. The arrow keys work the same in both." },
     { name: "value", type: "string | null", description: "The picked radio's value, or null when none is. Required." },
     {
       name: "items",

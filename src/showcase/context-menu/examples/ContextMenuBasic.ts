@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ContextMenu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ContextMenuItem, ContextMenuPopup, ContextMenuPositioner, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from "#ui/context-menu"
+import { ContextMenu } from "#ui/context-menu"
 
 const ContextMenuBasicMessage = UiSchema.TaggedEnum({
   RequestedOpenContextMenu: {},
@@ -49,18 +48,18 @@ export const ContextMenuBasic = Html.component({
       },
       view: (contextMenu) => {
         const item = ({ label, shortcut, value }: { readonly value: string; readonly label: string; readonly shortcut: string }) =>
-          ContextMenuItem(h, contextMenu, { value }).children(
+          contextMenu.item({ element: h.div, value }).children(
             label,
-            ContextMenuShortcut(h).children(shortcut)
+            contextMenu.shortcut(h.span).children(shortcut)
           )
         return h.div.class("flex flex-col items-center gap-4").children(
-          ContextMenuTrigger(h, contextMenu, { class: area }).children(
+          contextMenu.trigger(h.div.class(area)).children(
             model.picked === null ? "Right click here" : `Picked ${model.picked}`
           ),
-          ContextMenuPositioner(h, contextMenu).children(
-            ContextMenuPopup(h, contextMenu).children(
+          contextMenu.positioner(h.div).children(
+            contextMenu.popup(h.div).children(
               navigation.map(item),
-              ContextMenuSeparator(h, contextMenu),
+              contextMenu.separator(h.div),
               page.map(item)
             )
           )

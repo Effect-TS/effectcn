@@ -1,19 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Combobox } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxPositioner,
-  ComboboxTrigger
-} from "#ui/combobox"
+import { Combobox } from "#ui/combobox"
 
 const plans = [
   { value: "hobby", label: "Hobby" },
@@ -79,19 +67,19 @@ export const ComboboxDisabled = Html.component({
           },
           view: (combobox) =>
             h.div.class("flex flex-col").children(
-              ComboboxLabel(h, combobox).children(label),
-              ComboboxInputGroup(h, combobox, { class: "w-44" }).children(
-                ComboboxInput(h, combobox).attr("placeholder", "Select a plan"),
-                ComboboxTrigger(h, combobox)
+              combobox.label(h.div).children(label),
+              combobox.inputGroup(h.div.class("w-44")).children(
+                combobox.input(h.input).attr("placeholder", "Select a plan"),
+                combobox.trigger(h.button).children(combobox.icon(h.span))
               ),
-              ComboboxPositioner(h, combobox).children(
-                ComboboxPopup(h, combobox).children(
-                  ComboboxEmpty(h, combobox).children("No plan found."),
-                  ComboboxList(h, combobox).children(
+              combobox.positioner(h.div).children(
+                combobox.popup(h.div).children(
+                  combobox.empty(h.div).children("No plan found."),
+                  combobox.list(h.div).children(
                     combobox.items.map(({ label, value }) =>
-                      ComboboxItem(h, combobox, { value }).children(
+                      combobox.item({ element: h.div, value }).children(
                         label,
-                        ComboboxItemIndicator(h, combobox, { value })
+                        combobox.itemIndicator({ element: h.span, value })
                       )
                     )
                   )

@@ -39,14 +39,14 @@ export const showcase: Showcase = {
     {
       id: "sizes",
       title: "Sizes",
-      description: "Five sizes from the root's size option.",
+      description: "Five sizes from the size prop.",
       code: avatarSizesCode,
       render: (h) => AvatarSizes(h, {})
     },
     {
       id: "shapes",
       title: "Shapes",
-      description: "The image and the fallback inherit the root's radius, set by the shape option.",
+      description: "The image and the fallback inherit the root's radius, set by the shape prop.",
       code: avatarShapesCode,
       render: (h) => AvatarShapes(h, {})
     },
@@ -60,7 +60,7 @@ export const showcase: Showcase = {
     {
       id: "status",
       title: "With a status dot",
-      description: "AvatarStatus is an extra element in the root, coloured by its status.",
+      description: "The status part is an extra element in the root, coloured by its status.",
       code: avatarPresenceCode,
       render: (h) => AvatarPresence(h, {})
     },
@@ -76,9 +76,13 @@ export const showcase: Showcase = {
     { name: "root", description: "The <span> that holds the image and the fallback." },
     { name: "image", description: "The <img>, returned once the current source has loaded and undefined before." },
     { name: "fallback", description: "The <span> returned after the delay while the image isn't loaded, undefined otherwise." },
+    { name: "status", description: "A <span> dot on the avatar's corner: avatar.status(h.span, \"online\" | \"away\" | \"offline\")." },
     { name: "imageLoadingStatus", description: "\"loading\", \"loaded\" or \"error\", for markup that depends on it." }
   ],
   props: [
+    { name: "size", type: "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"", description: "The root's size. \"md\" by default." },
+    { name: "shape", type: "\"circle\" | \"rounded\" | \"square\"", description: "The root's corners. \"circle\" by default." },
+    { name: "variant", type: "\"default\" | \"brand\"", description: "The fallback's colours." },
     { name: "src", type: "string", description: "The picture. Without a src or a srcSet the status is \"error\" at once." },
     { name: "srcSet, sizes", type: "string", description: "As the <img> attributes of the same names." },
     { name: "crossOrigin", type: "\"anonymous\" | \"use-credentials\"", description: "The request's CORS mode." },

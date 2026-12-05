@@ -47,6 +47,7 @@ export const showcase: Showcase = {
     }
   ],
   parts: [
+    { name: "region", description: "Any element the direction applies to: sets dir on it, so the browser lays the text out the same way." },
     { name: "direction", description: "\"ltr\" or \"rtl\": the provider's direction, for markup that depends on it, such as a dir attribute." }
   ],
   props: [

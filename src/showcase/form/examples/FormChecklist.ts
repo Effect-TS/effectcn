@@ -1,10 +1,10 @@
 import { UiSchema, Validation } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, fieldValidationProps, Form } from "@effect/ui-kit"
+import { fieldValidationProps } from "@effect/ui-kit"
 import { Equal, Option, Redacted, Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { FieldError, FieldLabel, FieldRoot } from "#ui/field"
-import { FormActions, FormRoot, FormStatus } from "#ui/form"
+import { Field } from "#ui/field"
+import { Form } from "#ui/form"
 import { Input } from "#ui/input"
 
 const Secret = Schema.Redacted(Schema.String)
@@ -56,13 +56,13 @@ export const FormChecklist = Html.component({
     return Form(h, {
       onEmit: () => FormChecklistMessage.SubmittedForm(),
       view: (form) =>
-        FormRoot(h, form).children(
+        form.root(h.form).children(
           Field(h, {
             key: "password",
             props: { ...fieldValidationProps(fields.password), described: true },
             view: (field) =>
-              FieldRoot(h, field).children(
-                FieldLabel(h, field).children("New password"),
+              field.root(h.div).children(
+                field.label(h.label).children("New password"),
                 Input(h, {
                   element: field.control(h.input),
                   props: { value: Redacted.value(fields.password.value) },
@@ -80,7 +80,7 @@ export const FormChecklist = Html.component({
                       .children(message)
                   )
                 ),
-                FieldError(h, field)?.children(
+                field.error(h.div)?.children(
                   fields.password._tag === "Invalid" && fields.password.empty ? fields.password.errors[0] : null
                 )
               )
@@ -89,23 +89,23 @@ export const FormChecklist = Html.component({
             key: "confirm",
             props: fieldValidationProps(fields.confirm),
             view: (field) =>
-              FieldRoot(h, field).children(
-                FieldLabel(h, field).children("Confirm password"),
+              field.root(h.div).children(
+                field.label(h.label).children("Confirm password"),
                 Input(h, {
                   element: field.control(h.input),
                   props: { value: Redacted.value(fields.confirm.value) },
                   onUpdate: ({ value }) =>
                     FormChecklistMessage.UpdatedSecret({ name: "confirm", value: Redacted.make(value) })
                 }).attrs({ type: "password", autocomplete: "new-password" }),
-                FieldError(h, field)?.children(
+                field.error(h.div)?.children(
                   fields.confirm._tag === "Invalid" ? fields.confirm.errors[0] : null
                 )
               )
           }),
-          FormActions(h).children(
+          form.actions(h.div).children(
             h.button.class(buttonVariants()).attr("type", "submit").children("Change password"),
             model.changed
-              ? FormStatus(h).children("Password changed")
+              ? form.status(h.span).children("Password changed")
               : null
           )
         )

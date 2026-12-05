@@ -1,17 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Combobox } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  ComboboxButton,
-  ComboboxEmpty,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxPositioner,
-  ComboboxSearchInput
-} from "#ui/combobox"
+import { Combobox, ComboboxSearchIcon } from "#ui/combobox"
 
 const assignees = [
   { value: "ada", label: "Ada Lovelace" },
@@ -72,16 +62,22 @@ export const ComboboxPopupInput = Html.component({
       },
       view: (combobox) =>
         h.div.children(
-          ComboboxButton(h, combobox).attr("aria-label", "Assignee"),
-          ComboboxPositioner(h, combobox).children(
-            ComboboxPopup(h, combobox).children(
-              ComboboxSearchInput(h, combobox, { placeholder: "Search people" }),
-              ComboboxEmpty(h, combobox).children("No one found."),
-              ComboboxList(h, combobox).children(
+          combobox.trigger(h.button).attr("aria-label", "Assignee").children(
+            combobox.value(h.span),
+            combobox.icon(h.span)
+          ),
+          combobox.positioner(h.div).children(
+            combobox.popup(h.div).children(
+              combobox.search(h.div).children(
+                ComboboxSearchIcon(h),
+                combobox.input(h.input).attrs({ placeholder: "Search people", "aria-label": "Search people" })
+              ),
+              combobox.empty(h.div).children("No one found."),
+              combobox.list(h.div).children(
                 combobox.items.map(({ label, value }) =>
-                  ComboboxItem(h, combobox, { value }).children(
+                  combobox.item({ element: h.div, value }).children(
                     label,
-                    ComboboxItemIndicator(h, combobox, { value })
+                    combobox.itemIndicator({ element: h.span, value })
                   )
                 )
               )

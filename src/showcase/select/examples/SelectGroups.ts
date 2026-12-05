@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Select } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { SelectGroup, SelectGroupLabel, SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectPopup, SelectPositioner, SelectSeparator, SelectTrigger, SelectValue } from "#ui/select"
+import { Select } from "#ui/select"
 
 const regions = [
   {
@@ -72,20 +71,20 @@ export const SelectGroups = Html.component({
       },
       view: (select) =>
         h.div.children(
-          SelectTrigger(h, select, { class: "w-64" }).attr("aria-label", "Timezone").children(
-              SelectValue(h, select),
-              SelectIcon(h, select)
-            ),
-          SelectPositioner(h, select).children(
-            SelectPopup(h, select).children(
+          select.trigger(h.button.class("w-64")).attr("aria-label", "Timezone").children(
+            select.value(h.span),
+            select.icon(h.span)
+          ),
+          select.positioner(h.div).children(
+            select.popup(h.div).children(
               regions.flatMap((region, index) => [
-                index > 0 && SelectSeparator(h, select, { key: `separator-${region.key}` }),
-                SelectGroup(h, select, { group: region.key }).children(
-                  SelectGroupLabel(h, select, { group: region.key }).children(region.label),
+                index > 0 && select.separator(h.div.key(`separator-${region.key}`)),
+                select.group({ element: h.div.key(region.key), group: region.key }).children(
+                  select.groupLabel({ element: h.div, group: region.key }).children(region.label),
                   region.zones.map(({ label, value }) =>
-                    SelectItem(h, select, { value }).children(
-                      SelectItemText(h, select).children(label),
-                      SelectItemIndicator(h, select, { value })
+                    select.item({ element: h.div, value }).children(
+                      select.itemText(h.div).children(label),
+                      select.itemIndicator({ element: h.span, value })
                     )
                   )
                 )

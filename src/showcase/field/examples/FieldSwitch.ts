@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, Switch } from "@effect/ui-kit"
+import { Switch } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FieldContent, FieldDescription, FieldLabel, FieldRoot } from "#ui/field"
+import { Field } from "#ui/field"
 
 const settings = [
   { name: "mentions", label: "Mentions", description: "Email me when someone mentions me." },
@@ -27,12 +27,12 @@ export const FieldSwitch = Html.component({
       settings.map(({ description, label, name }) =>
         Field(h, {
           key: name,
-          props: { described: true },
+          props: { described: true, orientation: "horizontal" },
           view: (field) =>
-            FieldRoot(h, field, { orientation: "horizontal" }).children(
-              FieldContent(h).children(
-                FieldLabel(h, field).children(label),
-                FieldDescription(h, field).children(description)
+            field.root(h.div).children(
+              field.content(h.div).children(
+                field.label(h.label).children(label),
+                field.description(h.p).children(description)
               ),
               Switch(h, {
                 props: { checked: model[name], name, disabled: field.disabled },

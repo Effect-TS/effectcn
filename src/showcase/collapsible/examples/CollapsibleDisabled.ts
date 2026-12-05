@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Collapsible } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { CollapsiblePanel, CollapsibleRoot, CollapsibleTrigger } from "#ui/collapsible"
+import { Collapsible } from "#ui/collapsible"
 
 const CollapsibleDisabledMessage = UiSchema.TaggedEnum({
   ToggledCollapsible: { open: Schema.Boolean },
@@ -29,9 +28,9 @@ export const CollapsibleDisabled = Html.component({
           Settled: () => undefined
         },
         view: (collapsible) =>
-          CollapsibleRoot(h, collapsible).children(
-            CollapsibleTrigger(h, collapsible).children("Billing address"),
-            CollapsiblePanel(h, collapsible)?.children(
+          collapsible.root(h.div).children(
+            collapsible.trigger(h.button).children("Billing address"),
+            collapsible.panel(h.div)?.children(
               h.p.class("m-0 px-2.5 pt-1 pb-2.5 text-[13px] text-muted-foreground").children(
                 "Storgata 1, 0155 Oslo, Norway"
               )

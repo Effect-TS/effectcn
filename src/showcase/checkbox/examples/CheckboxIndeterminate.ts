@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Checkbox } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CheckboxIndicator, CheckboxLabel, CheckboxRoot } from "#ui/checkbox"
+import { Checkbox } from "#ui/checkbox"
 
 const CheckboxIndeterminateMessage = UiSchema.TaggedEnum({
   ToggledAll: { checked: Schema.Boolean },
@@ -36,8 +35,8 @@ export const CheckboxIndeterminate = Html.component({
         props: { checked: all, indeterminate: some },
         onEmit: { Toggled: ({ checked }) => CheckboxIndeterminateMessage.ToggledAll({ checked }) },
         view: (checkbox) =>
-          CheckboxLabel(h).children(
-            CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox)),
+          checkbox.label(h.label).children(
+            checkbox.root(h.button).children(checkbox.indicator(h.span)),
             "Select all files"
           )
       }),
@@ -50,8 +49,8 @@ export const CheckboxIndeterminate = Html.component({
               Toggled: ({ checked }) => CheckboxIndeterminateMessage.ToggledFile({ file, checked })
             },
             view: (checkbox) =>
-              CheckboxLabel(h, { class: "font-normal" }).children(
-                CheckboxRoot(h, checkbox).children(CheckboxIndicator(h, checkbox)),
+              checkbox.label(h.label.class("font-normal")).children(
+                checkbox.root(h.button).children(checkbox.indicator(h.span)),
                 file
               )
           })

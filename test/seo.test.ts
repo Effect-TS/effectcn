@@ -49,7 +49,7 @@ describe("prerender", () => {
     }
     const select = site.pages.find((page) => page.path === "/components/select")!
     expect(select.html).toContain("SelectScrollable")
-    expect(select.markdown).toContain("export const SelectTrigger")
+    expect(select.markdown).toContain("export const Select = ")
   })
 
   it("keeps the not-found page out of the index", () => {

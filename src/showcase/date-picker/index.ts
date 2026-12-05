@@ -55,8 +55,9 @@ export const showcase: Showcase = {
     }
   ],
   parts: [
+    { name: "control", description: "Any element, the relative box around the input and the trigger. In a Field, wrap it in field.focusWithin." },
     { name: "input", description: "The <input>, the DateField's typed date. The popup anchors to it." },
-    { name: "trigger", description: "The <button> that opens and closes the popup." },
+    { name: "trigger", description: "The <button> that opens and closes the popup, drawn with a calendar icon." },
     { name: "positioner", description: "A <div>, a manual popover placed next to the input." },
     { name: "popup", description: "A <div> with role=\"dialog\" inside the positioner. Give it an aria-label." },
     {
@@ -71,6 +72,7 @@ export const showcase: Showcase = {
     { name: "pattern, weekdays", description: "Values of DateField and Calendar." }
   ],
   props: [
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\"", description: "The input's height and text size, as DateField's." },
     { name: "value", type: "DateTime | null", description: "The date, or null for none." },
     { name: "open", type: "boolean", description: "Whether the popup shows. Required and controlled." },
     { name: "month", type: "DateTime", description: "Any date in the first month the calendar shows." },

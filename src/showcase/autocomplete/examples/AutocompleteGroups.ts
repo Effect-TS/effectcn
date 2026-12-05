@@ -1,19 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Autocomplete } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  AutocompleteClear,
-  AutocompleteEmpty,
-  AutocompleteGroup,
-  AutocompleteGroupLabel,
-  AutocompleteInput,
-  AutocompleteInputGroup,
-  AutocompleteItem,
-  AutocompleteList,
-  AutocompletePopup,
-  AutocompletePositioner
-} from "#ui/autocomplete"
+import { Autocomplete } from "#ui/autocomplete"
 
 const groupNames: Record<string, string> = {
   recent: "Recent searches",
@@ -63,21 +51,21 @@ export const AutocompleteGroups = Html.component({
       },
       view: (autocomplete) =>
         h.div.children(
-          AutocompleteInputGroup(h, autocomplete).children(
-            AutocompleteInput(h, autocomplete).attrs({ placeholder: "Search the docs", "aria-label": "Search the docs" }),
-            AutocompleteClear(h, autocomplete)
+          autocomplete.inputGroup(h.div).children(
+            autocomplete.input(h.input).attrs({ placeholder: "Search the docs", "aria-label": "Search the docs" }),
+            autocomplete.clear({ element: h.button })
           ),
-          AutocompletePositioner(h, autocomplete).children(
-            AutocompletePopup(h, autocomplete).children(
-              AutocompleteEmpty(h, autocomplete).children("No pages match."),
-              AutocompleteList(h, autocomplete).children(
+          autocomplete.positioner(h.div).children(
+            autocomplete.popup(h.div).children(
+              autocomplete.empty(h.div).children("No pages match."),
+              autocomplete.list(h.div).children(
                 autocomplete.groups.map(({ items, key = "" }) =>
-                  AutocompleteGroup(h, autocomplete, { group: key }).children(
-                      AutocompleteGroupLabel(h, autocomplete, { group: key }).children(groupNames[key] ?? key),
-                      items.map(({ label, value }) =>
-                        AutocompleteItem(h, autocomplete, { value }).children(label)
-                      )
+                  autocomplete.group({ element: h.div.key(key), group: key }).children(
+                    autocomplete.groupLabel({ element: h.div, group: key }).children(groupNames[key] ?? key),
+                    items.map(({ label, value }) =>
+                      autocomplete.item({ element: h.div, value }).children(label)
                     )
+                  )
                 )
               )
             )

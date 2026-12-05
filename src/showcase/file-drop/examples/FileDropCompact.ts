@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { FileDrop } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { FileDropButton } from "#ui/file-drop"
+import { FileDrop } from "#ui/file-drop"
 
 const FileDropCompactMessage = UiSchema.TaggedEnum({
   PickedFile: { name: Schema.String },
@@ -43,7 +42,7 @@ export const FileDropCompact = Html.component({
       },
       view: (fileDrop) =>
         h.div.class("flex flex-wrap items-center gap-2.5").children(
-          FileDropButton(h, fileDrop).children(PaperclipIcon(h), "Attach file"),
+          fileDrop.button(h.button).children(PaperclipIcon(h), "Attach file"),
           model.name === null
             ? h.span.class("text-xs text-muted-foreground").children("No file attached")
             : h.span.class("inline-flex items-center gap-1 rounded-md bg-secondary py-0.5 ps-2.5 pe-0.5 text-[13px]")

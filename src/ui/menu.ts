@@ -1,15 +1,20 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { Menu, MenuTriggerOptions } from "@effect/ui-kit"
-import { cn } from "#lib/cn"
-import { type ButtonSize, type ButtonVariant, buttonVariants } from "#ui/button"
+import { type Component, View } from "@effect/ui"
+import { Html } from "@effect/ui/html"
+import { Menu as KitMenu, MenuEvents, MenuProps as KitMenuProps } from "@effect/ui-kit"
+import { Schema } from "effect"
+import { cn, layout, styled } from "#lib/cn"
+import { buttonVariants } from "#ui/button"
 
-/** What a `Menu`'s `view` closure receives. A `ContextMenu`'s parts fit the item helpers too. */
-export type MenuParts = Component.Headless.Parts<typeof Menu>
+const MenuVariant = Schema.Literals(["default", "outline", "secondary", "ghost", "destructive", "link", "menubar"])
+const MenuSize = Schema.Literals(["sm", "default", "lg", "icon", "icon-sm"])
 
-interface ClassOption {
-  readonly class?: string | undefined
-}
+/** The kit's Menu props, and the trigger's `variant` and `size`. */
+const MenuProps = Schema.Struct({
+  ...KitMenuProps.fields,
+  variant: Schema.optional(MenuVariant),
+  size: Schema.optional(MenuSize)
+})
+export type MenuProps = typeof MenuProps.Type
 
 const popup =
   "max-h-[var(--available-height)] max-w-[min(320px,var(--available-width))] min-w-[200px] origin-[var(--transform-origin)] " +
@@ -25,11 +30,10 @@ const item =
   "data-[popup-open]:bg-accent data-[disabled]:opacity-45 " +
   "[&_svg]:size-[15px] [&_svg]:shrink-0 [&_svg]:text-muted-foreground"
 
-const itemVariants = {
-  default: "",
-  destructive:
-    "text-destructive data-[highlighted]:bg-destructive/10 data-[highlighted]:text-destructive [&_svg]:text-destructive"
-} as const
+// An item with `data-variant="destructive"` or `data-inset`.
+const destructive =
+  "data-[variant=destructive]:text-destructive data-[variant=destructive]:data-[highlighted]:bg-destructive/10 " +
+  "data-[variant=destructive]:data-[highlighted]:text-destructive data-[variant=destructive]:[&_svg]:text-destructive"
 
 const inset = "pl-[30px]"
 
@@ -46,172 +50,82 @@ const submenuArrow =
   "after:ml-auto after:size-1.5 after:-translate-x-0.5 after:rotate-45 after:border-t-[1.5px] after:border-r-[1.5px] " +
   "after:border-muted-foreground after:content-['']"
 
-export type MenuItemVariant = keyof typeof itemVariants
-
-/** The button that opens the menu. It looks like an outline `Button` unless `variant` says otherwise. */
-export const MenuTrigger = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "trigger">,
-  options: MenuTriggerOptions & ClassOption & {
-    readonly variant?: ButtonVariant | undefined
-    readonly size?: ButtonSize | undefined
-  } = {}
-) => {
-  const { class: className, size, variant = "outline", ...trigger } = options
-  return menu.trigger({
-    ...trigger,
-    element: h.button.class(buttonVariants({ variant, size, class: cn("group", className) }))
-  })
-}
-
-/** A chevron for inside a trigger. It turns while the trigger's popup is open. */
-export const MenuChevron = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.span.attr("aria-hidden", "true").class(cn(
-    "mr-0.5 ml-1 size-1.5 -translate-y-px rotate-45 border-r-[1.5px] border-b-[1.5px] border-current opacity-60",
-    "transition-[rotate,translate] duration-150 group-data-[popup-open]:translate-y-0.5 group-data-[popup-open]:rotate-[225deg]",
-    options.class
-  ))
-
-/** The popover the menu places next to its trigger. Put a `MenuPopup` inside. */
-export const MenuPositioner = <Msg>(h: Html.H<Msg>, menu: Pick<MenuParts, "positioner">, options: ClassOption = {}) =>
-  menu.positioner(h.div.class(cn("outline-none", options.class)))
-
-/** The panel with the items. */
-export const MenuPopup = <Msg>(h: Html.H<Msg>, menu: Pick<MenuParts, "popup">, options: ClassOption = {}) =>
-  menu.popup(h.div.class(cn(popup, options.class)))
-
-/** An action. `inset` lines its label up with checkbox and radio items. */
-export const MenuItem = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "item">,
-  options: ClassOption & {
-    readonly value: string
-    readonly variant?: MenuItemVariant | undefined
-    readonly inset?: boolean | undefined
-    readonly closeOnClick?: boolean | undefined
-  }
-) =>
-  menu.item({
-    element: h.div.class(
-      cn(item, itemVariants[options.variant ?? "default"], options.inset === true && inset, options.class)
-    ),
-    value: options.value,
-    closeOnClick: options.closeOnClick
-  })
-
-/** An item that is a real link. Chain `target` and `rel` on the result. */
-export const MenuLinkItem = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "linkItem">,
-  options: ClassOption & {
-    readonly value: string
-    readonly href: string
-    readonly closeOnClick?: boolean | undefined
-  }
-) =>
-  menu.linkItem({
-    element: h.a.class(cn(item, options.class)).attr("href", options.href),
-    value: options.value,
-    closeOnClick: options.closeOnClick
-  })
+const menubarTrigger = cn(
+  "flex h-7 cursor-default items-center gap-2 rounded-sm px-2.5 text-[13px] font-medium text-foreground select-none",
+  "transition-colors duration-150 hover:bg-accent hover:text-accent-foreground focus-visible:outline-offset-0",
+  "data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground",
+  "data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+  "group-data-[orientation=vertical]/menubar:w-full",
+  "group-data-[orientation=vertical]/menubar:after:ml-auto group-data-[orientation=vertical]/menubar:after:size-1.5",
+  "group-data-[orientation=vertical]/menubar:after:rotate-45 group-data-[orientation=vertical]/menubar:after:border-t-[1.5px]",
+  "group-data-[orientation=vertical]/menubar:after:border-r-[1.5px] group-data-[orientation=vertical]/menubar:after:border-muted-foreground",
+  "group-data-[orientation=vertical]/menubar:after:content-['']"
+)
 
 /**
- * An item with a tick while it is checked. The tick is drawn from `data-checked`;
- * the item is checked when its entry in the menu's `items` has `checked: true`.
+ * The kit's Menu with every part styled. It takes the same props and emits
+ * the same events, so `menu.item({ element: h.div, value })` is the finished
+ * item and a class on the element overrides the default one. A submenu is
+ * another `Menu` with `parentItem`, drawn inside the popup.
  */
-export const MenuCheckboxItem = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "checkboxItem">,
-  options: ClassOption & {
-    readonly value: string
-    readonly closeOnClick?: boolean | undefined
+export const Menu = Html.component({
+  name: "Menu",
+  props: MenuProps,
+  model: Schema.Struct({}),
+  message: MenuEvents,
+  events: MenuEvents
+}).make({
+  init: () => ({}),
+  update: ($, event) => $.emit(event),
+  parts: (p) => {
+    const { size, variant = "outline", ...props } = p.props
+    return p.child(KitMenu, {
+      props,
+      onEmit: (event) => event,
+      parts: (menu) => ({
+        ...menu,
+        /**
+         * The button that opens the menu, an outline `Button` unless `variant` says otherwise.
+         * `variant: "menubar"` draws it as a trigger of a `Menubar`.
+         */
+        trigger: styled(
+          menu.trigger,
+          variant === "menubar" ? menubarTrigger : buttonVariants({ variant, size, class: "group" })
+        ),
+        /** A chevron for inside the trigger. It turns while the popup is open. */
+        chevron: <B extends View.PartTarget<"span">>(element: B): ReturnType<B["attr"]> =>
+          layout(
+            "mr-0.5 ml-1 size-1.5 -translate-y-px rotate-45 border-r-[1.5px] border-b-[1.5px] border-current opacity-60",
+            "transition-[rotate,translate] duration-150 group-data-[popup-open]:translate-y-0.5 group-data-[popup-open]:rotate-[225deg]"
+          )(element).attr("aria-hidden", "true"),
+        positioner: styled(menu.positioner, "outline-none"),
+        popup: styled(menu.popup, popup),
+        /** An action. `data-variant="destructive"` colours it, `data-inset` lines it up with checkbox items. */
+        item: styled(menu.item, item, destructive, "data-[inset]:pl-[30px]"),
+        /** An item that is a real link. Chain `href`, `target` and `rel` on the element. */
+        linkItem: styled(menu.linkItem, item),
+        /** An item with a tick while its entry in `items` has `checked: true`. */
+        checkboxItem: styled(menu.checkboxItem, item, inset, tick),
+        /** An item with a dot while it is the checked one of its `radioGroup`. */
+        radioItem: styled(menu.radioItem, item, inset, dot),
+        /** Applied to the parent's item that opens this submenu: `menu.item({ element: submenu.submenuTrigger(h.div), value })`. */
+        submenuTrigger: styled(menu.submenuTrigger, submenuArrow),
+        groupLabel: styled(menu.groupLabel, "px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground"),
+        separator: styled(menu.separator, "-mx-1 my-1 h-px bg-border"),
+        /** A keyboard hint at the end of an item. */
+        shortcut: layout("ml-auto pl-5 text-xs tracking-wider text-muted-foreground"),
+        /** The filter's input, at the top of the popup. The menu needs a `query` prop to filter. */
+        input: styled(
+          menu.input,
+          "-mx-1 -mt-1 mb-1 block h-[34px] w-[calc(100%+0.5rem)] border-b bg-transparent px-3 outline-none",
+          "placeholder:text-muted-foreground"
+        ),
+        list: styled(menu.list, "outline-none"),
+        empty: styled(menu.empty, "px-2 py-3.5 text-center text-muted-foreground")
+      })
+    })
   }
-) =>
-  menu.checkboxItem({
-    element: h.div.class(cn(item, inset, tick, options.class)),
-    value: options.value,
-    closeOnClick: options.closeOnClick
-  })
+})
 
-/** The group around radio items. Mark the checked one with `checked: true` in the menu's `items`. */
-export const MenuRadioGroup = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "radioGroup">,
-  options: ClassOption & { readonly label?: string | undefined } = {}
-) => menu.radioGroup(h.div.class(cn(options.class)).attr("aria-label", options.label))
-
-/** An item with a dot while it is the checked one of its `MenuRadioGroup`. */
-export const MenuRadioItem = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "radioItem">,
-  options: ClassOption & { readonly value: string; readonly closeOnClick?: boolean | undefined }
-) =>
-  menu.radioItem({
-    element: h.div.class(cn(item, inset, dot, options.class)),
-    value: options.value,
-    closeOnClick: options.closeOnClick
-  })
-
-/** The parent menu's item that opens `submenu`, a `Menu` with `parentItem` drawn inside the popup. */
-export const MenuSubTrigger = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "item">,
-  submenu: Pick<MenuParts, "submenuTrigger">,
-  options: ClassOption & { readonly value: string; readonly inset?: boolean | undefined }
-) =>
-  menu.item({
-    element: submenu.submenuTrigger(
-      h.div.class(cn(item, submenuArrow, options.inset === true && inset, options.class))
-    ),
-    value: options.value
-  })
-
-/** A group of items. Give its `MenuLabel` the same `group`. */
-export const MenuGroup = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "group">,
-  options: ClassOption & { readonly group: string }
-) => menu.group({ element: h.div.class(cn(options.class)), group: options.group })
-
-/** The small heading of a group. */
-export const MenuLabel = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "groupLabel">,
-  options: ClassOption & { readonly group: string }
-) =>
-  menu.groupLabel({
-    element: h.div.class(cn("px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground", options.class)),
-    group: options.group
-  })
-
-/** A line between items. */
-export const MenuSeparator = <Msg>(h: Html.H<Msg>, menu: Pick<MenuParts, "separator">, options: ClassOption = {}) =>
-  menu.separator(h.div.class(cn("-mx-1 my-1 h-px bg-border", options.class)))
-
-/** A keyboard hint at the end of an item. */
-export const MenuShortcut = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.span.class(cn("ml-auto pl-5 text-xs tracking-wider text-muted-foreground", options.class))
-
-/** The filter's input, at the top of the popup. The menu needs a `query` prop to filter. */
-export const MenuInput = <Msg>(
-  h: Html.H<Msg>,
-  menu: Pick<MenuParts, "input">,
-  options: ClassOption & { readonly placeholder?: string | undefined; readonly label?: string | undefined } = {}
-) =>
-  menu.input(
-    h.input
-      .class(cn(
-        "-mx-1 -mt-1 mb-1 block h-[34px] w-[calc(100%+0.5rem)] border-b bg-transparent px-3 outline-none",
-        "placeholder:text-muted-foreground",
-        options.class
-      ))
-      .attrs({ placeholder: options.placeholder, "aria-label": options.label ?? options.placeholder })
-  )
-
-/** The element around the items of a filtering menu. */
-export const MenuList = <Msg>(h: Html.H<Msg>, menu: Pick<MenuParts, "list">, options: ClassOption = {}) =>
-  menu.list(h.div.class(cn("outline-none", options.class)))
-
-/** Shown while the filter matches nothing, and `undefined` otherwise. */
-export const MenuEmpty = <Msg>(h: Html.H<Msg>, menu: Pick<MenuParts, "empty">, options: ClassOption = {}) =>
-  menu.empty(h.div.class(cn("px-2 py-3.5 text-center text-muted-foreground", options.class)))
+/** What a `Menu`'s `view` closure receives. */
+export type MenuParts = Component.Headless.Parts<typeof Menu>

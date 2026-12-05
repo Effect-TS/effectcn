@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Collapsible } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { CollapsiblePanel, CollapsibleRoot, CollapsibleTrigger } from "#ui/collapsible"
+import { Collapsible } from "#ui/collapsible"
 
 const CollapsibleKeepMountedMessage = UiSchema.TaggedEnum({
   ToggledCollapsible: { open: Schema.Boolean }
@@ -26,9 +25,9 @@ export const CollapsibleKeepMounted = Html.component({
         Settled: () => undefined
       },
       view: (collapsible) =>
-        CollapsibleRoot(h, collapsible, { class: "max-w-xs" }).children(
-          CollapsibleTrigger(h, collapsible).children("Delivery note"),
-          CollapsiblePanel(h, collapsible)?.children(
+        collapsible.root(h.div.class("max-w-xs")).children(
+          collapsible.trigger(h.button).children("Delivery note"),
+          collapsible.panel(h.div)?.children(
             h.div.class("p-1 pt-2").children(
               h.textarea
                 .class(

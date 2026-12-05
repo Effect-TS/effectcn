@@ -1,17 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Slider } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  SliderControl,
-  SliderHeader,
-  SliderIndicator,
-  SliderLabel,
-  SliderRoot,
-  SliderThumb,
-  SliderTrack,
-  SliderValue
-} from "#ui/slider"
+import { Slider } from "#ui/slider"
 
 const SliderWithValueMessage = UiSchema.TaggedEnum({ MovedSlider: { value: Schema.Number } })
 
@@ -34,15 +24,16 @@ export const SliderWithValue = Html.component({
           Committed: () => undefined
         },
         view: (slider) =>
-          SliderRoot(h, slider).children(
-            SliderHeader(h, slider).children(
-              SliderLabel(h).attr("for", "slider-temperature").children("Temperature"),
-              SliderValue(h, slider).children(model.temperature.toFixed(1))
+          slider.root(h.div).children(
+            slider.header(h.div).children(
+              slider.label(h.label).attr("for", "slider-temperature").children("Temperature"),
+              slider.value(h.output).children(model.temperature.toFixed(1))
             ),
-            SliderControl(h, slider).children(
-              SliderTrack(h, slider).children(
-                SliderIndicator(h, slider),
-                SliderThumb(h, slider, {
+            slider.control(h.div).children(
+              slider.track(h.div).children(
+                slider.indicator(h.div),
+                slider.thumb({
+                  element: h.div,
                   input: h.input.attrs({ id: "slider-temperature", name: "temperature" })
                 })
               )

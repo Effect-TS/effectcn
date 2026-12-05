@@ -1,14 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DatePicker } from "@effect/ui-kit"
 import { DateTime, Schema } from "effect"
-import {
-  DatePickerCalendar,
-  DatePickerControl,
-  DatePickerInput,
-  DatePickerPopup,
-  DatePickerTrigger
-} from "#ui/date-picker"
+import { DatePicker, DatePickerCalendar } from "#ui/date-picker"
 
 const DatePickerDisabledMessage = UiSchema.TaggedEnum({
   RequestedOpenDatePicker: {},
@@ -37,10 +30,10 @@ export const DatePickerDisabled = Html.component({
         view: (datePicker) =>
           h.div.class("flex flex-col items-start gap-1.5").children(
             h.span.class("text-[13px] font-medium text-muted-foreground").children("Disabled"),
-            DatePickerControl(h).children(
-              DatePickerInput(h, datePicker).attr("aria-label", "Disabled date"),
-              DatePickerTrigger(h, datePicker),
-              DatePickerPopup(h, datePicker)
+            datePicker.control(h.div).children(
+              datePicker.input(h.input).attr("aria-label", "Disabled date"),
+              datePicker.trigger(h.button),
+              datePicker.positioner(h.div).children(datePicker.popup(h.div))
             )
           )
       }),
@@ -65,11 +58,11 @@ export const DatePickerDisabled = Html.component({
         view: (datePicker) =>
           h.div.class("flex flex-col items-start gap-1.5").children(
             h.span.class("text-[13px] font-medium").children("Read-only"),
-            DatePickerControl(h).children(
-              DatePickerInput(h, datePicker).attr("aria-label", "Read-only date"),
-              DatePickerTrigger(h, datePicker),
-              DatePickerPopup(h, datePicker).attr("aria-label", "Read-only date").children(
-                DatePickerCalendar(h, datePicker)
+            datePicker.control(h.div).children(
+              datePicker.input(h.input).attr("aria-label", "Read-only date"),
+              datePicker.trigger(h.button),
+              datePicker.positioner(h.div).children(
+                datePicker.popup(h.div).attr("aria-label", "Read-only date").children(DatePickerCalendar(h, datePicker))
               )
             )
           )

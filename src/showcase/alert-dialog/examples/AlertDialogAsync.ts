@@ -1,17 +1,8 @@
 import { Command, UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { AlertDialog } from "@effect/ui-kit"
 import { Effect, Schema } from "effect"
 import { Button, buttonVariants } from "#ui/button"
-import {
-  AlertDialogBackdrop,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogPopup,
-  AlertDialogTitle,
-  AlertDialogViewport
-} from "#ui/alert-dialog"
+import { AlertDialog } from "#ui/alert-dialog"
 
 const AlertDialogAsyncMessage = UiSchema.TaggedEnum({
   RequestedOpenAlertDialog: {},
@@ -56,16 +47,16 @@ export const AlertDialogAsync = Html.component({
             model.sessions === 1 ? "Signed in on this device only" : `Signed in on ${model.sessions} devices`
           ),
           alertDialog.portal(h.div)?.children(
-            AlertDialogBackdrop(h, alertDialog),
-            AlertDialogViewport(h, alertDialog).children(
-              AlertDialogPopup(h, alertDialog).children(
-                AlertDialogHeader(h).children(
-                  AlertDialogTitle(h, alertDialog).children("Sign out of all other devices?"),
-                  AlertDialogDescription(h, alertDialog).children(
+            alertDialog.backdrop(h.div),
+            alertDialog.viewport(h.div).children(
+              alertDialog.popup(h.div).children(
+                alertDialog.header(h.div).children(
+                  alertDialog.title(h.h2).children("Sign out of all other devices?"),
+                  alertDialog.description(h.p).children(
                     "Every other session ends at once. You stay signed in here."
                   )
                 ),
-                AlertDialogFooter(h).children(
+                alertDialog.footer(h.div).children(
                   Button(h, {
                     element: alertDialog.close(h.button),
                     variant: "outline",

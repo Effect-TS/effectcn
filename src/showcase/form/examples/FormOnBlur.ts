@@ -1,10 +1,10 @@
 import { UiSchema, Validation } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, fieldValidationProps, Form } from "@effect/ui-kit"
+import { fieldValidationProps } from "@effect/ui-kit"
 import { Option, Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { FieldDescription, FieldError, FieldLabel, FieldRoot } from "#ui/field"
-import { FormActions, FormRoot, FormStatus } from "#ui/form"
+import { Field } from "#ui/field"
+import { Form } from "#ui/form"
 import { Input } from "#ui/input"
 
 const ContactValidation = Validation.make({
@@ -50,15 +50,15 @@ export const FormOnBlur = Html.component({
     return Form(h, {
       onEmit: () => FormOnBlurMessage.SubmittedForm(),
       view: (form) =>
-        FormRoot(h, form).children(
+        form.root(h.form).children(
           fields.map(({ hint, label, name, type }) => {
             const state = validated.fields[name]
             return Field(h, {
               key: name,
               props: { ...fieldValidationProps(state), described: true },
               view: (field) =>
-                FieldRoot(h, field).children(
-                  FieldLabel(h, field).children(label),
+                field.root(h.div).children(
+                  field.label(h.label).children(label),
                   Input(h, {
                     element: field.control(h.input),
                     props: { value: state.value },
@@ -66,16 +66,16 @@ export const FormOnBlur = Html.component({
                   })
                     .attrs({ name, type })
                     .on("blur", FormOnBlurMessage.BlurredField({ name })),
-                  FieldDescription(h, field).children(hint),
-                  FieldError(h, field)?.children(
+                  field.description(h.p).children(hint),
+                  field.error(h.div)?.children(
                     state._tag === "Invalid" ? state.errors[0] : null
                   )
                 )
             })
           }),
-          FormActions(h).children(
+          form.actions(h.div).children(
             h.button.class(buttonVariants()).attr("type", "submit").children("Save contact"),
-            model.saved ? FormStatus(h).children("Saved") : null
+            model.saved ? form.status(h.span).children("Saved") : null
           )
         )
     })

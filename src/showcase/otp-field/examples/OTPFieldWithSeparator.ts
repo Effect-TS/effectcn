@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { OTPField } from "@effect/ui-kit"
 import { Redacted, Schema } from "effect"
-import { OTPFieldGroup, OTPFieldInput, OTPFieldRoot, OTPFieldSeparator } from "#ui/otp-field"
+import { OTPField } from "#ui/otp-field"
 
 const OTPFieldWithSeparatorMessage = UiSchema.TaggedEnum({
   UpdatedOTPField: { value: Schema.Redacted(Schema.String) }
@@ -30,12 +29,12 @@ export const OTPFieldWithSeparator = Html.component({
         },
         view: (otpField) => {
           const slots = (indexes: ReadonlyArray<number>) =>
-            OTPFieldGroup(h).children(
-              indexes.map((index) => OTPFieldInput(h, otpField, { index }))
+            otpField.group(h.div).children(
+              indexes.map((index) => otpField.input({ element: h.input, index }))
             )
-          return OTPFieldRoot(h, otpField).children(
+          return otpField.root(h.div).children(
             slots([0, 1, 2]),
-            OTPFieldSeparator(h),
+            otpField.separator(h.span),
             slots([3, 4, 5])
           )
         }

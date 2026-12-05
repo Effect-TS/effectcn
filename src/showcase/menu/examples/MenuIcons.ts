@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Menu } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MenuItem, MenuPopup, MenuPositioner, MenuSeparator, MenuShortcut, MenuTrigger } from "#ui/menu"
+import { Menu } from "#ui/menu"
 
 const MenuIconsMessage = UiSchema.TaggedEnum({
   RequestedOpenMenu: {},
@@ -38,7 +37,7 @@ export const MenuIcons = Html.component({
         .children(h.el("path").attrs({ d, "stroke-linecap": "round", "stroke-linejoin": "round" }))
     return h.div.class("flex flex-col items-center gap-4").children(
       Menu(h, {
-        props: { open: model.open, items, align: "end", sideOffset: 6 },
+        props: { open: model.open, items, size: "icon", align: "end", sideOffset: 6 },
         onEmit: {
           RequestedOpen: () => MenuIconsMessage.RequestedOpenMenu(),
           RequestedClose: () => MenuIconsMessage.RequestedCloseMenu(),
@@ -49,19 +48,19 @@ export const MenuIcons = Html.component({
         },
         view: (menu) =>
           h.div.children(
-            MenuTrigger(h, menu, { size: "icon" }).attr("aria-label", "File actions").children(icon("M5 12h.01M12 12h.01M19 12h.01")),
-            MenuPositioner(h, menu).children(
-              MenuPopup(h, menu).children(
+            menu.trigger({ element: h.button }).attr("aria-label", "File actions").children(icon("M5 12h.01M12 12h.01M19 12h.01")),
+            menu.positioner(h.div).children(
+              menu.popup(h.div).children(
                 actions.map((action) =>
-                  MenuItem(h, menu, { value: action.value }).children(
+                  menu.item({ element: h.div, value: action.value }).children(
                     icon(action.icon),
                     action.label,
-                    MenuShortcut(h).children(action.shortcut)
+                    menu.shortcut(h.span).children(action.shortcut)
                   )
                 ),
-                MenuSeparator(h, menu),
-                MenuItem(h, menu, { value: "delete", variant: "destructive" })
-                  .children(icon(trash), "Delete", MenuShortcut(h).children("⌘⌫"))
+                menu.separator(h.div),
+                menu.item({ element: h.div.attr("data-variant", "destructive"), value: "delete" })
+                  .children(icon(trash), "Delete", menu.shortcut(h.span).children("⌘⌫"))
               )
             )
           )

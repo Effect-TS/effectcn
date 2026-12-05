@@ -1,22 +1,14 @@
 import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { Drawer, DrawerProvider } from "@effect/ui-kit"
-import { cn } from "#lib/cn"
-
-/** What a `Drawer`'s `view` closure receives. */
-export type DrawerParts = Component.Headless.Parts<typeof Drawer>
-
-/** What a `DrawerProvider`'s `view` closure receives. */
-export type DrawerProviderParts = Component.Headless.Parts<typeof DrawerProvider>
-
-interface ClassOption {
-  readonly class?: string | undefined
-}
-
-interface LayerOptions extends ClassOption {
-  /** Fill the nearest positioned ancestor instead of the screen, for a drawer with `topLayer: false`. */
-  readonly contained?: boolean | undefined
-}
+import { Html } from "@effect/ui/html"
+import {
+  Drawer as KitDrawer,
+  DrawerEvents,
+  DrawerProps as KitDrawerProps,
+  DrawerProvider as KitDrawerProvider,
+  DrawerProviderProps
+} from "@effect/ui-kit"
+import { Schema } from "effect"
+import { layout, styled } from "#lib/cn"
 
 // Where the viewport puts the popup, by the direction a swipe dismisses it in.
 const viewports = {
@@ -44,105 +36,116 @@ const edges = {
     "after:inset-y-0 after:left-full after:w-[50vw]"
 } as const
 
-/** The layer that dims the page. It fades with a swipe, and with snap points shows only near full height. */
-export const DrawerBackdrop = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options: LayerOptions = {}) =>
-  drawer.backdrop(
-    h.div.class(cn(
-      options.contained === true ? "absolute" : "fixed",
-      "inset-0 bg-[color-mix(in_oklab,var(--shadow-color)_45%,transparent)]",
-      "opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300",
-      "data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 data-[swiping]:duration-0",
-      options.class
-    ))
-  )
+const DrawerSize = Schema.Literals(["auto", "full"])
+export type DrawerSize = typeof DrawerSize.Type
 
-/** Puts the popup on the drawer's edge. Presses pass through it to the backdrop or the page. */
-export const DrawerViewport = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options: LayerOptions = {}) =>
-  drawer.viewport(
-    h.div.class(cn(
-      options.contained === true ? "absolute" : "fixed",
-      "pointer-events-none inset-0 flex",
-      viewports[drawer.swipeDirection],
-      options.class
-    ))
-  )
+/** The kit's Drawer props, and the popup's `size`. */
+const DrawerProps = Schema.Struct({ ...KitDrawerProps.fields, size: Schema.optional(DrawerSize) })
+export type DrawerProps = typeof DrawerProps.Type
 
 /**
- * The drawer's panel, on the edge named by the drawer's `swipeDirection`.
- * `size: "full"` gives a bottom sheet its full height, which snap points need.
+ * The kit's Drawer with every part styled, on the edge named by its
+ * `swipeDirection`. It takes the same props and emits the same events. With
+ * `topLayer: false` its backdrop and viewport fill the nearest positioned
+ * ancestor instead of the screen.
  */
-export const DrawerPopup = <Msg>(
-  h: Html.H<Msg>,
-  drawer: DrawerParts,
-  options: ClassOption & { readonly size?: "auto" | "full" | undefined } = {}
-) =>
-  drawer.popup(
-    h.div.class(cn(
-      "pointer-events-auto relative flex touch-none flex-col bg-popover text-sm text-foreground shadow-float outline-none",
-      "translate-x-[var(--drawer-swipe-movement-x)]",
-      "translate-y-[calc(var(--drawer-snap-point-offset)+var(--drawer-swipe-movement-y))]",
-      "scale-[calc(1-0.04*var(--nested-drawers))] data-[nested-drawer-open]:brightness-95",
-      "transition-[translate,scale,filter] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
-      "data-[ending-style]:duration-[calc(var(--drawer-swipe-strength)*300ms)]",
-      "after:pointer-events-none after:absolute after:bg-inherit",
-      edges[drawer.swipeDirection],
-      options.size === "full" && "h-[calc(100%-3rem)]",
-      options.class
-    ))
-  )
+export const Drawer = Html.component({
+  name: "Drawer",
+  props: DrawerProps,
+  model: Schema.Struct({}),
+  message: DrawerEvents,
+  events: DrawerEvents
+}).make({
+  init: () => ({}),
+  update: ($, event) => $.emit(event),
+  parts: (p) => {
+    const { size = "auto", ...props } = p.props
+    const layer = props.topLayer === false ? "absolute" : "fixed"
+    return p.child(KitDrawer, {
+      props,
+      onEmit: (event) => event,
+      parts: (drawer) => ({
+        ...drawer,
+        size,
+        /** The layer that dims the page. It fades with a swipe, and with snap points shows only near full height. */
+        backdrop: styled(
+          drawer.backdrop,
+          layer,
+          "inset-0 bg-[color-mix(in_oklab,var(--shadow-color)_45%,transparent)]",
+          "opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300",
+          "data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 data-[swiping]:duration-0"
+        ),
+        /** Puts the popup on the drawer's edge. Presses pass through it to the backdrop or the page. */
+        viewport: styled(drawer.viewport, layer, "pointer-events-none inset-0 flex", viewports[drawer.swipeDirection]),
+        /** The drawer's panel. `size: "full"` gives a bottom sheet its full height, which snap points need. */
+        popup: styled(
+          drawer.popup,
+          "pointer-events-auto relative flex touch-none flex-col bg-popover text-sm text-foreground shadow-float outline-none",
+          "translate-x-[var(--drawer-swipe-movement-x)]",
+          "translate-y-[calc(var(--drawer-snap-point-offset)+var(--drawer-swipe-movement-y))]",
+          "scale-[calc(1-0.04*var(--nested-drawers))] data-[nested-drawer-open]:brightness-95",
+          "transition-[translate,scale,filter] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+          "data-[ending-style]:duration-[calc(var(--drawer-swipe-strength)*300ms)]",
+          "after:pointer-events-none after:absolute after:bg-inherit",
+          edges[drawer.swipeDirection],
+          size === "full" && "h-[calc(100%-3rem)]"
+        ),
+        /** The grab bar at the top of a bottom sheet. */
+        handle: layout("mx-auto mt-3 h-1 w-10 shrink-0 rounded-full bg-border"),
+        /** The grab bar as a button that moves the sheet to its next snap point. Give it an `aria-label`. */
+        snapTrigger: styled(
+          drawer.snapTrigger,
+          "mx-auto mt-1 flex h-7 w-16 shrink-0 items-center justify-center rounded-sm",
+          "after:h-1 after:w-10 after:rounded-full after:bg-border after:transition-colors hover:after:bg-muted-foreground"
+        ),
+        /** A live region that reads the current snap point to screen readers. It shows nothing. */
+        snapStatus: styled(drawer.snapStatus, "sr-only"),
+        /** The column inside the popup, kept to a readable width on a wide screen. */
+        column: layout("mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col gap-4 p-5"),
+        header: layout("flex flex-col gap-1.5"),
+        title: styled(drawer.title, "m-0 border-0 p-0 text-[16px] leading-snug font-semibold tracking-tight"),
+        description: styled(drawer.description, "m-0 text-[13px] leading-normal text-muted-foreground"),
+        /** A scrolling area in the column. Inside it a mouse drag selects text and a touch scrolls, instead of swiping. */
+        content: styled(drawer.content, "-mx-5 min-h-0 flex-1 touch-pan-y overflow-y-auto border-t px-5 py-3"),
+        footer: layout("mt-auto flex flex-wrap items-center justify-end gap-2")
+      })
+    })
+  }
+})
 
-/** The grab bar at the top of a bottom sheet. */
-export const DrawerHandle = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("mx-auto mt-3 h-1 w-10 shrink-0 rounded-full bg-border", options.class))
+/** What a `Drawer`'s `view` closure receives. */
+export type DrawerParts = Component.Headless.Parts<typeof Drawer>
 
-/** The grab bar as a button that moves the sheet to its next snap point. Give it an `aria-label`. */
-export const DrawerSnapHandle = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options: ClassOption = {}) =>
-  drawer.snapTrigger(
-    h.button.class(cn(
-      "mx-auto mt-1 flex h-7 w-16 shrink-0 items-center justify-center rounded-sm",
-      "after:h-1 after:w-10 after:rounded-full after:bg-border after:transition-colors hover:after:bg-muted-foreground",
-      options.class
-    ))
-  )
+/**
+ * The kit's DrawerProvider with its parts styled: the page around its drawers
+ * steps back while one is open, and follows a swipe.
+ */
+export const DrawerProvider = Html.component({
+  name: "DrawerProvider",
+  props: DrawerProviderProps,
+  model: Schema.Struct({}),
+  message: Schema.Never
+}).make({
+  init: () => ({}),
+  update: ($) => $.model,
+  parts: (p) =>
+    p.child(KitDrawerProvider, {
+      props: p.props,
+      parts: (drawerProvider) => ({
+        ...drawerProvider,
+        /** The page around the drawers. It scales back while one is open. */
+        indent: styled(
+          drawerProvider.indent,
+          "relative h-full origin-top bg-background",
+          "transition-[scale,translate,border-radius] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+          "data-[active]:translate-y-[calc(10px*(1-var(--drawer-swipe-progress)))]",
+          "data-[active]:scale-[calc(0.94+0.06*var(--drawer-swipe-progress))] data-[active]:rounded-xl"
+        ),
+        /** What shows around the indent while it has stepped back. */
+        indentBackground: styled(drawerProvider.indentBackground, "absolute inset-0 bg-[var(--shadow-color)]")
+      })
+    })
+})
 
-/** A live region that reads the current snap point to screen readers. It shows nothing. */
-export const DrawerSnapStatus = <Msg>(h: Html.H<Msg>, drawer: DrawerParts) => drawer.snapStatus(h.div.class("sr-only"))
-
-/** The column inside the popup, kept to a readable width on a wide screen. */
-export const DrawerContent = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col gap-4 p-5", options.class))
-
-export const DrawerHeader = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("flex flex-col gap-1.5", options.class))
-
-export const DrawerTitle = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options: ClassOption = {}) =>
-  drawer.title(h.h2.class(cn("m-0 border-0 p-0 text-[16px] leading-snug font-semibold tracking-tight", options.class)))
-
-export const DrawerDescription = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options: ClassOption = {}) =>
-  drawer.description(h.p.class(cn("m-0 text-[13px] leading-normal text-muted-foreground", options.class)))
-
-/** A scrolling area in the popup. Inside it a mouse drag selects text and a touch scrolls, instead of swiping. */
-export const DrawerScrollArea = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options: ClassOption = {}) =>
-  drawer.content(h.div.class(cn("-mx-5 min-h-0 flex-1 touch-pan-y overflow-y-auto border-t px-5 py-3", options.class)))
-
-export const DrawerFooter = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("mt-auto flex flex-wrap items-center justify-end gap-2", options.class))
-
-/** The page around the drawers of a `DrawerProvider`: it steps back while one is open, and follows a swipe. */
-export const DrawerIndent = <Msg>(h: Html.H<Msg>, drawerProvider: DrawerProviderParts, options: ClassOption = {}) =>
-  drawerProvider.indent(
-    h.div.class(cn(
-      "relative h-full origin-top bg-background",
-      "transition-[scale,translate,border-radius] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
-      "data-[active]:translate-y-[calc(10px*(1-var(--drawer-swipe-progress)))]",
-      "data-[active]:scale-[calc(0.94+0.06*var(--drawer-swipe-progress))] data-[active]:rounded-xl",
-      options.class
-    ))
-  )
-
-/** What shows around the indent while it has stepped back. */
-export const DrawerIndentBackground = <Msg>(
-  h: Html.H<Msg>,
-  drawerProvider: DrawerProviderParts,
-  options: ClassOption = {}
-) => drawerProvider.indentBackground(h.div.class(cn("absolute inset-0 bg-[var(--shadow-color)]", options.class)))
+/** What a `DrawerProvider`'s `view` closure receives. */
+export type DrawerProviderParts = Component.Headless.Parts<typeof DrawerProvider>

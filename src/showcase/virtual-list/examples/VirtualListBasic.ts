@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { VirtualList } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { VirtualListItem, VirtualListItems, VirtualListViewport } from "#ui/virtual-list"
+import { VirtualList } from "#ui/virtual-list"
 
 const VirtualListBasicMessage = UiSchema.TaggedEnum({
   ScrolledList: { first: Schema.Number, last: Schema.Number }
@@ -25,10 +24,10 @@ export const VirtualListBasic = Html.component({
         props: { count, itemSize: 36, measure: false, initialCount: 12 },
         onEmit: { Scrolled: ({ first, last }) => VirtualListBasicMessage.ScrolledList({ first, last }) },
         view: (virtualList) =>
-          VirtualListViewport(h, virtualList).children(
-            VirtualListItems(h, virtualList).children(
+          virtualList.viewport(h.div).children(
+            virtualList.list(h.div).children(
               virtualList.items.map((index) =>
-                VirtualListItem(h, virtualList, { index, key: String(index) }).children(
+                virtualList.item({ element: h.div.key(String(index)), index }).children(
                   h.span.class("w-12 font-mono text-xs text-muted-foreground tabular-nums").children(String(index + 1)),
                   `Row ${(index + 1).toLocaleString("en-US")}`
                 )

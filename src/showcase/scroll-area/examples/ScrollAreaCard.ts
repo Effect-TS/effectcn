@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ScrollArea } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { ScrollAreaContent, ScrollAreaRoot, ScrollAreaScrollbar, ScrollAreaViewport } from "#ui/scroll-area"
+import { ScrollArea } from "#ui/scroll-area"
 
 const ScrollAreaCardMessage = UiSchema.TaggedEnum({
   PressedMarkAllRead: {},
@@ -54,9 +53,9 @@ export const ScrollAreaCard = Html.component({
       ),
       ScrollArea(h, {
         view: (scrollArea) =>
-          ScrollAreaRoot(h, scrollArea, { class: "h-60 rounded-none border-0 bg-transparent" }).children(
-            ScrollAreaViewport(h, scrollArea).children(
-              ScrollAreaContent(h, scrollArea, { class: "grid p-1.5" }).children(
+          scrollArea.root(h.div.class("h-60 rounded-none border-0 bg-transparent")).children(
+            scrollArea.viewport(h.div).children(
+              scrollArea.content(h.div.class("grid p-1.5")).children(
                 notifications.map((text, id) =>
                   h.button
                     .class(
@@ -73,7 +72,7 @@ export const ScrollAreaCard = Html.component({
                 )
               )
             ),
-            ScrollAreaScrollbar(h, scrollArea)
+            scrollArea.scrollbar({ element: h.div, thumb: h.div })
           )
       }),
       h.div.class("border-t px-4 py-2.5 text-xs text-muted-foreground").children(

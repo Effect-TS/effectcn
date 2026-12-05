@@ -56,6 +56,7 @@ export const showcase: Showcase = {
   ],
   parts: [
     { name: "root", description: "Any element around the header and the grids." },
+    { name: "header", description: "Any element, laid out for previous, the heading and next. CalendarHeader from #ui/calendar draws all three." },
     { name: "heading", description: "Per month: any element showing month.title." },
     { name: "previous / next", description: "The <button>s that ask for the neighbouring month." },
     { name: "grid", description: "Per month: the <table>, with aria-multiselectable." },
@@ -66,6 +67,7 @@ export const showcase: Showcase = {
     { name: "weekdays, months", description: "As Calendar exposes them: each month carries its title, weeks and parts." }
   ],
   props: [
+    { name: "variant", type: "\"card\" | \"ghost\"", description: "\"card\" by default. \"ghost\" drops the root's card." },
     { name: "value", type: "{ start: DateTime, end: DateTime } | null", description: "The committed range." },
     { name: "month", type: "DateTime", description: "Any date in the first month to show. Controlled." },
     { name: "months", type: "number", description: "How many consecutive months to show. Defaults to 1." },

@@ -1,10 +1,10 @@
 import { Command, UiSchema, Validation } from "@effect/ui"
 import { Html, HtmlCommand } from "@effect/ui/html"
-import { Field, fieldValidationProps, Form } from "@effect/ui-kit"
+import { fieldValidationProps } from "@effect/ui-kit"
 import { Effect, Option, Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import { FieldDescription, FieldError, FieldLabel, FieldRoot } from "#ui/field"
-import { FormActions, FormRoot, FormStatus } from "#ui/form"
+import { Field } from "#ui/field"
+import { Form } from "#ui/form"
 import { Input } from "#ui/input"
 
 const WorkspaceValidation = Validation.make({
@@ -81,12 +81,12 @@ export const FormServerError = Html.component({
     return Form(h, {
       onEmit: () => FormServerErrorMessage.SubmittedForm(),
       view: (form) =>
-        FormRoot(h, form).children(
+        form.root(h.form).children(
           Field(h, {
             props: { ...fieldValidationProps(slug), described: true },
             view: (field) =>
-              FieldRoot(h, field).children(
-                FieldLabel(h, field).children("Workspace URL"),
+              field.root(h.div).children(
+                field.label(h.label).children("Workspace URL"),
                 Input(h, {
                   element: field.control(h.input),
                   props: { value: slug.value },
@@ -94,21 +94,21 @@ export const FormServerError = Html.component({
                 })
                   .ref(SlugInput)
                   .attrs({ name: "slug", readonly: model.submitting ? "" : undefined }),
-                FieldDescription(h, field).children(
+                field.description(h.p).children(
                   "The server refuses effect, acme and admin."
                 ),
-                FieldError(h, field)?.children(
+                field.error(h.div)?.children(
                   slug._tag === "Invalid" ? slug.errors[0] : null
                 )
               )
           }),
-          FormActions(h).children(
+          form.actions(h.div).children(
             h.button.class(buttonVariants({ class: "aria-disabled:opacity-60" }))
               .attrs({ type: "submit", "aria-disabled": model.submitting ? "true" : undefined })
               .children(model.submitting ? "Creating…" : "Create workspace"),
             model.created === null
               ? null
-              : FormStatus(h).children(
+              : form.status(h.span).children(
                 `Created ${model.created}.effect.website`
               )
           )

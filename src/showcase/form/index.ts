@@ -55,7 +55,9 @@ export const showcase: Showcase = {
     }
   ],
   parts: [
-    { name: "root", description: "The <form>. Writes novalidate, and handles submit on a layer of its own." }
+    { name: "root", description: "The <form>. Writes novalidate, and handles submit on a layer of its own." },
+    { name: "actions", description: "Any element, the row for the submit button and a status." },
+    { name: "status", description: "Any element, usually a <span>, with role=\"status\": a polite note such as \"Saved\"." }
   ],
   events: [
     {

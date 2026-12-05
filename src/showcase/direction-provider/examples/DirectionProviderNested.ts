@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DirectionProvider, Tabs } from "@effect/ui-kit"
+import { Tabs } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { DirectionRegion } from "#ui/direction-provider"
+import { DirectionProvider } from "#ui/direction-provider"
 
 const DirectionProviderNestedMessage = UiSchema.TaggedEnum({
   SelectedSection: { value: Schema.String },
@@ -42,7 +42,7 @@ export const DirectionProviderNested = Html.component({
       key: "page",
       props: { direction: "rtl" },
       view: (pageDirection) =>
-        DirectionRegion(h, pageDirection, { class: "w-full max-w-sm rounded-lg border p-3" }).children(
+        pageDirection.region(h.div.class("w-full max-w-sm rounded-lg border p-3")).children(
           Tabs(h, {
             key: "sections",
             props: { value: model.section, tabs: sections.map(({ value }) => ({ value })) },
@@ -65,7 +65,7 @@ export const DirectionProviderNested = Html.component({
                     key: "code",
                     props: { direction: "ltr" },
                     view: (codeDirection) =>
-                      DirectionRegion(h, codeDirection, { class: "mt-3 rounded-md border bg-background p-2" }).children(
+                      codeDirection.region(h.div.class("mt-3 rounded-md border bg-background p-2")).children(
                         Tabs(h, {
                           key: "languages",
                           props: { value: model.language, tabs: languages.map(({ value }) => ({ value })) },

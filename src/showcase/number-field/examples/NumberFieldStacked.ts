@@ -1,9 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Field, NumberField } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { FieldDescription, FieldError, FieldLabel } from "#ui/field"
-import { NumberFieldGroup, NumberFieldInput, NumberFieldRoot, NumberFieldSteppers } from "#ui/number-field"
+import { Field } from "#ui/field"
+import { NumberField } from "#ui/number-field"
 
 const NumberFieldStackedMessage = UiSchema.TaggedEnum({
   UpdatedNumberField: { value: Schema.NullOr(Schema.Number) }
@@ -23,22 +22,33 @@ export const NumberFieldStacked = Html.component({
       props: { described: true, invalid: model.seats === null },
       view: (field) =>
         NumberField(h, {
-          props: { value: model.seats, min: 1, max: 50, required: true, name: "seats", disabled: field.disabled },
+          props: {
+            value: model.seats,
+            min: 1,
+            max: 50,
+            required: true,
+            name: "seats",
+            disabled: field.disabled,
+            variant: "stacked"
+          },
           onEmit: {
             Updated: ({ value }) => NumberFieldStackedMessage.UpdatedNumberField({ value }),
             Committed: () => undefined
           },
           view: (numberField) =>
-            NumberFieldRoot(h, numberField, { element: field.root(h.div) }).children(
-              FieldLabel(h, field).children("Seats"),
-              NumberFieldGroup(h, numberField, { variant: "stacked" }).children(
-                NumberFieldInput(h, numberField, { element: field.control(h.input) }),
-                NumberFieldSteppers(h, numberField)
+            numberField.root(field.root(h.div.class("w-fit"))).children(
+              field.label(h.label).children("Seats"),
+              numberField.group(h.div).children(
+                numberField.input(field.control(h.input)),
+                numberField.steppers(h.div).children(
+                  numberField.increment({ element: h.button }),
+                  numberField.decrement({ element: h.button })
+                )
               ),
-              FieldDescription(h, field).children(
+              field.description(h.p).children(
                 model.seats === null ? "" : `$${model.seats * 12} per month`
               ),
-              FieldError(h, field)?.children("Enter how many seats you need")
+              field.error(h.div)?.children("Enter how many seats you need")
             )
         })
     })

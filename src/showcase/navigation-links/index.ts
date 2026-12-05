@@ -59,10 +59,13 @@ export const showcase: Showcase = {
     { name: "root", description: "The <nav> landmark. Give it an aria-label when the page has more than one." },
     { name: "list", description: "The <ul> inside the root. It carries the arrow keys." },
     { name: "item", description: "An <li> inside the list, around one link." },
-    { name: "link", description: "An <a>, { element, active }. The href and the click are the consumer's." }
+    { name: "link", description: "An <a>, { element, active }. The href and the click are the consumer's." },
+    { name: "title", description: "An <li> heading between the links of a vertical list, which the arrow keys pass over." },
+    { name: "badge", description: "Any element, a count at the end of a link." }
   ],
   props: [
-    { name: "orientation", type: "\"horizontal\" | \"vertical\"", description: "Right and Left move focus between the links by default; \"vertical\" uses Down and Up." }
+    { name: "variant", type: "\"default\" | \"segmented\"", description: "\"segmented\" puts the links on a muted track." },
+    { name: "orientation", type: "\"horizontal\" | \"vertical\"", description: "Right and Left move focus between the links by default; \"vertical\" uses Down and Up, and stacks the links in a column." }
   ],
   dataAttributes: [
     { name: "data-active", description: "On the active link, which also gets aria-current=\"page\"." }

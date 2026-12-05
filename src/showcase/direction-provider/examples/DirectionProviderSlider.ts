@@ -1,9 +1,9 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DirectionProvider, DirectionProviderDirection, Slider } from "@effect/ui-kit"
+import { DirectionProviderDirection, Slider } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { DirectionRegion } from "#ui/direction-provider"
+import { DirectionProvider } from "#ui/direction-provider"
 
 const DirectionProviderSliderMessage = UiSchema.TaggedEnum({
   PressedSwitchDirection: {},
@@ -25,7 +25,7 @@ export const DirectionProviderSlider = Html.component({
       DirectionProvider(h, {
         props: { direction: model.direction },
         view: (directionProvider) =>
-          DirectionRegion(h, directionProvider, { class: "grid w-full gap-3" }).children(
+          directionProvider.region(h.div.class("grid w-full gap-3")).children(
             h.div.class("flex items-center justify-between").children(
               h.span.class("text-[13px] font-medium").children(directionProvider.direction === "rtl" ? "مستوى الصوت" : "Volume"),
               h.span.class("text-xs text-muted-foreground tabular-nums").children(String(model.volume))

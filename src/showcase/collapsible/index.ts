@@ -70,6 +70,7 @@ export const showcase: Showcase = {
     { name: "open, disabled, mounted, transitionStatus", description: "Plain values for markup that depends on the state." }
   ],
   props: [
+    { name: "variant", type: "\"row\" | \"icon\" | \"link\"", description: "The trigger's look: a full-width row with a chevron, a square icon button, or a quiet link." },
     { name: "open", type: "boolean", description: "Whether the panel shows. Required: the consumer owns it." },
     { name: "disabled", type: "boolean", description: "Disables the trigger, and a find-in-page match emits nothing." },
     { name: "keepMounted", type: "boolean | \"css\"", description: "true keeps the closed panel in the page with hidden. \"css\" keeps it with data-closed and no hidden, so CSS decides." },

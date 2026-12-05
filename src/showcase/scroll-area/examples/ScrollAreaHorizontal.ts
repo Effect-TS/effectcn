@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { ScrollArea } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ScrollAreaContent, ScrollAreaRoot, ScrollAreaScrollbar, ScrollAreaViewport } from "#ui/scroll-area"
+import { ScrollArea } from "#ui/scroll-area"
 
 const works = [
   { title: "Composition VIII", artist: "Wassily Kandinsky", fill: "bg-brand-wash" },
@@ -22,9 +21,9 @@ export const ScrollAreaHorizontal = Html.component({
   view: (h) =>
     ScrollArea(h, {
       view: (scrollArea) =>
-        ScrollAreaRoot(h, scrollArea, { class: "w-full max-w-md" }).children(
-          ScrollAreaViewport(h, scrollArea).children(
-            ScrollAreaContent(h, scrollArea, { class: "flex w-max gap-4 p-4" }).children(
+        scrollArea.root(h.div.class("w-full max-w-md")).children(
+          scrollArea.viewport(h.div).children(
+            scrollArea.content(h.div.class("flex w-max gap-4 p-4")).children(
               works.map((work) =>
                 h.figure.class("m-0 w-36 shrink-0").children(
                   h.div.class(`h-44 rounded-md border ${work.fill}`),
@@ -36,7 +35,7 @@ export const ScrollAreaHorizontal = Html.component({
               )
             )
           ),
-          ScrollAreaScrollbar(h, scrollArea, { orientation: "horizontal" })
+          scrollArea.scrollbar({ element: h.div, thumb: h.div, orientation: "horizontal" })
         )
     })
 })

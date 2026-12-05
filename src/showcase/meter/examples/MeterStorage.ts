@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Meter } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { MeterIndicator, MeterLabel, MeterRoot, MeterTrack, MeterValue } from "#ui/meter"
+import { Meter } from "#ui/meter"
 
 export const MeterStorage = Html.component({
   name: "MeterStorage",
@@ -15,11 +14,11 @@ export const MeterStorage = Html.component({
       Meter(h, {
         props: { value: model.used, max: model.quota, valueText: `${model.used} of ${model.quota} GB` },
         view: (meter) =>
-          MeterRoot(h, meter).children(
-            MeterLabel(h, meter).children("Storage"),
-            MeterValue(h, meter),
-            MeterTrack(h, meter).children(
-              MeterIndicator(h, meter)
+          meter.root(h.div).children(
+            meter.label(h.span).children("Storage"),
+            meter.value(h.span),
+            meter.track(h.div).children(
+              meter.indicator(h.div)
             )
           )
       })

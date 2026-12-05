@@ -1,9 +1,8 @@
 import { Command, UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToastProvider } from "@effect/ui-kit"
 import { Effect, Schema } from "effect"
 import { Button } from "#ui/button"
-import { Toaster } from "#ui/toast"
+import { Toaster, ToastProvider, Toasts } from "#ui/toast"
 
 const ToastPromiseUploadMessage = UiSchema.TaggedEnum({
   PressedUpload: { fails: Schema.Boolean },
@@ -36,14 +35,14 @@ const ToastPromiseUpload = Html.component({
     PressedUpload: ($, { fails }) => {
       const id = `upload-${$.model.uploads}`
       return $.evolve({ uploads: (uploads) => uploads + 1 })
-        .send(ToastProvider, {
+        .send(Toasts, {
           _tag: "RequestedAdd",
           toast: { id, type: "loading", title: "Uploading report.pdf…" }
         })
         .run(UploadReport.make({ id, fails }))
     },
     SucceededUploadReport: ($, { id }) =>
-      $.send(ToastProvider, {
+      $.send(Toasts, {
         _tag: "RequestedUpdate",
         id,
         type: "success",
@@ -51,7 +50,7 @@ const ToastPromiseUpload = Html.component({
         description: "report.pdf is in Documents."
       }),
     FailedUploadReport: ($, { id }) =>
-      $.send(ToastProvider, {
+      $.send(Toasts, {
         _tag: "RequestedUpdate",
         id,
         type: "error",

@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { RadioGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { RadioGroupIndicator, RadioGroupLabel, RadioGroupRadio, RadioGroupRoot } from "#ui/radio-group"
+import { RadioGroup } from "#ui/radio-group"
 
 const RadioGroupDisabledMessage = UiSchema.TaggedEnum({
   PickedShipping: { value: Schema.String },
@@ -38,10 +37,10 @@ export const RadioGroupDisabled = Html.component({
         },
         onEmit: { Picked: ({ value }) => RadioGroupDisabledMessage.PickedShipping({ value }) },
         view: (radioGroup) =>
-          RadioGroupRoot(h, radioGroup).attr("aria-label", "Shipping").children(
+          radioGroup.root(h.div).attr("aria-label", "Shipping").children(
             shipping.map(({ label, value }) =>
-              RadioGroupLabel(h).children(
-                RadioGroupRadio(h, radioGroup, { value }).children(RadioGroupIndicator(h, radioGroup, { value })),
+              radioGroup.label(h.label).children(
+                radioGroup.radio({ element: h.button, value }).children(radioGroup.indicator({ element: h.span, value })),
                 label
               )
             )
@@ -52,10 +51,10 @@ export const RadioGroupDisabled = Html.component({
         props: { value: model.region, items: regions.map((value) => ({ value })), disabled: true },
         onEmit: { Picked: ({ value }) => RadioGroupDisabledMessage.PickedRegion({ value }) },
         view: (radioGroup) =>
-          RadioGroupRoot(h, radioGroup).attr("aria-label", "Region, disabled").children(
+          radioGroup.root(h.div).attr("aria-label", "Region, disabled").children(
             regions.map((value) =>
-              RadioGroupLabel(h).children(
-                RadioGroupRadio(h, radioGroup, { value }).children(RadioGroupIndicator(h, radioGroup, { value })),
+              radioGroup.label(h.label).children(
+                radioGroup.radio({ element: h.button, value }).children(radioGroup.indicator({ element: h.span, value })),
                 value
               )
             )

@@ -1,8 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { DirectionProvider, DirectionProviderDirection, ToggleGroup } from "@effect/ui-kit"
+import { DirectionProviderDirection, ToggleGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { DirectionRegion } from "#ui/direction-provider"
+import { DirectionProvider } from "#ui/direction-provider"
 
 const DirectionProviderToggleGroupMessage = UiSchema.TaggedEnum({
   ToggledAlignment: { direction: DirectionProviderDirection, value: Schema.Array(Schema.String) }
@@ -29,7 +29,7 @@ export const DirectionProviderToggleGroup = Html.component({
           key: direction,
           props: { direction },
           view: (directionProvider) =>
-            DirectionRegion(h, directionProvider, { class: "flex flex-col items-start gap-3" }).children(
+            directionProvider.region(h.div.class("flex flex-col items-start gap-3")).children(
               h.span.class("text-[13px] font-medium").children(direction === "ltr" ? "Left to right" : "من اليمين إلى اليسار"),
               ToggleGroup(h, {
                 key: direction,

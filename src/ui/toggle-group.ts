@@ -1,36 +1,26 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { ToggleGroup } from "@effect/ui-kit"
-import { cn } from "#lib/cn"
+import type { Component, View } from "@effect/ui"
+import { Html } from "@effect/ui/html"
+import { ToggleGroup as KitToggleGroup, ToggleGroupEvents, ToggleGroupProps as KitToggleGroupProps } from "@effect/ui-kit"
+import { Schema } from "effect"
+import { styled } from "#lib/cn"
 
-type ToggleGroupParts = Component.Headless.Parts<typeof ToggleGroup>
+const ToggleGroupVariant = Schema.Literals(["default", "outline"])
+export type ToggleGroupVariant = typeof ToggleGroupVariant.Type
 
-export type ToggleGroupVariant = "default" | "outline"
-export type ToggleGroupSize = "default" | "sm" | "lg"
+const ToggleGroupSize = Schema.Literals(["default", "sm", "lg"])
+export type ToggleGroupSize = typeof ToggleGroupSize.Type
 
-/**
- * The group. `variant` and `size` are set once here, and the items follow
- * them: `outline` joins the items into one bordered control.
- */
-export const ToggleGroupRoot = <Msg>(
-  h: Html.H<Msg>,
-  toggleGroup: ToggleGroupParts,
-  options: {
-    readonly variant?: ToggleGroupVariant | undefined
-    readonly size?: ToggleGroupSize | undefined
-    readonly class?: string | undefined
-  } = {}
-) =>
-  toggleGroup.root(
-    h.div
-      .class(cn(
-        "group/toggle-group inline-flex items-center gap-0.5 rounded-md " +
-          "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch " +
-          "data-[variant=outline]:gap-0 data-[variant=outline]:shadow-sm",
-        options.class
-      ))
-      .attrs({ "data-variant": options.variant ?? "default", "data-size": options.size ?? "default" })
-  )
+/** The kit's ToggleGroup props, and the items' `variant` and `size`. */
+const ToggleGroupProps = Schema.Struct({
+  ...KitToggleGroupProps.fields,
+  variant: Schema.optional(ToggleGroupVariant),
+  size: Schema.optional(ToggleGroupSize)
+})
+export type ToggleGroupProps = typeof ToggleGroupProps.Type
+
+const root = "group/toggle-group inline-flex items-center gap-0.5 rounded-md " +
+  "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch " +
+  "data-[variant=outline]:gap-0 data-[variant=outline]:shadow-sm"
 
 const item =
   "inline-flex h-8.5 min-w-8.5 shrink-0 items-center justify-center gap-1.5 rounded-md border border-transparent " +
@@ -53,13 +43,37 @@ const joined = {
     "group-data-[variant=outline]/toggle-group:last:rounded-b-md"
 } as const
 
-/** One item, for the `value` of an entry in the group's `items` prop. Chain its label or icon as children. */
-export const ToggleGroupItem = <Msg>(
-  h: Html.H<Msg>,
-  toggleGroup: ToggleGroupParts,
-  options: { readonly value: string; readonly class?: string | undefined }
-) =>
-  toggleGroup.item({
-    element: h.button.class(cn(item, joined[toggleGroup.orientation], options.class)),
-    value: options.value
-  })
+/**
+ * The kit's ToggleGroup with every part styled. It takes the same props and
+ * emits the same events. `variant` and `size` are set once on the group and
+ * the items follow them: `outline` joins the items into one bordered control.
+ */
+export const ToggleGroup = Html.component({
+  name: "ToggleGroup",
+  props: ToggleGroupProps,
+  model: Schema.Struct({}),
+  message: ToggleGroupEvents,
+  events: ToggleGroupEvents
+}).make({
+  init: () => ({}),
+  update: ($, event) => $.emit(event),
+  parts: (p) => {
+    const { size = "default", variant = "default", ...props } = p.props
+    return p.child(KitToggleGroup, {
+      props,
+      onEmit: (event) => event,
+      parts: (toggleGroup) => ({
+        ...toggleGroup,
+        variant,
+        size,
+        root: <B extends View.PartTarget<"div">>(element: B): ReturnType<B["attr"]> =>
+          styled(toggleGroup.root, root)(element).attrs({ "data-variant": variant, "data-size": size }),
+        /** One item, for the `value` of an entry in `items`. Chain its label or icon as children. */
+        item: styled(toggleGroup.item, item, joined[toggleGroup.orientation])
+      })
+    })
+  }
+})
+
+/** What a `ToggleGroup`'s `view` closure receives. */
+export type ToggleGroupParts = Component.Headless.Parts<typeof ToggleGroup>

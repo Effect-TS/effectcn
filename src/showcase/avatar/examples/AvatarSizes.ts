@@ -1,7 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { Avatar } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { AvatarFallback, AvatarImage, AvatarRoot } from "#ui/avatar"
+import { Avatar } from "#ui/avatar"
 
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const
 
@@ -18,11 +17,11 @@ export const AvatarSizes = Html.component({
         sizes.map((size) =>
           Avatar(h, {
             key: `image-${size}`,
-            props: { src: "/avatars/ada.svg" },
+            props: { src: "/avatars/ada.svg", size },
             view: (avatar) =>
-              AvatarRoot(h, avatar, { size }).children(
-                AvatarImage(h, avatar, { alt: "Ada Moreau" }),
-                AvatarFallback(h, avatar)?.children("AM")
+              avatar.root(h.span).children(
+                avatar.image(h.img.attr("alt", "Ada Moreau")),
+                avatar.fallback(h.span)?.children("AM")
               )
           })
         )
@@ -31,7 +30,8 @@ export const AvatarSizes = Html.component({
         sizes.map((size) =>
           Avatar(h, {
             key: `initials-${size}`,
-            view: (avatar) => AvatarRoot(h, avatar, { size }).children(AvatarFallback(h, avatar)?.children("AM"))
+            props: { size },
+            view: (avatar) => avatar.root(h.span).children(avatar.fallback(h.span)?.children("AM"))
           })
         )
       )

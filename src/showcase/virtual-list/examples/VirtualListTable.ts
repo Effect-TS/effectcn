@@ -1,15 +1,6 @@
 import { Html } from "@effect/ui/html"
-import { VirtualList } from "@effect/ui-kit"
 import { Schema } from "effect"
-import {
-  VirtualListTable as Table,
-  VirtualListTableBody,
-  VirtualListTableCell,
-  VirtualListTableHead,
-  VirtualListTableHeader,
-  VirtualListTableRow,
-  VirtualListViewport
-} from "#ui/virtual-list"
+import { VirtualList } from "#ui/virtual-list"
 
 const statuses = ["Paid", "Pending", "Refunded", "Failed"]
 const customers = ["Ada Lovelace", "Grace Hopper", "Linus Torvalds", "Margaret Hamilton", "Alan Turing"]
@@ -41,23 +32,23 @@ export const VirtualListTable = Html.component({
         setSize: invoices.length + 1
       },
       view: (virtualList) =>
-        VirtualListViewport(h, virtualList, { class: "w-full max-w-xl" }).children(
-          Table(h, virtualList).children(
-            VirtualListTableHeader(h).children(
+        virtualList.viewport(h.div.class("w-full max-w-xl")).children(
+          virtualList.table(h.table).children(
+            virtualList.header(h.thead).children(
               h.tr.attr("aria-rowindex", "1").children(
-                VirtualListTableHead(h).children("Invoice"),
-                VirtualListTableHead(h).children("Customer"),
-                VirtualListTableHead(h).children("Status"),
-                VirtualListTableHead(h, { class: "text-right" }).children("Amount")
+                virtualList.head(h.th).children("Invoice"),
+                virtualList.head(h.th).children("Customer"),
+                virtualList.head(h.th).children("Status"),
+                virtualList.head(h.th.class("text-right")).children("Amount")
               )
             ),
-            VirtualListTableBody(h, virtualList).children(
+            virtualList.body(h.tbody).children(
               virtualList.items.map((index) => {
                 const invoice = invoices[index]!
-                return VirtualListTableRow(h, virtualList, { index, key: invoice.id }).children(
-                  VirtualListTableCell(h, { class: "font-mono text-xs" }).children(invoice.id),
-                  VirtualListTableCell(h).children(invoice.customer),
-                  VirtualListTableCell(h).children(
+                return virtualList.row({ element: h.tr.key(invoice.id), index }).children(
+                  virtualList.cell(h.td.class("font-mono text-xs")).children(invoice.id),
+                  virtualList.cell(h.td).children(invoice.customer),
+                  virtualList.cell(h.td).children(
                     h.span
                       .class(
                         invoice.status === "Failed"
@@ -66,7 +57,7 @@ export const VirtualListTable = Html.component({
                       )
                       .children(invoice.status)
                   ),
-                  VirtualListTableCell(h, { class: "text-right tabular-nums" }).children(money.format(invoice.amount))
+                  virtualList.cell(h.td.class("text-right tabular-nums")).children(money.format(invoice.amount))
                 )
               })
             )

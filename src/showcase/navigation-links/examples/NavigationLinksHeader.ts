@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { NavigationLinks } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { NavigationLinksItem, NavigationLinksLink, NavigationLinksList, NavigationLinksRoot } from "#ui/navigation-links"
+import { NavigationLinks } from "#ui/navigation-links"
 
 const NavigationLinksHeaderMessage = UiSchema.TaggedEnum({
   ClickedLink: { path: Schema.String }
@@ -33,11 +32,11 @@ export const NavigationLinksHeader = Html.component({
       NavigationLinks(h, {
         key,
         view: (navigationLinks) =>
-          NavigationLinksRoot(h, navigationLinks, { label }).children(
-            NavigationLinksList(h, navigationLinks).children(
+          navigationLinks.root(h.nav).attr("aria-label", label).children(
+            navigationLinks.list(h.ul).children(
               pages.map((page) =>
-                NavigationLinksItem(h, navigationLinks, { key: page.path }).children(
-                  NavigationLinksLink(h, navigationLinks, { href: page.path, active: page.path === model.path })
+                navigationLinks.item(h.li.key(page.path)).children(
+                  navigationLinks.link({ element: h.a.attr("href", page.path), active: page.path === model.path })
                   .on("click", NavigationLinksHeaderMessage.ClickedLink({ path: page.path }), { preventDefault: "always" })
                   .children(page.label)
                 )

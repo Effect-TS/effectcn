@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { ToggleGroup } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { ToggleGroupItem, ToggleGroupRoot } from "#ui/toggle-group"
+import { ToggleGroup } from "#ui/toggle-group"
 
 const ToggleGroupVerticalMessage = UiSchema.TaggedEnum({
   ToggledTool: { value: Schema.Array(Schema.String) }
@@ -27,13 +26,13 @@ export const ToggleGroupVertical = Html.component({
   view: (h, model) =>
     // A vertical group moves with Down and Up instead of Right and Left.
     ToggleGroup(h, {
-      props: { value: model.tool, items: tools.map(({ value }) => ({ value })), orientation: "vertical" },
+      props: { value: model.tool, items: tools.map(({ value }) => ({ value })), orientation: "vertical", variant: "outline" },
       onEmit: { Toggled: ({ value }) => ToggleGroupVerticalMessage.ToggledTool({ value }) },
       view: (toggleGroup) =>
-        ToggleGroupRoot(h, toggleGroup, { variant: "outline" }).attr("aria-label", "Tool")
+        toggleGroup.root(h.div).attr("aria-label", "Tool")
           .children(
             tools.map(({ d, label, value }) =>
-              ToggleGroupItem(h, toggleGroup, { value }).children(
+              toggleGroup.item({ element: h.button, value }).children(
                 h.el("svg")
                   .attrs({
                     viewBox: "0 0 24 24",

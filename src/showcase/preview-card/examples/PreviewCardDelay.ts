@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { PreviewCard } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { PreviewCardLink, PreviewCardPopup, PreviewCardPositioner } from "#ui/preview-card"
+import { PreviewCard } from "#ui/preview-card"
 
 const Speed = Schema.Literals(["instant", "default", "patient"])
 
@@ -33,7 +32,7 @@ export const PreviewCardDelay = Html.component({
       ...speeds.map(({ closeDelay, delay, label, speed }) =>
         PreviewCard(h, {
           key: speed,
-          props: { open: model.open.includes(speed), sideOffset: 8 },
+          props: { open: model.open.includes(speed), sideOffset: 8, size: "sm" },
           onEmit: {
             RequestedOpen: () => PreviewCardDelayMessage.RequestedOpenPreviewCard({ speed }),
             RequestedClose: () => PreviewCardDelayMessage.RequestedClosePreviewCard({ speed }),
@@ -42,10 +41,10 @@ export const PreviewCardDelay = Html.component({
           view: (previewCard) =>
             h.span(
               // The delays belong to the trigger, so two links to one card can differ.
-              PreviewCardLink(h, previewCard, { href: `#${speed}`, delay, closeDelay }).children(label),
+              previewCard.trigger({ element: h.a.attr("href", `#${speed}`), delay, closeDelay }).children(label),
               previewCard.portal(h.div)?.children(
-                PreviewCardPositioner(h, previewCard).children(
-                  PreviewCardPopup(h, previewCard, { size: "sm" }).children(
+                previewCard.positioner(h.div).children(
+                  previewCard.popup(h.div).children(
                     h.strong(label),
                     h.p(`Opens after ${delay} ms and closes ${closeDelay} ms after the pointer leaves.`)
                   )

@@ -74,17 +74,21 @@ export const showcase: Showcase = {
     { name: "snapTrigger", description: "A <button> that moves the drawer to its next snap point." },
     { name: "snapStatus", description: "A <div> live region for the current snap point." },
     { name: "title, description, close, initialFocus, finalFocus", description: "As for a Dialog." },
+    { name: "handle", description: "Any element, drawn as the grab bar at the top of a bottom sheet." },
+    { name: "column", description: "Any element, the column inside the popup, kept to a readable width." },
+    { name: "header / footer", description: "Any element, laid out for the title and description, and for the actions." },
     { name: "indent (DrawerProvider)", description: "A <div> around the page, with data-active while a drawer below the provider is open." },
     { name: "indentBackground (DrawerProvider)", description: "A <div> behind the indent." }
   ],
   props: [
+    { name: "size", type: "\"auto\" | \"full\"", description: "The popup's height. \"full\" gives a bottom sheet its full height, which snap points need." },
     { name: "open", type: "boolean", description: "Whether the drawer shows. Required: the consumer owns it." },
     { name: "swipeDirection", type: "\"up\" | \"down\" | \"left\" | \"right\"", description: "The direction a swipe dismisses the drawer in, and so its edge. \"down\" by default." },
     { name: "snapPoints", type: "Array<number | string>", description: "The heights the drawer rests at, lowest first: a fraction of the viewport up to 1, pixels, or \"320px\" / \"20rem\"." },
     { name: "snapPoint", type: "number | string | null", description: "The snap point the drawer rests at, controlled like open." },
     { name: "snapToSequentialPoints", type: "boolean", description: "A fast swipe doesn't skip snap points." },
     { name: "modal", type: "boolean | \"trap-focus\"", description: "As for a Dialog. true by default." },
-    { name: "topLayer", type: "boolean", description: "false draws the drawer in place, sliding in from an edge of the element its viewport fills." },
+    { name: "topLayer", type: "boolean", description: "false draws the drawer in place: its backdrop and viewport fill the nearest positioned ancestor, and it slides in from its edge." },
     { name: "virtualKeyboard", type: "boolean", description: "The viewport follows the software keyboard." }
   ],
   events: [

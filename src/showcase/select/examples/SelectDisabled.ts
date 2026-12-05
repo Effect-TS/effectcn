@@ -1,8 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Select } from "@effect/ui-kit"
 import { Schema } from "effect"
-import { SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectLabel, SelectPopup, SelectPositioner, SelectTrigger, SelectValue } from "#ui/select"
+import { Select } from "#ui/select"
 
 const regions = [
   { value: "fra1", label: "Frankfurt (fra1)" },
@@ -51,17 +50,17 @@ export const SelectDisabled = Html.component({
           },
           view: (select) =>
             h.div.class("flex flex-col").children(
-              SelectLabel(h, select).children(label),
-              SelectTrigger(h, select, { class: "w-full" }).children(
-                SelectValue(h, select),
-                SelectIcon(h, select)
+              select.label(h.div).children(label),
+              select.trigger(h.button.class("w-full")).children(
+                select.value(h.span),
+                select.icon(h.span)
               ),
-              SelectPositioner(h, select).children(
-                SelectPopup(h, select).children(
+              select.positioner(h.div).children(
+                select.popup(h.div).children(
                   regions.map(({ label, value }) =>
-                    SelectItem(h, select, { value }).children(
-                      SelectItemText(h, select).children(label),
-                      SelectItemIndicator(h, select, { value })
+                    select.item({ element: h.div, value }).children(
+                      select.itemText(h.div).children(label),
+                      select.itemIndicator({ element: h.span, value })
                     )
                   )
                 )

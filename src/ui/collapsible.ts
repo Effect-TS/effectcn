@@ -1,9 +1,8 @@
 import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { Collapsible } from "@effect/ui-kit"
-import { cn } from "#lib/cn"
-
-type CollapsibleParts = Component.Headless.Parts<typeof Collapsible>
+import { Html } from "@effect/ui/html"
+import { Collapsible as KitCollapsible, CollapsibleEvents, CollapsibleProps as KitCollapsibleProps } from "@effect/ui-kit"
+import { Schema } from "effect"
+import { styled } from "#lib/cn"
 
 const triggerBase = "text-[13px] font-medium transition-colors duration-150 " +
   "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 [&_svg]:size-[15px] [&_svg]:shrink-0"
@@ -19,39 +18,50 @@ const triggerVariants = {
     "hover:text-foreground hover:underline"
 } as const
 
-export type CollapsibleTriggerVariant = keyof typeof triggerVariants
+const CollapsibleVariant = Schema.Literals(["row", "icon", "link"])
+export type CollapsibleVariant = typeof CollapsibleVariant.Type
 
-interface ClassOption {
-  readonly class?: string | undefined
-}
-
-/** The `<div>` around the trigger and the panel. */
-export const CollapsibleRoot = <Msg>(h: Html.H<Msg>, collapsible: CollapsibleParts, options: ClassOption = {}) =>
-  collapsible.root(h.div.class(cn("w-full", options.class)))
+/** The kit's Collapsible props, and the trigger's `variant`. */
+const CollapsibleProps = Schema.Struct({ ...KitCollapsibleProps.fields, variant: Schema.optional(CollapsibleVariant) })
+export type CollapsibleProps = typeof CollapsibleProps.Type
 
 /**
- * The button that opens and closes the panel: a full-width `row` with a chevron,
- * a square `icon` button, or a quiet `link`.
+ * The kit's Collapsible with every part styled. It takes the same props and
+ * emits the same events. `variant` picks the trigger: a full-width `row` with
+ * a chevron, a square `icon` button, or a quiet `link`.
  */
-export const CollapsibleTrigger = <Msg>(
-  h: Html.H<Msg>,
-  collapsible: CollapsibleParts,
-  options: ClassOption & { readonly variant?: CollapsibleTriggerVariant | undefined } = {}
-) =>
-  collapsible.trigger(
-    h.button.class(cn(triggerBase, triggerVariants[options.variant ?? "row"], options.class))
-  )
+export const Collapsible = Html.component({
+  name: "Collapsible",
+  props: CollapsibleProps,
+  model: Schema.Struct({}),
+  message: CollapsibleEvents,
+  events: CollapsibleEvents
+}).make({
+  init: () => ({}),
+  update: ($, event) => $.emit(event),
+  parts: (p) => {
+    const { variant = "row", ...props } = p.props
+    return p.child(KitCollapsible, {
+      props,
+      onEmit: (event) => event,
+      parts: (collapsible) => ({
+        ...collapsible,
+        variant,
+        root: styled(collapsible.root, "w-full"),
+        trigger: styled(collapsible.trigger, triggerBase, triggerVariants[variant]),
+        /**
+         * The panel, whose height animates from the kit's `--collapsible-panel-height`.
+         * Keep padding on its children, so it can shrink to nothing.
+         */
+        panel: styled(
+          collapsible.panel,
+          "h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-200 ease-out " +
+            "data-[starting-style]:h-0 data-[ending-style]:h-0"
+        )
+      })
+    })
+  }
+})
 
-/**
- * The panel, whose height animates from the kit's `--collapsible-panel-height`.
- * `undefined` once it has closed, so chain with `?.children(...)`. Keep padding
- * on its children, so it can shrink to nothing.
- */
-export const CollapsiblePanel = <Msg>(h: Html.H<Msg>, collapsible: CollapsibleParts, options: ClassOption = {}) =>
-  collapsible.panel(
-    h.div.class(cn(
-      "h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-200 ease-out " +
-        "data-[starting-style]:h-0 data-[ending-style]:h-0",
-      options.class
-    ))
-  )
+/** What a `Collapsible`'s `view` closure receives. */
+export type CollapsibleParts = Component.Headless.Parts<typeof Collapsible>

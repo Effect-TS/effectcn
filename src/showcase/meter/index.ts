@@ -30,14 +30,14 @@ export const showcase: Showcase = {
     {
       id: "thresholds",
       title: "Thresholds",
-      description: "The meter has no states, so the level option colours the fill from the Model's value.",
+      description: "The meter has no states, so the level prop colours the fill from the Model's value.",
       code: meterThresholdsCode,
       render: (h) => MeterThresholds(h, {})
     },
     {
       id: "sizes",
       title: "Sizes",
-      description: "Three track heights from the size option of the root.",
+      description: "Three track heights from the size prop.",
       code: meterSizesCode,
       render: (h) => MeterSizes(h, {})
     },
@@ -58,7 +58,7 @@ export const showcase: Showcase = {
     {
       id: "ring",
       title: "Ring",
-      description: "MeterRing skips the indicator and draws a ring from meter.percentage.",
+      description: "The ring part skips the indicator and draws a ring from meter.percentage.",
       code: meterBatteryCode,
       render: (h) => MeterBattery(h, {})
     }
@@ -69,15 +69,18 @@ export const showcase: Showcase = {
     { name: "value", description: "A <span> that shows the value text when it has no children." },
     { name: "track", description: "The <div> the indicator fills." },
     { name: "indicator", description: "The <div> inside the track, whose width the kit sets." },
+    { name: "ring", description: "A <div> root drawn as a ring from the percentage, in place of root, track and indicator." },
     { name: "percentage, valueText", description: "Plain values, for a vertical meter or a ring." }
   ],
   props: [
+    { name: "size", type: "\"sm\" | \"md\" | \"lg\"", description: "The track's height. \"md\" by default." },
+    { name: "level", type: "\"low\" | \"medium\" | \"high\"", description: "Colours the fill: success, warning or destructive. The brand colour when left out." },
     { name: "value", type: "number", description: "The measurement. Required. A value outside the range is clamped to it." },
     { name: "min", type: "number", description: "The start of the range. 0 by default." },
     { name: "max", type: "number", description: "The end of the range. 100 by default." },
     { name: "valueText", type: "string", description: "The text for aria-valuetext and the value part. The rounded percentage when left out." }
   ],
   dataAttributes: [
-    { name: "(none)", description: "A meter has no states to style. The ui file writes data-size and data-level on the root from its options." }
+    { name: "(none)", description: "A meter has no states to style. The ui file writes data-size and data-level on the root from its size and level props." }
   ]
 }

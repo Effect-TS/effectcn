@@ -1,63 +1,86 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { ContextMenuParts, Menu } from "@effect/ui-kit"
-import { cn } from "#lib/cn"
-import {
-  MenuCheckboxItem,
-  MenuGroup,
-  MenuItem,
-  MenuLabel,
-  MenuLinkItem,
-  MenuPopup,
-  MenuPositioner,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuShortcut,
-  MenuSubTrigger
-} from "#ui/menu"
-
-type MenuParts = Component.Headless.Parts<typeof Menu>
+import type { View } from "@effect/ui"
+import type { ContextMenuEvents, ContextMenuProps, MenuEvents, MenuProps } from "@effect/ui-kit"
+import type * as AsyncResult from "effect/reactivity/AsyncResult"
+import * as Struct from "effect/Struct"
+import { styled } from "#lib/cn"
+import { Menu, type MenuParts } from "#ui/menu"
 
 /**
- * The area a right click or a long press opens the menu over. It has no look of
- * its own beyond a focus ring: pass the area's classes as `class`, and an `id`
- * when several triggers share one menu, which also keys the element.
+ * What a `ContextMenu`'s `view` gets: the styled `Menu`'s parts, with the area
+ * that opens it as `trigger` and without the parts for a button, a submenu
+ * trigger, a viewport and a filter.
  */
-export const ContextMenuTrigger = <Msg>(
-  h: Html.H<Msg>,
-  contextMenu: Pick<ContextMenuParts, "trigger">,
-  options: { readonly class?: string | undefined; readonly id?: string | undefined } = {}
-) =>
-  contextMenu.trigger(
-    (options.id === undefined ? h.div : h.div.key(options.id))
-      .class(cn(
-        "outline-none select-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-ring",
-        options.class
-      ))
-      .attr("id", options.id)
-  )
+export type ContextMenuParts =
+  & Omit<
+    MenuParts,
+    | "trigger"
+    | "chevron"
+    | "contextTrigger"
+    | "submenuTrigger"
+    | "viewport"
+    | "list"
+    | "input"
+    | "clear"
+    | "empty"
+    | "nested"
+    | "nothingMatches"
+    | "transitioning"
+    | "activationDirection"
+  >
+  & { readonly trigger: MenuParts["contextTrigger"] }
+
+const omitted = [
+  "trigger",
+  "chevron",
+  "contextTrigger",
+  "submenuTrigger",
+  "viewport",
+  "list",
+  "input",
+  "clear",
+  "empty",
+  "nested",
+  "nothingMatches",
+  "transitioning",
+  "activationDirection"
+] as const
+
+const handlers = <Msg>(
+  onEmit: View.Child.Options<ContextMenuProps, ContextMenuEvents, Msg>["onEmit"]
+): View.Child.Options<MenuProps, MenuEvents, Msg>["onEmit"] =>
+  onEmit === undefined
+    ? undefined
+    : typeof onEmit === "function"
+    ? (event) => event._tag === "RequestedQuery" ? undefined : onEmit(event)
+    : { ...onEmit, RequestedQuery: () => undefined }
 
 /**
- * The item of the context menu that opens `submenu`, a `Menu` with `parentItem`
- * drawn inside the popup.
+ * The kit's ContextMenu with the styled `Menu`'s parts. Call it as the kit's:
+ * the `view` draws the area with `contextMenu.trigger(h.div.class(...))`, which
+ * a right click or a long press opens the menu over, and the menu with
+ * `contextMenu.positioner` and the items inside it. Give each of several
+ * triggers an `id` (and a `key`): `RequestedOpen` reports which one.
  */
-export const ContextMenuSubTrigger = <Msg>(
-  h: Html.H<Msg>,
-  contextMenu: Pick<ContextMenuParts, "item">,
-  submenu: Pick<MenuParts, "submenuTrigger">,
-  options: { readonly value: string; readonly inset?: boolean | undefined; readonly class?: string | undefined }
-) => MenuSubTrigger(h, contextMenu, submenu, options)
-
-// The popup and the items are a Menu's: each helper takes the context menu's parts, or a submenu's.
-export const ContextMenuPositioner = MenuPositioner
-export const ContextMenuPopup = MenuPopup
-export const ContextMenuItem = MenuItem
-export const ContextMenuLinkItem = MenuLinkItem
-export const ContextMenuCheckboxItem = MenuCheckboxItem
-export const ContextMenuRadioGroup = MenuRadioGroup
-export const ContextMenuRadioItem = MenuRadioItem
-export const ContextMenuGroup = MenuGroup
-export const ContextMenuLabel = MenuLabel
-export const ContextMenuSeparator = MenuSeparator
-export const ContextMenuShortcut = MenuShortcut
+export const ContextMenu = <Msg, RV = never, RF = never>(
+  h: View.Helper<Msg, unknown>,
+  options:
+    & View.Child.Options<ContextMenuProps, ContextMenuEvents, NoInfer<Msg>>
+    & {
+      /** Shown if the context menu fails, until its key changes. Without it, it is blank. */
+      readonly fallback?: ((result: AsyncResult.Failure<never, unknown>) => View.Content<NoInfer<Msg>, RF>) | undefined
+      /** The context menu's whole view, from its parts. */
+      readonly view: (parts: ContextMenuParts) => View.Content<NoInfer<Msg>, RV>
+    }
+): ReturnType<typeof Menu<Msg, RV, RF>> =>
+  Menu<Msg, RV, RF>(h, {
+    ...options,
+    onEmit: handlers(options.onEmit),
+    view: (menu) =>
+      options.view({
+        ...Struct.omit(menu, omitted),
+        trigger: styled(
+          menu.contextTrigger,
+          "outline-none select-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-ring"
+        )
+      })
+  })
