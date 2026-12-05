@@ -1,18 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Dialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DialogBackdrop,
-  DialogCloseIcon,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogTitle,
-  DialogViewport
-} from "#ui/dialog"
+import { Dialog } from "#ui/dialog"
 
 const DialogBasicMessage = UiSchema.TaggedEnum({
   RequestedOpenDialog: {},
@@ -41,20 +31,20 @@ export const DialogBasic = Html.component({
         h.div(
           dialog.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children("Share project"),
           dialog.portal(h.div)?.children(
-            DialogBackdrop(h, dialog),
-            DialogViewport(h, dialog).children(
-              DialogPopup(h, dialog).children(
-                DialogHeader(h).children(
-                  DialogTitle(h, dialog).children("Share this project"),
-                  DialogDescription(h, dialog).children(
+            dialog.backdrop(h.div),
+            dialog.viewport(h.div).children(
+              dialog.popup(h.div).children(
+                dialog.header(h.div).children(
+                  dialog.title(h.h2).children("Share this project"),
+                  dialog.description(h.p).children(
                     "Anyone with the link can view the project. Only members can edit it."
                   )
                 ),
-                DialogFooter(h).children(
+                dialog.footer(h.div).children(
                   dialog.close(h.button.class(buttonVariants({ variant: "outline" }))).children("Cancel"),
                   dialog.close(h.button.class(buttonVariants())).children("Copy link")
                 ),
-                DialogCloseIcon(h, dialog)
+                dialog.closeIcon(h.button)
               )
             )
           )

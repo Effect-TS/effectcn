@@ -1,17 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Dialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DialogBackdrop,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogTitle,
-  DialogViewport
-} from "#ui/dialog"
+import { Dialog } from "#ui/dialog"
 
 const DialogNestedMessage = UiSchema.TaggedEnum({
   RequestedOpenSettings: {},
@@ -47,16 +38,16 @@ export const DialogNested = Html.component({
         h.div(
           outerDialog.trigger(h.button.class(buttonVariants({ variant: "outline" }))).children("Workspace settings"),
           outerDialog.portal(h.div)?.children(
-            DialogBackdrop(h, outerDialog),
-            DialogViewport(h, outerDialog).children(
-              DialogPopup(h, outerDialog).children(
-                DialogHeader(h).children(
-                  DialogTitle(h, outerDialog).children("Workspace settings"),
-                  DialogDescription(h, outerDialog).children(
+            outerDialog.backdrop(h.div),
+            outerDialog.viewport(h.div).children(
+              outerDialog.popup(h.div).children(
+                outerDialog.header(h.div).children(
+                  outerDialog.title(h.h2).children("Workspace settings"),
+                  outerDialog.description(h.p).children(
                     `Settings were reset ${model.resets} ${model.resets === 1 ? "time" : "times"}.`
                   )
                 ),
-                DialogFooter(h, { class: "justify-between" }).children(
+                outerDialog.footer(h.div.class("justify-between")).children(
                   // Drawn inside the outer popup, so it is nested: it gets no backdrop
                   // of its own, and only it hears Escape while it is open.
                   Dialog(h, {
@@ -73,15 +64,15 @@ export const DialogNested = Html.component({
                           "Reset to defaults"
                         ),
                         innerDialog.portal(h.div)?.children(
-                          DialogViewport(h, innerDialog).children(
-                            DialogPopup(h, innerDialog, { size: "sm" }).children(
-                              DialogHeader(h).children(
-                                DialogTitle(h, innerDialog).children("Reset every setting?"),
-                                DialogDescription(h, innerDialog).children(
+                          innerDialog.viewport(h.div).children(
+                            innerDialog.popup(h.div).children(
+                              innerDialog.header(h.div).children(
+                                innerDialog.title(h.h2).children("Reset every setting?"),
+                                innerDialog.description(h.p).children(
                                   "Members keep their access. Everything else goes back to its default."
                                 )
                               ),
-                              DialogFooter(h).children(
+                              innerDialog.footer(h.div).children(
                                 innerDialog.close(h.button.class(buttonVariants({ variant: "outline" }))).children(
                                   "Cancel"
                                 ),

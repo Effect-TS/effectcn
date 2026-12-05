@@ -1,17 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
-import { Dialog } from "@effect/ui-kit"
 import { Schema } from "effect"
 import { buttonVariants } from "#ui/button"
-import {
-  DialogBackdrop,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogTitle,
-  DialogViewport
-} from "#ui/dialog"
+import { Dialog } from "#ui/dialog"
 
 const DialogUnsavedChangesMessage = UiSchema.TaggedEnum({
   RequestedOpenDialog: {},
@@ -64,12 +55,12 @@ export const DialogUnsavedChanges = Html.component({
           ),
           h.p.class("m-0 text-xs text-muted-foreground tabular-nums").children(model.saved === "" ? "No note yet" : `Note: ${model.saved}`),
           dialog.portal(h.div)?.children(
-            DialogBackdrop(h, dialog),
-            DialogViewport(h, dialog).children(
-              DialogPopup(h, dialog).children(
-                DialogHeader(h).children(
-                  DialogTitle(h, dialog).children("Note"),
-                  DialogDescription(h, dialog).children(
+            dialog.backdrop(h.div),
+            dialog.viewport(h.div).children(
+              dialog.popup(h.div).children(
+                dialog.header(h.div).children(
+                  dialog.title(h.h2).children("Note"),
+                  dialog.description(h.p).children(
                     "Type something, then press Escape or click outside."
                   )
                 ),
@@ -96,7 +87,7 @@ export const DialogUnsavedChanges = Html.component({
                         .children("Discard")
                     )
                   )
-                  : DialogFooter(h).children(
+                  : dialog.footer(h.div).children(
                     dialog.close(h.button.class(buttonVariants({ variant: "outline" }))).children("Cancel"),
                     h.button.class(buttonVariants()).on("click", DialogUnsavedChangesMessage.ClickedSave()).children("Save")
                   )

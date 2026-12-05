@@ -54,7 +54,7 @@ their shape.
 
 ## The ui file: `src/ui/<slug>.ts`
 
-This is what a user copies into their project. It imports only `@effect/ui-kit`,
+This is what a user copies into their project. It imports only `@effect/ui-kit`, `effect`,
 `@effect/ui` / `@effect/ui/html` types, `#lib/cn`, and other `#ui/*` files when
 it truly builds on them. It holds every Tailwind class of the component, so
 examples and consumers write almost none.
@@ -65,21 +65,37 @@ Pick the shape by what the kit gives you:
   with the same name and call shape that adds the classes and `variant` /
   `size` / `class` options, as `Button` in `src/ui/button.ts`, plus a
   `<name>Variants()` recipe when other elements should be able to take the look.
-- **Kit headless component with parts** (Dialog, Select, Tabs...): the consumer
-  still calls the kit component and applies its parts, so export styled
-  **part helpers** that take `h` and the kit's parts object and return the
-  finished builder, so a consumer writes
-  `DialogContent(h, dialog).children(DialogTitle(h, dialog).children("Settings"), ...)`
-  instead of repeating class strings, e.g.
-  `export const DialogTitle = <Msg>(h: Html.H<Msg>, dialog: DialogParts<Msg>) => dialog.title(h.h2.class("text-base font-semibold"))`.
-  Type the parts argument from the kit (find or derive the parts type, e.g.
-  the parameter type of the kit component's `view` option); if a helper's
-  generics fight you, fall back to exporting a typed const of class strings per
-  part (`export const dialogClasses = { backdrop: "...", popup: "..." } as const`)
-  and let examples write `dialog.popup(h.div.class(dialogClasses.popup))`.
-  Use one approach consistently within a file. Re-export nothing from the kit:
-  examples import the kit component from `@effect/ui-kit` and the styled
-  helpers from `#ui/<slug>`.
+- **Kit headless component with parts** (Dialog, Select, Tabs...): export a
+  headless component **with the kit's name** that builds on the kit's with
+  `p.child` and hands the consumer the kit's parts already styled, so an
+  example imports only `Dialog` from `#ui/dialog` and writes
+  `dialog.popup(h.div).children(dialog.title(h.h2).children("Settings"))`.
+  `src/ui/dialog.ts` is the reference; copy its shape:
+  - `props`: the kit's props schema, plus the look's options (`size`,
+    `variant`) as optional literals. `parts` takes them off `p.props` and
+    passes the rest to the kit.
+  - `model: Schema.Struct({})`, `message` and `events` both the kit's events
+    schema, `update: ($, event) => $.emit(event)`, and
+    `onEmit: (event) => event`: the consumer hears the kit's events unchanged.
+  - Wrap each of the kit's parts with `styled(kit.part, "classes", ...)` from
+    `#lib/cn`. It keeps the part's exact type (tag, arguments, requirements,
+    `undefined` from an optional part), and the consumer's own classes win
+    over its defaults through `cn`, wherever they chain them. Never restate a
+    part's signature by hand (`<B extends View.PartTarget<"div">>(element: B) => ...`)
+    just to add classes.
+  - Layout with no behaviour of its own (a dialog's header and footer) is a
+    part too: `header: layout("flex flex-col gap-1.5")`, applied as
+    `dialog.header(h.div)`.
+  - Spread the kit's parts first (`...dialog`) so states such as `open` and
+    parts you don't restyle pass through.
+  - A part that adds markup can't create elements (there is no `h` in
+    `parts`): draw icons with CSS (`before:` / `after:`), or keep a plain
+    function that takes `h` for that one piece.
+  - Export `<Name>Parts = Component.Headless.Parts<typeof <Name>>` for
+    functions that take the parts.
+  Examples import the component from `#ui/<slug>`, not `@effect/ui-kit`;
+  import the kit only for what the file doesn't wrap (schemas, other
+  components).
 - Every helper accepts an optional `class` (merged with `cn`) where overriding
   makes sense, and `variant` / `size` options where the component has them.
 

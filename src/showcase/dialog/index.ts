@@ -81,10 +81,14 @@ export const showcase: Showcase = {
     { name: "title", description: "A heading, <h1> to <h6>, that labels it." },
     { name: "description", description: "A <p> that describes it." },
     { name: "close", description: "A <button> that asks it to close." },
+    { name: "closeIcon", description: "The close button as a small × in the popup's corner, labelled Close." },
+    { name: "header / footer", description: "Any element, laid out for the title and description, and for the actions." },
+    { name: "body / scrollBody", description: "Any element for the content between them. scrollBody scrolls when the dialog is taller than the screen." },
     { name: "initialFocus", description: "Any element, focused when it opens." },
     { name: "finalFocus", description: "Any element, focused when it closes instead of the trigger." }
   ],
   props: [
+    { name: "size", type: "\"sm\" | \"default\" | \"lg\" | \"full\"", description: "The popup's width. \"full\" fills the screen." },
     { name: "open", type: "boolean", description: "Whether the dialog shows. Required: the consumer owns it." },
     { name: "modal", type: "boolean | \"trap-focus\"", description: "true by default. \"trap-focus\" keeps Tab inside but leaves the page usable, false does neither." },
     { name: "disablePointerDismissal", type: "boolean", description: "A press outside the popup doesn't ask to close." },
