@@ -156,7 +156,7 @@ export const App = Html.component({
               "data-for-mode": "light"
             }).on("click", AppMessage.ClickedDarkMode()).children(Icon(h, "moon")),
             h.a.class("icon-button").attrs({
-              href: "https://github.com/Effect-TS/ui",
+              href: "https://github.com/Effect-TS/effectcn",
               target: "_blank",
               rel: "noreferrer",
               "aria-label": "Effect UI on GitHub"
