@@ -1,6 +1,6 @@
-import { Mount } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Positioning } from "@effect/ui-kit"
+import { Mount } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Positioning } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 type ClassOption = { readonly class?: string | undefined }

@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { PreviewCard, PreviewCardSide } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { PreviewCard, PreviewCardSide } from "effect/ui/kit"
 import { Schema } from "effect"
 import { PreviewCardArrow, PreviewCardLink, PreviewCardPopup, PreviewCardPositioner } from "#ui/preview-card"
 

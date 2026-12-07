@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { FileDrop } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import type { FileDrop } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 import { type ButtonSize, type ButtonVariant, buttonVariants } from "#ui/button"
 

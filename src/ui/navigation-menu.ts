@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { NavigationMenu } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import type { NavigationMenu } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 /** What a `NavigationMenu`'s `view` closure receives. */

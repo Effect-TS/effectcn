@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html"
-import { Switch as KitSwitch, type SwitchProps } from "@effect/ui-kit"
+import type { Html } from "effect/ui/html"
+import { Switch as KitSwitch, type SwitchProps } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 const sizes = {

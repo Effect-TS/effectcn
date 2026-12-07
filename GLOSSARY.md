@@ -25,8 +25,8 @@ spacing. A project picks one Style; each Component file it installs is written
 in that Style alone. Distinct from a theme, which only sets colours.
 
 **Kit snapshot**
-The exact build of `@effect/ui` and `@effect/ui-kit` that the Registry's items
-were checked against. A project should use the same one.
+The exact `effect` version (which carries `effect/ui` and `effect/ui/kit`) that
+the Registry's items were checked against. A project should use the same one.
 
 **Installation guide**
 The manual steps that make a project ready to receive Registry items. Setup is

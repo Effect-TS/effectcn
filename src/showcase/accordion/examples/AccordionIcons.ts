@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Accordion, AccordionItem } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Accordion, AccordionItem } from "effect/ui/kit"
 import { Schema } from "effect"
 import {
   AccordionContent,
@@ -19,7 +19,7 @@ const steps = [
   {
     id: "install",
     title: "Install the packages",
-    body: "Add @effect/ui and @effect/ui-kit to the project.",
+    body: "Add effect 4.2 to the project: Effect UI ships inside it.",
     icon: "M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"
   },
   {

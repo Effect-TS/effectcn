@@ -1,5 +1,5 @@
-import type { View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import type { View } from "effect/ui"
+import type { Html } from "effect/ui/html"
 import type { Code } from "./code.ts"
 
 /** One live example of a component: a title, its source, and how to render it. */
@@ -16,11 +16,11 @@ export interface ShowcaseExample {
   readonly layout?: "center" | "stretch"
 }
 
-/** A Showcase: the page of one `@effect/ui-kit` component. */
+/** A Showcase: the page of one `effect/ui/kit` component. */
 export interface Showcase {
   /** The URL segment, kebab-case: `alert-dialog`. */
   readonly slug: string
-  /** The export's name in `@effect/ui-kit`: `AlertDialog`. */
+  /** The export's name in `effect/ui/kit`: `AlertDialog`. */
   readonly name: string
   /** One sentence shown under the title. */
   readonly description: string
@@ -62,4 +62,4 @@ export const findShowcase = (slug: string): Showcase | undefined =>
   showcases.find((showcase) => showcase.slug === slug)
 
 export const sourceUrl = (showcase: Showcase): string =>
-  `https://github.com/Effect-TS/ui/blob/main/packages/ui-kit/src/${showcase.name}.ts`
+  `https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/${showcase.name}.ts`

@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { ContextMenu, Menu } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { ContextMenu, Menu } from "effect/ui/kit"
 import { Schema } from "effect"
 import { ContextMenuItem, ContextMenuPopup, ContextMenuPositioner, ContextMenuSeparator, ContextMenuSubTrigger, ContextMenuTrigger } from "#ui/context-menu"
 

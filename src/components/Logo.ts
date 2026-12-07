@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 
 /**
  * The effectcn mark: Effect's stacked layers, with the middle layer drawn in

@@ -1,6 +1,6 @@
-import { UiSchema, UiStruct } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Positioning } from "@effect/ui-kit"
+import { UiSchema, UiStruct } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Positioning } from "effect/ui/kit"
 import { Schema } from "effect"
 import { Positioner, PositionerPopup } from "#ui/positioning"
 

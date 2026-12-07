@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { OTPField } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { OTPField } from "effect/ui/kit"
 import { Redacted, Schema } from "effect"
 import { OTPFieldInput, OTPFieldRoot } from "#ui/otp-field"
 

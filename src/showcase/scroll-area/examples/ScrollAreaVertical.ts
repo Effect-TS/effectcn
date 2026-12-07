@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html"
-import { ScrollArea } from "@effect/ui-kit"
+import { Html } from "effect/ui/html"
+import { ScrollArea } from "effect/ui/kit"
 import { Schema } from "effect"
 import { ScrollAreaContent, ScrollAreaRoot, ScrollAreaScrollbar, ScrollAreaViewport } from "#ui/scroll-area"
 import { Separator } from "#ui/separator"

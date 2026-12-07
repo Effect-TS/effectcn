@@ -1,6 +1,6 @@
-import { Component, Mount } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { VirtualKeyboard } from "@effect/ui-kit"
+import { Component, Mount } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { VirtualKeyboard } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 type Options<Msg> = {

@@ -1,6 +1,6 @@
-import type { Component, View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { Slider } from "@effect/ui-kit"
+import type { Component, View } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import type { Slider } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 /** What the kit's `Slider` hands its `view` closure. */

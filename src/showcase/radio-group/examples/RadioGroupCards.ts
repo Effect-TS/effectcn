@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { RadioGroup } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { RadioGroup } from "effect/ui/kit"
 import { Schema } from "effect"
 import { RadioGroupIndicator, RadioGroupRadio, RadioGroupRoot } from "#ui/radio-group"
 

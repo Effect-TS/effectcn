@@ -100,9 +100,9 @@ const themeCss = async (root: string) => {
 
 /**
  * `cn` and the theme: tokens, every theme, and their mapping to Tailwind. It
- * installs `tailwind-merge` but not `@effect/ui`, `@effect/ui-kit` or
- * `effect`: the CLI would add them at its own version and re-pin the
- * project's Kit snapshot, so the Installation guide pins them instead.
+ * installs `tailwind-merge` but not `effect`, which carries Effect UI and
+ * its kit: the CLI would add it at its own version and re-pin the project's
+ * Kit snapshot, so the Installation guide pins it instead.
  */
 export const baseItem = async (root: string): Promise<RegistryItem> => {
   const { files, theme, css } = await themeCss(root)

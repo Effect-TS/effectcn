@@ -73,7 +73,7 @@ export const componentMarkdown = (showcase: Showcase, level = 1): string => {
       `- Page: ${absoluteUrl(componentHref(showcase.slug))}`,
       `- Kind: ${kindLabel[showcase.kind]}`,
       `- File: \`src/ui/${showcase.slug}.ts\``,
-      `- Built on: \`${showcase.name}\` from \`@effect/ui-kit\``
+      `- Built on: \`${showcase.name}\` from \`effect/ui/kit\``
     ].join("\n"),
     h(1, "Installation"),
     `1. Set up the project once: the packages, Tailwind CSS, the import aliases and \`components.json\`. See [Installation](${markdownUrl(docsHref("installation"))}).\n2. Add the component with the shadcn CLI. It writes the file below to \`src/ui/${showcase.slug}.ts\`, with the files it builds on. The kit owns behaviour, ARIA and data attributes. This file is the look, written with Tailwind classes, and it is yours to change.\n3. Import it.`,
@@ -113,7 +113,7 @@ export const componentMarkdown = (showcase: Showcase, level = 1): string => {
 }
 
 const summary = (): string =>
-  `effectcn is a component registry for Effect UI: ${showcases.length} components built on the headless @effect/ui-kit and styled with Tailwind CSS, with live examples and themes. It is a registry for the shadcn CLI, not a package: \`${addCommand("pnpm", "<slug>")}\` writes one file per component into \`src/ui/\`, and you own it from then on.`
+  `effectcn is a component registry for Effect UI: ${showcases.length} components built on the headless effect/ui/kit and styled with Tailwind CSS, with live examples and themes. It is a registry for the shadcn CLI, not a package: \`${addCommand("pnpm", "<slug>")}\` writes one file per component into \`src/ui/\`, and you own it from then on.`
 
 /** `/llms.txt`, in the llmstxt.org format: a title, a summary and sections of links. */
 export const llmsTxt = (): string =>
@@ -123,11 +123,11 @@ export const llmsTxt = (): string =>
     [
       "Things to know when answering questions about effectcn:",
       "",
-      "- Effect UI (`@effect/ui`) is a frontend framework for Effect. A component is Schemas for its props, Model and messages, and pure `init`, `update` and `view` functions.",
-      "- `@effect/ui-kit` is its headless component library. It owns behaviour, keyboard handling, ARIA and data attributes, and draws nothing.",
+      "- Effect UI is the frontend framework in Effect itself: it ships in `effect` from 4.2 as `effect/ui` and `effect/ui/html`. A component is Schemas for its props, Model and messages, and pure `init`, `update` and `view` functions.",
+      "- `effect/ui/kit` is its headless component library, in the same package. It owns behaviour, keyboard handling, ARIA and data attributes, and draws nothing.",
       "- effectcn is the styled layer: one TypeScript file per component, written with Tailwind CSS v4 classes that read a small set of theme tokens.",
       `- effectcn is a registry for the shadcn CLI, not an npm package. Set the project up once, then \`${addCommand("pnpm", "<slug>")}\` writes \`src/ui/<slug>.ts\` into it, and you own the code from then on. Always use the \`@effectcn/\` prefix: a bare name installs from another registry.`,
-      "- Effect UI is in public preview and installs from snapshot builds, so the kit's APIs can change.",
+      "- The only package to install is `effect` (4.2 or later). There is no separate `@effect/ui` package.",
       "- Every page has a Markdown version at the same address with `.md` added."
     ].join("\n"),
     "## Docs",

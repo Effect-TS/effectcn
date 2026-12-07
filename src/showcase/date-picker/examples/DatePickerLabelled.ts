@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { DatePicker, Field } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { DatePicker, Field } from "effect/ui/kit"
 import { DateTime, Schema } from "effect"
 import {
   DatePickerCalendar,

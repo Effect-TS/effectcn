@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { Calendar } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import type { Calendar } from "effect/ui/kit"
 import { DateTime } from "effect"
 import { cn } from "#lib/cn"
 

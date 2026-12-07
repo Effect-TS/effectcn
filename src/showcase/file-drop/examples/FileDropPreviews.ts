@@ -1,6 +1,6 @@
-import { Command, UiSchema } from "@effect/ui"
-import { Html, HtmlFiles } from "@effect/ui/html"
-import { FileDrop } from "@effect/ui-kit"
+import { Command, UiSchema } from "effect/ui"
+import { Html, HtmlFiles } from "effect/ui/html"
+import { FileDrop } from "effect/ui/kit"
 import { Array as Arr, Effect, Schema } from "effect"
 import { FileDropHint, FileDropIcon, FileDropTitle, FileDropTrigger, FileDropZone } from "#ui/file-drop"
 

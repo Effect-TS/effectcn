@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import counterCode from "../../snippets/Counter.ts?code"
 import createCode from "../../snippets/create.sh?code"
@@ -42,12 +42,18 @@ export const DocsPage = Html.component({
           h.header.class("page-header").children(
             h.h1.children("Introduction"),
             h.p.class("lead").children(
-              "effectcn is every @effect/ui-kit component as a styled file you add to your project: the code is the documentation."
+              "effectcn is every effect/ui/kit component as a styled file you add to your project: the code is the documentation."
             )
           ),
           h.p.children(
             h.a.attrs({ href: "https://ui.effect.website", target: "_blank", rel: "noreferrer" }).children("Effect UI"),
-            " is a frontend framework for Effect. A component is Schemas for its props, Model and messages, and pure ",
+            " is the frontend framework in Effect itself: since effect 4.2 it ships in the ",
+            h.code.children("effect"),
+            " package as ",
+            h.code.children("effect/ui"),
+            " and ",
+            h.code.children("effect/ui/html"),
+            ". A component is Schemas for its props, Model and messages, and pure ",
             h.code.children("init"),
             ", ",
             h.code.children("update"),
@@ -56,22 +62,22 @@ export const DocsPage = Html.component({
             " functions. It continues Foldkit."
           ),
           h.p.children(
-            h.code.children("@effect/ui-kit"),
-            " is its component library. Each component owns the behaviour, the keyboard handling, the ARIA and the data attributes, and draws nothing. You write the markup with your own ",
+            h.code.children("effect/ui/kit"),
+            " is its component library, in the same package. Each component owns the behaviour, the keyboard handling, the ARIA and the data attributes, and draws nothing. You write the markup with your own ",
             h.code.children("h"),
             " builders and style it."
           ),
           h.h2.id("what-is-effectcn").children("What is effectcn?"),
           h.p.children(
             `effectcn is a component library for Effect UI. It has ${showcases.length} components, from Accordion to Virtual List, each written as one TypeScript file that styles a headless `,
-            h.code.children("@effect/ui-kit"),
+            h.code.children("effect/ui/kit"),
             " component with Tailwind CSS classes."
           ),
           h.p.children(
             "It is built on three things: ",
-            h.code.children("@effect/ui"),
+            h.code.children("effect/ui"),
             " for components, ",
-            h.code.children("@effect/ui-kit"),
+            h.code.children("effect/ui/kit"),
             " for behaviour and accessibility, and Tailwind CSS v4 for the look. Colours, radius and shadows come from theme tokens, which are CSS custom properties."
           ),
           h.p.children(
@@ -110,7 +116,9 @@ export const DocsPage = Html.component({
             h.li.children(
               h.h2.children("Create the app"),
               h.p.children(
-                "Effect UI is in public preview and isn't on npm yet, so the packages install from snapshot builds. The template's ",
+                "Effect UI and its kit ship in ",
+                h.code.children("effect"),
+                ", so it is the only package to add. The template's ",
                 h.code.children("src"),
                 " folder goes: the steps below write a new one."
               ),

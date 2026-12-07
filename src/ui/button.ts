@@ -1,4 +1,4 @@
-import { Button as KitButton, type ButtonElement, type ButtonProps } from "@effect/ui-kit"
+import { Button as KitButton, type ButtonElement, type ButtonProps } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 const base =

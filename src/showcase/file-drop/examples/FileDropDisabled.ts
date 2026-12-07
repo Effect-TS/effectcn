@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html"
-import { FileDrop } from "@effect/ui-kit"
+import { Html } from "effect/ui/html"
+import { FileDrop } from "effect/ui/kit"
 import { Schema } from "effect"
 import { FileDropHint, FileDropTitle, FileDropTrigger, FileDropZone } from "#ui/file-drop"
 

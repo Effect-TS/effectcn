@@ -1,5 +1,5 @@
-import { Command, Component, Router, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Command, Component, Router, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { buttonVariants } from "#ui/button"
 import { Icon } from "./components/Icon.ts"
@@ -156,10 +156,10 @@ export const App = Html.component({
               "data-for-mode": "light"
             }).on("click", AppMessage.ClickedDarkMode()).children(Icon(h, "moon")),
             h.a.class("icon-button").attrs({
-              href: "https://github.com/Effect-TS/ui",
+              href: "https://github.com/Effect-TS/effectcn",
               target: "_blank",
               rel: "noreferrer",
-              "aria-label": "Effect UI on GitHub"
+              "aria-label": "effectcn on GitHub"
             }).children(Icon(h, "github"))
           )
         )
@@ -203,7 +203,7 @@ export const App = Html.component({
         h.p.children(
           "effectcn is built with ",
           h.a.attrs({ href: "https://ui.effect.website", target: "_blank", rel: "noreferrer" }).children("Effect UI"),
-          " and @effect/ui-kit. Not affiliated with Effectful Technologies."
+          ", which ships in effect itself. Not affiliated with Effectful Technologies."
         )
       )
     )

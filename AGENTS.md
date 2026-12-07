@@ -1,6 +1,7 @@
 # effectcn
 
-A component registry for `@effect/ui-kit`: every kit component gets a
+A component registry for `effect/ui/kit` (Effect UI's kit, which ships in
+`effect` from 4.2): every kit component gets a
 **Tailwind CSS code component** (`src/ui/<slug>.ts`) that people install with
 the shadcn CLI and then own, and a page with live examples in several
 variants, the code each example runs (Preview / Code tabs with copy), and
@@ -10,8 +11,10 @@ Words (see `GLOSSARY.md`): a component's page is its **Showcase**
 (`src/showcase/<slug>/`); the **Registry** is the install index the shadcn CLI
 reads, never a gallery page.
 
-Read `node_modules/@effect/ui/AGENTS.md` for the framework, and the JSDoc at the
-top of `node_modules/@effect/ui-kit/src/<Name>.ts` for each kit component. Those
+Read the "Building user interfaces with `effect/ui`" section of
+`node_modules/effect/AGENTS.md` and `node_modules/effect/ai-docs/src/90_ui/` for
+the framework, and the JSDoc at the top of
+`node_modules/effect/src/ui/kit/<Name>.ts` for each kit component. Those
 two are the only trustworthy documentation: Effect UI is new, so don't rely on
 memory or on the web.
 
@@ -54,8 +57,8 @@ their shape.
 
 ## The ui file: `src/ui/<slug>.ts`
 
-This is what a user copies into their project. It imports only `@effect/ui-kit`,
-`@effect/ui` / `@effect/ui/html` types, `#lib/cn`, and other `#ui/*` files when
+This is what a user copies into their project. It imports only `effect/ui/kit`,
+`effect/ui` / `effect/ui/html` types, `#lib/cn`, and other `#ui/*` files when
 it truly builds on them. It holds every Tailwind class of the component, so
 examples and consumers write almost none.
 
@@ -78,7 +81,7 @@ Pick the shape by what the kit gives you:
   part (`export const dialogClasses = { backdrop: "...", popup: "..." } as const`)
   and let examples write `dialog.popup(h.div.class(dialogClasses.popup))`.
   Use one approach consistently within a file. Re-export nothing from the kit:
-  examples import the kit component from `@effect/ui-kit` and the styled
+  examples import the kit component from `effect/ui/kit` and the styled
   helpers from `#ui/<slug>`.
 - Every helper accepts an optional `class` (merged with `cn`) where overriding
   makes sense, and `variant` / `size` options where the component has them.
@@ -116,8 +119,8 @@ Tailwind rules:
 One file per example, each exporting one `Html.component` with no props, whose
 name is unique in the whole app and starts with the kit component's name
 (`SwitchSizes`, `DialogNested`). The file is displayed as the example's code,
-so it must be complete and idiomatic: imports from `@effect/ui`,
-`@effect/ui/html`, `@effect/ui-kit`, `effect`, `#ui/<slug>` and other `#ui/*`
+so it must be complete and idiomatic: imports from `effect/ui`,
+`effect/ui/html`, `effect/ui/kit`, `effect`, `#ui/<slug>` and other `#ui/*`
 files that exist (`#ui/button` always does; prefer the component's own file and `#ui/button`).
 Layout around the component is plain Tailwind utilities
 (`flex items-center gap-2`). No `ui-*` or `demo-*` class names anywhere. No

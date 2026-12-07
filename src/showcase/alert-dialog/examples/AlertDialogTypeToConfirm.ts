@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { AlertDialog } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { AlertDialog } from "effect/ui/kit"
 import { Schema } from "effect"
 import { Button, buttonVariants } from "#ui/button"
 import {

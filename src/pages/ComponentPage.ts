@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { CodeBlock } from "../components/CodeBlock.ts"
 import { Example } from "../components/Example.ts"

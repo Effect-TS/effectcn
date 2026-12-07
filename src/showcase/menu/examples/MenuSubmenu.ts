@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Menu } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Menu } from "effect/ui/kit"
 import { Schema } from "effect"
 import { MenuChevron, MenuItem, MenuPopup, MenuPositioner, MenuSeparator, MenuSubTrigger, MenuTrigger } from "#ui/menu"
 
