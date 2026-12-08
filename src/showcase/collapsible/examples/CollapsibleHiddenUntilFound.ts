@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Collapsible, CollapsibleToggleReason } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Collapsible, CollapsibleToggleReason } from "effect/ui/kit"
 import { Schema } from "effect"
 import { CollapsiblePanel, CollapsibleRoot, CollapsibleTrigger } from "#ui/collapsible"
 

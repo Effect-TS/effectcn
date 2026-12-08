@@ -8,15 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@effect/ui':
-        specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c827
-        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c827(effect@4.1.6)
-      '@effect/ui-kit':
-        specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c827
-        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c827(@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c827(effect@4.1.6))(effect@4.1.6)
       effect:
-        specifier: 4.1.6
-        version: 4.1.6
+        specifier: 4.2.0
+        version: 4.2.0
       tailwind-merge:
         specifier: ^3.7.1
         version: 3.7.1
@@ -50,19 +44,6 @@ importers:
         version: 5.1.2(@types/node@26.6.10)(happy-dom@21.0.4)(vite@8.3.8(@types/node@26.6.10)(jiti@2.7.0))
 
 packages:
-
-  '@effect/ui-kit@https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c827':
-    resolution: {integrity: sha512-Kl8+x6zhnYh47dsz+74TpyFOIloYq073ssR+9yjTv8ZBW38c8VoyrxluT8YSejRK8Rb08HkDNsIum4HqFfqxSQ==, tarball: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c827}
-    version: 0.0.0
-    peerDependencies:
-      '@effect/ui': ^0.0.0
-      effect: ^4.1.6
-
-  '@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c827':
-    resolution: {integrity: sha512-NWpUOSgnBrGWucyyeeN10r/F8CuUrTZjkt6h518n++mvXsNNBkvVKx79VgTYmpD5DbsN2J5M42Yug7NpJtD5YA==, tarball: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c827}
-    version: 0.0.0
-    peerDependencies:
-      effect: ^4.1.4
 
   '@emnapi/core@2.0.0-beta.2':
     resolution: {integrity: sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==}
@@ -532,8 +513,8 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
-  effect@4.1.6:
-    resolution: {integrity: sha512-P3CxMsdcSCle/7/FnPILd9GJkNqGtduKam2LX9Xsb8LoOjmeQ9Kmsuh16JwtIthaxLyiTCOzUUt+PZsXIohl+A==}
+  effect@4.2.0:
+    resolution: {integrity: sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ==}
 
   enhanced-resolve@5.27.0:
     resolution: {integrity: sha512-Do6BB2xzlcc/odFg+XEYyneAx4T/WfywO71yw9ePS2tVfRsf7JVR4mUeELadIeHzixkzbG5DpluiEFPi2WGfYQ==}
@@ -922,15 +903,6 @@ packages:
 
 snapshots:
 
-  '@effect/ui-kit@https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c827(@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c827(effect@4.1.6))(effect@4.1.6)':
-    dependencies:
-      '@effect/ui': https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c827(effect@4.1.6)
-      effect: 4.1.6
-
-  '@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c827(effect@4.1.6)':
-    dependencies:
-      effect: 4.1.6
-
   '@emnapi/core@2.0.0-beta.2':
     dependencies:
       '@emnapi/wasi-threads': 2.2.0
@@ -1275,7 +1247,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  effect@4.1.6: {}
+  effect@4.2.0: {}
 
   enhanced-resolve@5.27.0:
     dependencies:

@@ -1,6 +1,6 @@
 # effectcn
 
-Every [`@effect/ui-kit`](https://github.com/Effect-TS/ui) component as a styled
+Every [`effect/ui/kit`](https://github.com/Effect-TS/effect/tree/main/packages/effect/src/ui/kit) component as a styled
 file you copy into your project. Each component is one Tailwind CSS file in
 `src/ui/`, with a page of live examples, the code they run, and manual
 installation steps. No backend.
@@ -35,5 +35,5 @@ The canonical host is `site.origin` in `src/lib/site.ts`. `public/og.png` and th
 icons are drawn from `scripts/images/*.html` by `sh scripts/images/make.sh`.
 `pnpm preview` serves the result as a static host does, with a real 404.
 
-Effect UI is in public preview and installs from snapshot builds, so expect
-the kit's APIs to move.
+Effect UI and its kit ship inside `effect` (4.2 and later), so `effect` is the
+only framework package to install.

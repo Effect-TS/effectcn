@@ -1,4 +1,4 @@
-import { Separator as KitSeparator, type SeparatorElement, type SeparatorProps } from "@effect/ui-kit"
+import { Separator as KitSeparator, type SeparatorElement, type SeparatorProps } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 const base = "shrink-0 data-[orientation=horizontal]:w-full data-[orientation=vertical]:self-stretch"

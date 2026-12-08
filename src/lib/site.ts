@@ -1,5 +1,5 @@
-import { Head } from "@effect/ui"
-import { HtmlHead } from "@effect/ui/html"
+import { Head } from "effect/ui"
+import { HtmlHead } from "effect/ui/html"
 import { type AppRoute, componentHref, componentsHref, docsHref, homeHref } from "../routes.ts"
 import { componentDependencies, origin } from "./registry.ts"
 import { type Showcase, findShowcase, showcases } from "./showcase.ts"
@@ -25,7 +25,7 @@ export const docs = [
     title: "Introduction",
     headTitle: "Introduction: what effectcn is",
     description:
-      "What effectcn is: Tailwind CSS components for Effect UI, built on the headless @effect/ui-kit and installed with the shadcn CLI. What it gives you and how you own the code."
+      "What effectcn is: Tailwind CSS components for Effect UI, built on the headless effect/ui/kit and installed with the shadcn CLI. What it gives you and how you own the code."
   },
   {
     slug: "installation",
@@ -56,7 +56,7 @@ const kindNoun: Record<Showcase["kind"], string> = {
 
 /** The site in one sentence, short enough for a search result. */
 export const siteDescription = (): string =>
-  `${showcases.length} Tailwind CSS components for Effect UI, built on @effect/ui-kit, that you install as source and own. Live examples and 16 themes.`
+  `${showcases.length} Tailwind CSS components for Effect UI, built on effect/ui/kit from effect 4.2, that you install as source and own. Live examples and 16 themes.`
 
 /** The kit's name in words: `AlertDialog` is "Alert Dialog", `OTPField` is "OTP Field". */
 export const spacedName = (showcase: Showcase): string =>
@@ -192,7 +192,7 @@ const structuredData = (route: AppRoute, meta: PageMeta): ReadonlyArray<object> 
           url: absoluteUrl(homeHref),
           programmingLanguage: "TypeScript",
           runtimePlatform: "Web browser",
-          keywords: ["Effect UI", "@effect/ui", "@effect/ui-kit", "Tailwind CSS", "UI components"],
+          keywords: ["Effect UI", "effect/ui", "effect/ui/kit", "Tailwind CSS", "UI components"],
           isAccessibleForFree: true
         }
       ]

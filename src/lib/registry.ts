@@ -23,8 +23,8 @@ export const schemas = {
   registry: "https://ui.shadcn.com/schema/registry.json"
 } as const
 
-/** The Kit snapshot: the packages the Installation guide pins, which no item may install, as the CLI would re-pin them. */
-export const kitPackages = ["effect", "@effect/ui", "@effect/ui-kit"] as const
+/** The Kit snapshot: the package the Installation guide pins, which no item may install, as the CLI would re-pin it. Effect UI and its kit ship inside `effect`. */
+export const kitPackages = ["effect"] as const
 
 /** The packages the base item installs, for `cn`. */
 export const basePackages = ["tailwind-merge"] as const

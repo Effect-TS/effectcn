@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { DateField } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import type { DateField } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 /** What the kit's `DateField` passes to its `view` closure. A `DatePicker`'s parts fit too. */

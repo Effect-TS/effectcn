@@ -101,11 +101,9 @@ describe("docs", () => {
     expect(html).toContain("pnpm dlx shadcn@4.23.1 add @effectcn/button")
   })
 
-  it("pins in the guide the same Kit snapshot and effect this repo builds with", () => {
+  it("pins in the guide the same effect this repo builds with", () => {
     const ours = JSON.parse(readFileSync("package.json", "utf8"))
     const create = readFileSync("snippets/create.sh", "utf8")
-    for (const name of ["effect", "@effect/ui", "@effect/ui-kit"]) {
-      expect(create).toContain(`${name}@${ours.dependencies[name]}`)
-    }
+    expect(create).toContain(`effect@${ours.dependencies.effect}`)
   })
 })

@@ -25,9 +25,9 @@ their agents already know, with `--dry-run`, `--diff` and `--view` for free.
   shadcn's own built-in registry, which `components.json` cannot override. It
   writes a React `select.tsx` beside our `select.ts` and adds React packages.
   Every command we document is namespaced; that is the only guard.
-- The base Registry item does not list `@effect/ui` / `@effect/ui-kit`: the
-  CLI would `pnpm add` them and silently re-pin a project's Kit snapshot. The
-  Installation guide pins them instead, and nothing warns on a mismatch.
+- The base Registry item does not list `effect` (which carries `effect/ui` and
+  `effect/ui/kit`): the CLI would `pnpm add` it and silently re-pin a project's
+  Kit snapshot. The Installation guide pins it instead, and nothing warns on a mismatch.
 - Dark mode uses the `.dark` class, so the `@custom-variant dark` line the CLI
   writes into `tailwind.css` is the one we already have.
 - The docs pin the CLI version (`shadcn@4.23.1`); moving it is a deliberate

@@ -1,4 +1,4 @@
-import { Toggle as KitToggle, type ToggleElement, type ToggleProps } from "@effect/ui-kit"
+import { Toggle as KitToggle, type ToggleElement, type ToggleProps } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 const base =

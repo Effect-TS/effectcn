@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { ToggleGroup } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { ToggleGroup } from "effect/ui/kit"
 import { Schema } from "effect"
 import { ToggleGroupItem, ToggleGroupRoot } from "#ui/toggle-group"
 

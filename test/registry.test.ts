@@ -95,8 +95,8 @@ describe("every Component file", () => {
     writeFileSync(
       join(root, "src/ui/chart.ts"),
       [
-        `import type { Html } from "@effect/ui/html"`,
-        `import { Tooltip } from "@effect/ui-kit"`,
+        `import type { Html } from "effect/ui/html"`,
+        `import { Tooltip } from "effect/ui/kit"`,
         `import { Option } from "effect"`,
         `import { Array } from "effect/Array"`,
         `import { cn } from "#lib/cn"`,

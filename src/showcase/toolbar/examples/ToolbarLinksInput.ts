@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Button, Toolbar } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Button, Toolbar } from "effect/ui/kit"
 import { Schema } from "effect"
 import { ToolbarButton, ToolbarInput, ToolbarLink, ToolbarRoot, ToolbarSeparator } from "#ui/toolbar"
 
@@ -33,7 +33,7 @@ export const ToolbarLinksInput = Html.component({
             ToolbarLink(h, toolbar, { value: "docs", href: "https://effect.website/docs" })
               .attrs({ target: "_blank", rel: "noreferrer" })
               .children("Docs"),
-            ToolbarLink(h, toolbar, { value: "source", href: "https://github.com/Effect-TS/ui" })
+            ToolbarLink(h, toolbar, { value: "source", href: "https://github.com/Effect-TS/effectcn" })
               .attrs({ target: "_blank", rel: "noreferrer" })
               .children("Source"),
             // Left and Right also move the caret, so a text input goes last.

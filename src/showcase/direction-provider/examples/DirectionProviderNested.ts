@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { DirectionProvider, Tabs } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { DirectionProvider, Tabs } from "effect/ui/kit"
 import { Schema } from "effect"
 import { DirectionRegion } from "#ui/direction-provider"
 
@@ -16,9 +16,9 @@ const sections = [
 ]
 
 const languages = [
-  { value: "pnpm", code: "pnpm add @effect/ui-kit" },
-  { value: "npm", code: "npm install @effect/ui-kit" },
-  { value: "bun", code: "bun add @effect/ui-kit" }
+  { value: "pnpm", code: "pnpm add effect" },
+  { value: "npm", code: "npm install effect" },
+  { value: "bun", code: "bun add effect" }
 ]
 
 const tabsList = "flex gap-1 rounded-md bg-muted p-1"

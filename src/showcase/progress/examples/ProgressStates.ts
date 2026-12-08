@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html"
-import { Progress } from "@effect/ui-kit"
+import { Html } from "effect/ui/html"
+import { Progress } from "effect/ui/kit"
 import { Schema } from "effect"
 import { ProgressIndicator, ProgressLabel, ProgressRoot, ProgressTrack, ProgressValue } from "#ui/progress"
 

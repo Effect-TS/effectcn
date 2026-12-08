@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html"
-import { DateField } from "@effect/ui-kit"
+import { Html } from "effect/ui/html"
+import { DateField } from "effect/ui/kit"
 import { DateTime, Schema } from "effect"
 import { DateFieldInput } from "#ui/date-field"
 

@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import type { RangeCalendar } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import type { RangeCalendar } from "effect/ui/kit"
 import type { DateTime } from "effect"
 import { CalendarGrid, CalendarHeader, CalendarRoot } from "#ui/calendar"
 

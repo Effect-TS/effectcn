@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Menu } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Menu } from "effect/ui/kit"
 import { Schema } from "effect"
 import { MenuChevron, MenuLinkItem, MenuPopup, MenuPositioner, MenuShortcut, MenuTrigger } from "#ui/menu"
 
@@ -11,7 +11,7 @@ const MenuOpenOnHoverMessage = UiSchema.TaggedEnum({
 
 const resources = [
   { value: "docs", label: "Documentation", href: "https://effect.website/docs" },
-  { value: "github", label: "GitHub", href: "https://github.com/Effect-TS/ui" },
+  { value: "github", label: "GitHub", href: "https://github.com/Effect-TS/effectcn" },
   { value: "discord", label: "Discord", href: "https://discord.gg/effect-ts" }
 ]
 

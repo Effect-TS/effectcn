@@ -1,6 +1,6 @@
-import { Mount, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { VirtualKeyboard } from "@effect/ui-kit"
+import { Mount, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { VirtualKeyboard } from "effect/ui/kit"
 import { Schema, Stream } from "effect"
 import { Button } from "#ui/button"
 

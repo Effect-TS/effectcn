@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { buttonVariants } from "#ui/button"
 import { Icon } from "../components/Icon.ts"
 import { findShowcase, showcases } from "../lib/showcase.ts"
@@ -38,11 +38,11 @@ export const Home = <M>(h: Html.H<M>) =>
   h.div.class("home").children(
     h.section.class("hero").children(
       h.a.class("hero-pill").attrs({ href: "https://ui.effect.website", target: "_blank", rel: "noreferrer" })
-        .children(h.span.class("hero-pill-dot"), "Effect UI is in public preview", Icon(h, "arrowRight")),
+        .children(h.span.class("hero-pill-dot"), "Effect UI now ships in effect 4.2", Icon(h, "arrowRight")),
       h.h1.children("The foundation for your Effect design system"),
       h.p.class("lead").children(
-        `All ${showcases.length} headless components of @effect/ui-kit, styled with Tailwind CSS. `,
-        "Add one to your project as source, and it is yours to change."
+        `All ${showcases.length} headless components of effect/ui/kit, styled with Tailwind CSS. `,
+        "Effect UI is part of effect, so there is nothing else to install. Add a component as source, and it is yours to change."
       ),
       h.div.class("hero-actions").children(
         h.a.class(buttonVariants()).attr("href", docsHref("installation")).children("Get started"),
@@ -78,7 +78,7 @@ export const ComponentsIndex = <M>(h: Html.H<M>) =>
     h.header.class("page-header").children(
       h.h1.children("Components"),
       h.p.class("lead").children(
-        `The ${showcases.length} components of @effect/ui-kit. Each page has live examples, the code they run and the styles to copy.`
+        `The ${showcases.length} components of effect/ui/kit. Each page has live examples, the code they run and the styles to copy.`
       )
     ),
     h.div.class("card-grid").children(...showcases.map((showcase) => ComponentCard(h, showcase)))

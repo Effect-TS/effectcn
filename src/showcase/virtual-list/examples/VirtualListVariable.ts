@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html"
-import { VirtualList } from "@effect/ui-kit"
+import { Html } from "effect/ui/html"
+import { VirtualList } from "effect/ui/kit"
 import { Schema } from "effect"
 import { VirtualListItem, VirtualListItems, VirtualListViewport } from "#ui/virtual-list"
 

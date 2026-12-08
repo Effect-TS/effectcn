@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Field, Slider } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Field, Slider } from "effect/ui/kit"
 import { Schema } from "effect"
 import { FieldDescription, FieldLabel, FieldRoot } from "#ui/field"
 import {

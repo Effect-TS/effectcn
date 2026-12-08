@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html"
-import type { AlertDialogParts } from "@effect/ui-kit"
+import type { Html } from "effect/ui/html"
+import type { AlertDialogParts } from "effect/ui/kit"
 import { cn } from "#lib/cn"
 
 interface ClassOption {

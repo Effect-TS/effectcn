@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Popover } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Popover } from "effect/ui/kit"
 import { Schema } from "effect"
 import { PopoverDescription, PopoverPopup, PopoverPositioner, PopoverTitle, PopoverViewport } from "#ui/popover"
 

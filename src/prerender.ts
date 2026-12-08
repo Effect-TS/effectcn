@@ -1,5 +1,5 @@
-import { Router } from "@effect/ui"
-import { HtmlServer } from "@effect/ui/html"
+import { Router } from "effect/ui"
+import { HtmlServer } from "effect/ui/html"
 import { Effect, References } from "effect"
 import { App } from "./App.ts"
 import { componentMarkdown, llmsFullTxt, llmsTxt } from "./lib/markdown.ts"
