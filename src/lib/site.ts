@@ -51,7 +51,8 @@ export const plain = (text: string): string => text.replaceAll("`", "")
 const kindNoun: Record<Showcase["kind"], string> = {
   component: "component",
   "view-function": "component",
-  module: "module"
+  module: "module",
+  element: "component"
 }
 
 /** The site in one sentence, short enough for a search result. */

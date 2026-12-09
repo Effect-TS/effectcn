@@ -14,6 +14,12 @@ import { InputStates } from "./examples/InputStates.ts"
 import inputStatesCode from "./examples/InputStates.ts?code"
 import { InputWithLabel } from "./examples/InputWithLabel.ts"
 import inputWithLabelCode from "./examples/InputWithLabel.ts?code"
+import { InputCharacterCounter } from "./examples/InputCharacterCounter.ts"
+import inputCharacterCounterCode from "./examples/InputCharacterCounter.ts?code"
+import { InputClearable } from "./examples/InputClearable.ts"
+import inputClearableCode from "./examples/InputClearable.ts?code"
+import { InputShortcutHint } from "./examples/InputShortcutHint.ts"
+import inputShortcutHintCode from "./examples/InputShortcutHint.ts?code"
 
 export const showcase: Showcase = {
   slug: "input",
@@ -70,6 +76,27 @@ export const showcase: Showcase = {
       description: "A file input styled with the same class.",
       code: inputFileCode,
       render: (h) => InputFile(h, {})
+    },
+    {
+      id: "clearable",
+      title: "Clear button",
+      description: "Shows with a value; a click or Escape clears it and keeps focus in the field.",
+      code: inputClearableCode,
+      render: (h) => InputClearable(h, {})
+    },
+    {
+      id: "counter",
+      title: "Character counter",
+      description: "Counts towards a limit and turns warning, then destructive, near it.",
+      code: inputCharacterCounterCode,
+      render: (h) => InputCharacterCounter(h, {})
+    },
+    {
+      id: "shortcut",
+      title: "Shortcut hint",
+      description: "A key that focuses the field from anywhere on the page.",
+      code: inputShortcutHintCode,
+      render: (h) => InputShortcutHint(h, {})
     }
   ],
   props: [
