@@ -16,16 +16,19 @@ export interface ShowcaseExample {
   readonly layout?: "center" | "stretch"
 }
 
-/** A Showcase: the page of one `effect/ui/kit` component. */
+/** A Showcase: the page of one component, an `effect/ui/kit` component or a styled element. */
 export interface Showcase {
   /** The URL segment, kebab-case: `alert-dialog`. */
   readonly slug: string
-  /** The export's name in `effect/ui/kit`: `AlertDialog`. */
+  /** The export's name in `effect/ui/kit`, `AlertDialog`, or for an element the name of its main helper, `Badge`. */
   readonly name: string
   /** One sentence shown under the title. */
   readonly description: string
-  /** `view-function` keeps no state and takes no key. `component` is headless with parts. `module` is a helper module. */
-  readonly kind: "component" | "view-function" | "module"
+  /**
+   * `view-function` keeps no state and takes no key. `component` is headless with parts. `module` is a helper module.
+   * `element` has no kit component of its own: plain elements, or kit components it builds on, styled with Tailwind CSS.
+   */
+  readonly kind: "component" | "view-function" | "module" | "element"
   /** `import source from "../../ui/<slug>.ts?code"`: the Tailwind component file a user copies. */
   readonly source: Code
   /** The first example is the hero at the top of the page. */
@@ -61,5 +64,8 @@ export const loadShowcases = async (): Promise<void> => {
 export const findShowcase = (slug: string): Showcase | undefined =>
   showcases.find((showcase) => showcase.slug === slug)
 
+/** The kit component's source, or for an element its Component file in this repository. */
 export const sourceUrl = (showcase: Showcase): string =>
-  `https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/${showcase.name}.ts`
+  showcase.kind === "element"
+    ? `https://github.com/Effect-TS/effectcn/blob/main/src/ui/${showcase.slug}.ts`
+    : `https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/${showcase.name}.ts`

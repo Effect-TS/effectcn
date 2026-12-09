@@ -12,6 +12,12 @@ import { SwitchSettings } from "./examples/SwitchSettings.ts"
 import switchSettingsCode from "./examples/SwitchSettings.ts?code"
 import { SwitchSizes } from "./examples/SwitchSizes.ts"
 import switchSizesCode from "./examples/SwitchSizes.ts?code"
+import { SwitchSideLabels } from "./examples/SwitchSideLabels.ts"
+import switchSideLabelsCode from "./examples/SwitchSideLabels.ts?code"
+import { SwitchThumbIcons } from "./examples/SwitchThumbIcons.ts"
+import switchThumbIconsCode from "./examples/SwitchThumbIcons.ts?code"
+import { SwitchTrackIcons } from "./examples/SwitchTrackIcons.ts"
+import switchTrackIconsCode from "./examples/SwitchTrackIcons.ts?code"
 
 export const showcase: Showcase = {
   slug: "switch",
@@ -61,6 +67,27 @@ export const showcase: Showcase = {
       description: "A switch with a name submits its value through a hidden input.",
       code: switchFormCode,
       render: (h) => SwitchForm(h, {})
+    },
+    {
+      id: "thumb-icons",
+      title: "Icon in the thumb",
+      description: "A sun turns into a moon as the thumb slides.",
+      code: switchThumbIconsCode,
+      render: (h) => SwitchThumbIcons(h, {})
+    },
+    {
+      id: "track-icons",
+      title: "Icons in the track",
+      description: "A tick and a cross on the track, uncovered by the thumb.",
+      code: switchTrackIconsCode,
+      render: (h) => SwitchTrackIcons(h, {})
+    },
+    {
+      id: "side-labels",
+      title: "A label on each side",
+      description: "Two choices with the switch between them; either word also picks its side.",
+      code: switchSideLabelsCode,
+      render: (h) => SwitchSideLabels(h, {})
     }
   ],
   parts: [

@@ -12,6 +12,10 @@ import { SliderWithValue } from "./examples/SliderWithValue.ts"
 import sliderWithValueCode from "./examples/SliderWithValue.ts?code"
 import { SliderVertical } from "./examples/SliderVertical.ts"
 import sliderVerticalCode from "./examples/SliderVertical.ts?code"
+import { SliderRangeBubbles } from "./examples/SliderRangeBubbles.ts"
+import sliderRangeBubblesCode from "./examples/SliderRangeBubbles.ts?code"
+import { SliderValueBubble } from "./examples/SliderValueBubble.ts"
+import sliderValueBubbleCode from "./examples/SliderValueBubble.ts?code"
 
 export const showcase: Showcase = {
   slug: "slider",
@@ -61,6 +65,20 @@ export const showcase: Showcase = {
       description: "A disabled slider takes no press and no key, and emits nothing.",
       code: sliderDisabledCode,
       render: (h) => SliderDisabled(h, {})
+    },
+    {
+      id: "bubble",
+      title: "Value bubble",
+      description: "The value floats above the thumb while you hover, drag or focus it.",
+      code: sliderValueBubbleCode,
+      render: (h) => SliderValueBubble(h, {})
+    },
+    {
+      id: "range-bubbles",
+      title: "Range with bubbles",
+      description: "Two thumbs, each with its value always shown.",
+      code: sliderRangeBubblesCode,
+      render: (h) => SliderRangeBubbles(h, {})
     }
   ],
   parts: [
