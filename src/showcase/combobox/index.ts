@@ -12,6 +12,10 @@ import { ComboboxMultiple } from "./examples/ComboboxMultiple.ts"
 import comboboxMultipleCode from "./examples/ComboboxMultiple.ts?code"
 import { ComboboxPopupInput } from "./examples/ComboboxPopupInput.ts"
 import comboboxPopupInputCode from "./examples/ComboboxPopupInput.ts?code"
+import { ComboboxCreatable } from "./examples/ComboboxCreatable.ts"
+import comboboxCreatableCode from "./examples/ComboboxCreatable.ts?code"
+import { ComboboxCreatableTags } from "./examples/ComboboxCreatableTags.ts"
+import comboboxCreatableTagsCode from "./examples/ComboboxCreatableTags.ts?code"
 
 export const showcase: Showcase = {
   slug: "combobox",
@@ -61,6 +65,20 @@ export const showcase: Showcase = {
       description: "A disabled option can be highlighted but not picked. A read-only combobox opens and can be browsed, not changed.",
       code: comboboxDisabledCode,
       render: (h) => ComboboxDisabled(h, {})
+    },
+    {
+      id: "creatable",
+      title: "Create an option",
+      description: "A last option creates the typed project, adds it to the list and selects it.",
+      code: comboboxCreatableCode,
+      render: (h) => ComboboxCreatable(h, {})
+    },
+    {
+      id: "tags",
+      title: "Create tags",
+      description: "With several values, each created tag becomes a chip.",
+      code: comboboxCreatableTagsCode,
+      render: (h) => ComboboxCreatableTags(h, {})
     }
   ],
   parts: [

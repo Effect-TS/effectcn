@@ -42,7 +42,7 @@ export const DocsPage = Html.component({
           h.header.class("page-header").children(
             h.h1.children("Introduction"),
             h.p.class("lead").children(
-              "effectcn is every effect/ui/kit component as a styled file you add to your project: the code is the documentation."
+              "effectcn is every effect/ui/kit component, and the everyday elements around them, as a styled file you add to your project: the code is the documentation."
             )
           ),
           h.p.children(
@@ -71,7 +71,7 @@ export const DocsPage = Html.component({
           h.p.children(
             `effectcn is a component library for Effect UI. It has ${showcases.length} components, from Accordion to Virtual List, each written as one TypeScript file that styles a headless `,
             h.code.children("effect/ui/kit"),
-            " component with Tailwind CSS classes."
+            " component with Tailwind CSS classes. A few, such as Badge, Card and Table, have no kit component of their own: they style plain elements."
           ),
           h.p.children(
             "It is built on three things: ",

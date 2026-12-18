@@ -41,7 +41,7 @@ export const Home = <M>(h: Html.H<M>) =>
         .children(h.span.class("hero-pill-dot"), "Effect UI now ships in effect 4.2", Icon(h, "arrowRight")),
       h.h1.children("The foundation for your Effect design system"),
       h.p.class("lead").children(
-        `All ${showcases.length} headless components of effect/ui/kit, styled with Tailwind CSS. `,
+        `${showcases.length} components, styled with Tailwind CSS: every headless component of effect/ui/kit, and the everyday elements around them. `,
         "Effect UI is part of effect, so there is nothing else to install. Add a component as source, and it is yours to change."
       ),
       h.div.class("hero-actions").children(
@@ -68,7 +68,7 @@ export const Home = <M>(h: Html.H<M>) =>
     ),
     h.section.class("home-section").children(
       h.h2.children("Components"),
-      h.p.class("muted").children("Every component the kit ships, each with variants and the code behind them."),
+      h.p.class("muted").children("Every component the kit ships, and the elements around them, each with variants and the code behind them."),
       h.div.class("card-grid").children(...showcases.map((showcase) => ComponentCard(h, showcase)))
     )
   )
@@ -78,7 +78,7 @@ export const ComponentsIndex = <M>(h: Html.H<M>) =>
     h.header.class("page-header").children(
       h.h1.children("Components"),
       h.p.class("lead").children(
-        `The ${showcases.length} components of effect/ui/kit. Each page has live examples, the code they run and the styles to copy.`
+        `The ${showcases.length} components: every effect/ui/kit component, and the elements around them such as Badge, Card and Table. Each page has live examples, the code they run and the styles to copy.`
       )
     ),
     h.div.class("card-grid").children(...showcases.map((showcase) => ComponentCard(h, showcase)))

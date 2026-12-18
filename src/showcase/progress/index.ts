@@ -12,6 +12,12 @@ import { ProgressSteps } from "./examples/ProgressSteps.ts"
 import progressStepsCode from "./examples/ProgressSteps.ts?code"
 import { ProgressUpload } from "./examples/ProgressUpload.ts"
 import progressUploadCode from "./examples/ProgressUpload.ts?code"
+import { ProgressCircular } from "./examples/ProgressCircular.ts"
+import progressCircularCode from "./examples/ProgressCircular.ts?code"
+import { ProgressCircularSizes } from "./examples/ProgressCircularSizes.ts"
+import progressCircularSizesCode from "./examples/ProgressCircularSizes.ts?code"
+import { ProgressCircularUpload } from "./examples/ProgressCircularUpload.ts"
+import progressCircularUploadCode from "./examples/ProgressCircularUpload.ts?code"
 
 export const showcase: Showcase = {
   slug: "progress",
@@ -61,6 +67,27 @@ export const showcase: Showcase = {
       description: "min, max and valueText turn the percentage into a step count.",
       code: progressStepsCode,
       render: (h) => ProgressSteps(h, {})
+    },
+    {
+      id: "ring",
+      title: "Ring",
+      description: "The value in the centre and the label below.",
+      code: progressCircularCode,
+      render: (h) => ProgressCircular(h, {})
+    },
+    {
+      id: "circular-sizes",
+      title: "Ring sizes",
+      description: "Three sizes; a null value spins a short arc.",
+      code: progressCircularSizesCode,
+      render: (h) => ProgressCircularSizes(h, {})
+    },
+    {
+      id: "circular-upload",
+      title: "Rings in an upload list",
+      description: "A small ring per file that turns into a tick once it is done.",
+      code: progressCircularUploadCode,
+      render: (h) => ProgressCircularUpload(h, {})
     }
   ],
   parts: [

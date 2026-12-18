@@ -55,7 +55,8 @@ const table = (head: ReadonlyArray<string>, rows: ReadonlyArray<ReadonlyArray<st
 const kindLabel: Record<Showcase["kind"], string> = {
   component: "Headless component with parts",
   "view-function": "View function",
-  module: "Module"
+  module: "Module",
+  element: "Styled element"
 }
 
 /**
@@ -73,7 +74,9 @@ export const componentMarkdown = (showcase: Showcase, level = 1): string => {
       `- Page: ${absoluteUrl(componentHref(showcase.slug))}`,
       `- Kind: ${kindLabel[showcase.kind]}`,
       `- File: \`src/ui/${showcase.slug}.ts\``,
-      `- Built on: \`${showcase.name}\` from \`effect/ui/kit\``
+      showcase.kind === "element"
+        ? "- Built on: plain elements (and any kit components its file imports), styled with Tailwind CSS"
+        : `- Built on: \`${showcase.name}\` from \`effect/ui/kit\``
     ].join("\n"),
     h(1, "Installation"),
     `1. Set up the project once: the packages, Tailwind CSS, the import aliases and \`components.json\`. See [Installation](${markdownUrl(docsHref("installation"))}).\n2. Add the component with the shadcn CLI. It writes the file below to \`src/ui/${showcase.slug}.ts\`, with the files it builds on. The kit owns behaviour, ARIA and data attributes. This file is the look, written with Tailwind classes, and it is yours to change.\n3. Import it.`,
@@ -113,7 +116,7 @@ export const componentMarkdown = (showcase: Showcase, level = 1): string => {
 }
 
 const summary = (): string =>
-  `effectcn is a component registry for Effect UI: ${showcases.length} components built on the headless effect/ui/kit and styled with Tailwind CSS, with live examples and themes. It is a registry for the shadcn CLI, not a package: \`${addCommand("pnpm", "<slug>")}\` writes one file per component into \`src/ui/\`, and you own it from then on.`
+  `effectcn is a component registry for Effect UI: ${showcases.length} components built on the headless effect/ui/kit, or on plain elements, and styled with Tailwind CSS, with live examples and themes. It is a registry for the shadcn CLI, not a package: \`${addCommand("pnpm", "<slug>")}\` writes one file per component into \`src/ui/\`, and you own it from then on.`
 
 /** `/llms.txt`, in the llmstxt.org format: a title, a summary and sections of links. */
 export const llmsTxt = (): string =>

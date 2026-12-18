@@ -14,7 +14,8 @@ import { componentHref } from "../routes.ts"
 const kindLabel: Record<Showcase["kind"], string> = {
   component: "Headless component",
   "view-function": "View function",
-  module: "Module"
+  module: "Module",
+  element: "Styled element"
 }
 
 /** Text with `backticks` drawn as inline code. */

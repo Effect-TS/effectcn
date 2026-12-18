@@ -12,6 +12,10 @@ import { CalendarLocale } from "./examples/CalendarLocale.ts"
 import calendarLocaleCode from "./examples/CalendarLocale.ts?code"
 import { CalendarUnavailable } from "./examples/CalendarUnavailable.ts"
 import calendarUnavailableCode from "./examples/CalendarUnavailable.ts?code"
+import { CalendarTwoMonths } from "./examples/CalendarTwoMonths.ts"
+import calendarTwoMonthsCode from "./examples/CalendarTwoMonths.ts?code"
+import { CalendarTwoMonthsBooking } from "./examples/CalendarTwoMonthsBooking.ts"
+import calendarTwoMonthsBookingCode from "./examples/CalendarTwoMonthsBooking.ts?code"
 
 export const showcase: Showcase = {
   slug: "calendar",
@@ -61,6 +65,20 @@ export const showcase: Showcase = {
       description: "Titles, weekday names and the first day of the week follow the locale.",
       code: calendarLocaleCode,
       render: (h) => CalendarLocale(h, {})
+    },
+    {
+      id: "two-months",
+      title: "Two months",
+      description: "The arrow keys and Page Up / Page Down move across both grids.",
+      code: calendarTwoMonthsCode,
+      render: (h) => CalendarTwoMonths(h, {})
+    },
+    {
+      id: "booking",
+      title: "In a booking card",
+      description: "Two months with booked-out days, a past that can't be picked and a footer.",
+      code: calendarTwoMonthsBookingCode,
+      render: (h) => CalendarTwoMonthsBooking(h, {})
     }
   ],
   parts: [

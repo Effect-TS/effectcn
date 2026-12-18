@@ -12,6 +12,12 @@ import { MeterStorage } from "./examples/MeterStorage.ts"
 import meterStorageCode from "./examples/MeterStorage.ts?code"
 import { MeterThresholds } from "./examples/MeterThresholds.ts"
 import meterThresholdsCode from "./examples/MeterThresholds.ts?code"
+import { MeterGauge } from "./examples/MeterGauge.ts"
+import meterGaugeCode from "./examples/MeterGauge.ts?code"
+import { MeterGaugeDashboard } from "./examples/MeterGaugeDashboard.ts"
+import meterGaugeDashboardCode from "./examples/MeterGaugeDashboard.ts?code"
+import { MeterGaugeSegments } from "./examples/MeterGaugeSegments.ts"
+import meterGaugeSegmentsCode from "./examples/MeterGaugeSegments.ts?code"
 
 export const showcase: Showcase = {
   slug: "meter",
@@ -61,6 +67,27 @@ export const showcase: Showcase = {
       description: "MeterRing skips the indicator and draws a ring from meter.percentage.",
       code: meterBatteryCode,
       render: (h) => MeterBattery(h, {})
+    },
+    {
+      id: "gauge",
+      title: "Gauge",
+      description: "A half circle that turns from success to warning to destructive.",
+      code: meterGaugeCode,
+      render: (h) => MeterGauge(h, {})
+    },
+    {
+      id: "dashboard",
+      title: "Dashboard card",
+      description: "Three small gauges for one server.",
+      code: meterGaugeDashboardCode,
+      render: (h) => MeterGaugeDashboard(h, {})
+    },
+    {
+      id: "segments",
+      title: "Segmented",
+      description: "Twelve segments that fill and change colour together.",
+      code: meterGaugeSegmentsCode,
+      render: (h) => MeterGaugeSegments(h, {})
     }
   ],
   parts: [

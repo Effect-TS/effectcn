@@ -10,8 +10,14 @@ One installable unit in the Registry: a named set of files, the packages they
 need, and the other Registry items they build on.
 
 **Component file**
-The one styled file per kit component that a user installs and then owns
-(`select.ts`). Installing never adds a runtime dependency on effectcn.
+The one styled file per kit component or element that a user installs and
+then owns (`select.ts`, `badge.ts`). Installing never adds a runtime
+dependency on effectcn.
+
+**Element**
+A component with no kit component of its own, such as Badge, Card or Table:
+plain elements, or kit components it builds on, styled with Tailwind CSS. It
+has a Component file and a Showcase like a kit component.
 
 **Showcase**
 A component's page on the site: its live examples, the code they run, and its

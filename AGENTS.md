@@ -7,6 +7,14 @@ the shadcn CLI and then own, and a page with live examples in several
 variants, the code each example runs (Preview / Code tabs with copy), and
 CLI and manual installation steps. No backend.
 
+Beside the kit components, effectcn has **elements**: everyday pieces the kit
+leaves to plain markup (Badge, Card, Table, Alert, Pagination...). An element
+is a Component file and a Showcase like any other, with `kind: "element"`; it
+styles plain elements, and may build on kit components (Rating on
+`RadioGroup`). Add one only when it is common across apps and its UX is
+complete with what the kit offers today: drop an idea rather than ship one
+that snaps, can't be reached by keyboard, or needs a workaround.
+
 Words (see `GLOSSARY.md`): a component's page is its **Showcase**
 (`src/showcase/<slug>/`); the **Registry** is the install index the shadcn CLI
 reads, never a gallery page.
@@ -24,7 +32,7 @@ memory or on the web.
 src/
   App.ts                    root: header, sidebar, routing, theme switcher
   routes.ts                 AppRoute
-  ui/<slug>.ts              THE PRODUCT: one Tailwind component file per kit component
+  ui/<slug>.ts              THE PRODUCT: one Tailwind component file per kit component or element
   lib/cn.ts                 cn(): joins classes, tailwind-merge resolves conflicts
   lib/showcase.ts           Showcase / ShowcaseExample types; globs showcase/*/index.ts
   lib/code.ts               Code: source highlighted at build time by the `?code` import
@@ -64,6 +72,11 @@ examples and consumers write almost none.
 
 Pick the shape by what the kit gives you:
 
+- **Element** (Badge, Card, Table...): export builder functions that take `h`
+  and options and return the styled element, one per part (`Card`,
+  `CardHeader`, `CardTitle`...), plus a `<name>Variants()` recipe, as
+  `src/ui/badge.ts` and `src/ui/card.ts`. Use the kit inside when it owns the
+  behaviour (Rating uses `RadioGroup`).
 - **Kit view function** (Button, Input, Switch, Separator...): export a wrapper
   with the same name and call shape that adds the classes and `variant` /
   `size` / `class` options, as `Button` in `src/ui/button.ts`, plus a
@@ -137,7 +150,8 @@ Every example must actually work when clicked and with the keyboard.
 
 Export `showcase: Showcase` (see `src/lib/showcase.ts` and the button
 Showcase): `source` from `../../ui/<slug>.ts?code`, each example's `code` from
-`./examples/<Name>.ts?code`, `description` (one sentence), `kind`, and the
+`./examples/<Name>.ts?code`, `description` (one sentence), `kind` (`"element"`
+for an element, whose `name` is its main helper's), and the
 `parts`, `props`, `events` and `dataAttributes` tables from the kit's JSDoc
 (the ones a user needs, not every one). There is no `css` or `imports` field
 any more, and no `.css` file in the folder: delete any you wrote.
