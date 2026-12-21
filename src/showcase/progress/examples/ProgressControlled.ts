@@ -3,7 +3,7 @@ import { Html } from "effect/ui/html"
 import { Progress } from "effect/ui/kit"
 import { Schema } from "effect"
 import { Button } from "#ui/button"
-import { ProgressIndicator, ProgressRoot, ProgressTrack } from "#ui/progress"
+import { ProgressIndicator, ProgressLabel, ProgressRoot, ProgressTrack } from "#ui/progress"
 
 const ProgressControlledMessage = UiSchema.TaggedEnum({ PressedDecrease: {}, PressedIncrease: {} })
 
@@ -19,11 +19,12 @@ export const ProgressControlled = Html.component({
   },
   view: (h, model) =>
     h.div.class("flex w-full max-w-sm flex-col gap-4").children(
-      // Without a label part, the root needs a name of its own.
+      // Render a visually hidden label so the root's `aria-labelledby` points to a real element.
       Progress(h, {
         props: { value: model.value },
         view: (progress) =>
-          ProgressRoot(h, progress).attr("aria-label", "Profile completed").children(
+          ProgressRoot(h, progress).children(
+            ProgressLabel(h, progress, { class: "sr-only" }).children("Profile completed"),
             ProgressTrack(h, progress).children(
               ProgressIndicator(h, progress)
             )

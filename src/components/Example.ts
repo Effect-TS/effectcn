@@ -1,12 +1,15 @@
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
+import { Tabs } from "effect/ui/kit"
 import { Schema } from "effect"
 import { Code } from "../lib/code.ts"
 import { CodeBlock } from "./CodeBlock.ts"
 
+const ExampleTab = Schema.Literals(["preview", "code"])
+const exampleTabs = [{ value: "preview" }, { value: "code" }] as const
+
 export const ExampleMessage = UiSchema.TaggedEnum({
-  ClickedPreviewTab: {},
-  ClickedCodeTab: {}
+  SelectedTab: { tab: ExampleTab }
 })
 
 /**
@@ -19,38 +22,39 @@ export const Example = Html.component({
     code: Code,
     layout: Schema.optional(Schema.Literals(["center", "stretch"]))
   }),
-  model: Schema.Struct({ tab: Schema.Literals(["preview", "code"]) }),
+  model: Schema.Struct({ tab: ExampleTab }),
   message: ExampleMessage,
   slots: ["preview"]
 }).make({
   init: () => ({ tab: "preview" as const }),
   update: {
-    ClickedPreviewTab: ($) => $.evolve({ tab: "preview" as const }),
-    ClickedCodeTab: ($) => $.evolve({ tab: "code" as const })
+    SelectedTab: ($, { tab }) => $.evolve({ tab })
   },
   view: (h, model) =>
-    h.div.class("example").children(
-      h.div.class("example-tabs").attr("role", "tablist").children(
-        h.button.class("example-tab").attrs({
-          type: "button",
-          role: "tab",
-          "aria-selected": model.tab === "preview" ? "true" : "false"
-        }).on("click", ExampleMessage.ClickedPreviewTab()).children("Preview"),
-        h.button.class("example-tab").attrs({
-          type: "button",
-          role: "tab",
-          "aria-selected": model.tab === "code" ? "true" : "false"
-        }).on("click", ExampleMessage.ClickedCodeTab()).children("Code")
-      ),
-      // The preview stays mounted under the Code tab, so the example keeps its state.
-      h.div.class("example-preview").attrs({
-        "data-layout": h.props.layout ?? "center",
-        hidden: model.tab === "preview" ? undefined : ""
-      }).children(h.slots.preview),
-      // The code is in the page from the start, so a reader that runs no
-      // JavaScript, such as a crawler, gets it too.
-      h.div.class("example-code").attr("hidden", model.tab === "code" ? undefined : "").children(
-        CodeBlock(h, { props: { code: h.props.code } })
-      )
-    )
+    Tabs(h, {
+      props: { value: model.tab, tabs: exampleTabs, keepMounted: true },
+      onEmit: {
+        Selected: ({ value }) =>
+          value === "preview" || value === "code"
+            ? ExampleMessage.SelectedTab({ tab: value })
+            : undefined
+      },
+      view: (tabs) =>
+        tabs.root(h.div.class("example")).children(
+          tabs.list(h.div.class("example-tabs").attr("aria-label", "Example view")).children(
+            tabs.tab({ element: h.button.class("example-tab"), value: "preview" }).children("Preview"),
+            tabs.tab({ element: h.button.class("example-tab"), value: "code" }).children("Code")
+          ),
+          // Both panels stay mounted so the preview keeps its state under the
+          // Code tab and crawlers still receive the source in SSR HTML.
+          tabs.panel({
+            element: h.div.class("example-preview").attr("data-layout", h.props.layout ?? "center"),
+            value: "preview"
+          })?.children(h.slots.preview),
+          tabs.panel({
+            element: h.div.class("example-code"),
+            value: "code"
+          })?.children(CodeBlock(h, { props: { code: h.props.code } }))
+        )
+    })
 })

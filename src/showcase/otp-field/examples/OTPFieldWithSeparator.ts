@@ -19,8 +19,8 @@ export const OTPFieldWithSeparator = Html.component({
   },
   view: (h, model) =>
     h.div.class("flex flex-col items-center gap-3.5").children(
-      h.label.class("text-[13px] font-medium").attr("for", "otp-separator").children("Verification code"),
-      // A <label for> pointing at the id prop focuses the first slot and names the group.
+      h.label.class("text-[13px] font-medium").attrs({ id: "otp-separator-label", for: "otp-separator" }).children("Verification code"),
+      // Pair `<label id for>` with `aria-labelledby` so slots 2..6 are also named in SSR HTML.
       OTPField(h, {
         props: { value: model.code, length: 6, id: "otp-separator", name: "code" },
         onEmit: {
@@ -33,7 +33,7 @@ export const OTPFieldWithSeparator = Html.component({
             OTPFieldGroup(h).children(
               indexes.map((index) => OTPFieldInput(h, otpField, { index }))
             )
-          return OTPFieldRoot(h, otpField).children(
+          return OTPFieldRoot(h, otpField).attr("aria-labelledby", "otp-separator-label").children(
             slots([0, 1, 2]),
             OTPFieldSeparator(h),
             slots([3, 4, 5])
