@@ -25,7 +25,7 @@ export const OTPFieldAlphanumeric = Html.component({
   },
   view: (h, model) =>
     h.div.class("flex flex-col items-center gap-3.5").children(
-      h.label.class("text-[13px] font-medium").attr("for", "otp-invite").children("Invite code"),
+      h.label.class("text-[13px] font-medium").attrs({ id: "otp-invite-label", for: "otp-invite" }).children("Invite code"),
       OTPField(h, {
         props: { value: model.code, length: 5, id: "otp-invite", validationType: "alphanumeric", name: "invite" },
         onEmit: {
@@ -34,7 +34,7 @@ export const OTPFieldAlphanumeric = Html.component({
           Rejected: () => OTPFieldAlphanumericMessage.RejectedOTPField()
         },
         view: (otpField) =>
-          OTPFieldRoot(h, otpField).children(
+          OTPFieldRoot(h, otpField).attr("aria-labelledby", "otp-invite-label").children(
             Array.from({ length: otpField.length }, (_, index) =>
               OTPFieldInput(h, otpField, { index }))
           )

@@ -84,7 +84,7 @@ export const AutocompleteCommand = Html.component({
                 })
             ),
             AutocompleteEmpty(h, autocomplete).children("No commands found."),
-            AutocompleteList(h, autocomplete).children(
+            AutocompleteList(h, autocomplete).attr("aria-label", "Commands").children(
               autocomplete.groups.flatMap(({ items, key = "" }, index) => [
                 index > 0 && AutocompleteSeparator(h, autocomplete, { key: `separator-${key}` }),
                 AutocompleteGroup(h, autocomplete, { group: key }).children(
